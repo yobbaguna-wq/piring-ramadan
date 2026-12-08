@@ -981,7 +981,15 @@ var PANDUAN_HTML =
   '<section class="panduan"><h3>🌙 Sahur</h3><p>Pilih protein, karbohidrat kompleks tinggi serat, serta sayur & buah. Kurangi makanan terlalu manis dan asin karena mempercepat haus. Tips dari dokter spesialis gizi: sahur mendekati imsak, dan pindahkan kopi/teh ke setelah berbuka karena kafein memicu sering buang air kecil.</p><small>Sumber: Kemenkes RI; dokter spesialis gizi klinik.</small></section>' +
   '<section class="panduan"><h3>🧂 Batas harian per orang</h3><ul><li>Gula maks. 50 g (4 sdm)</li><li>Garam maks. 5 g (1 sdt)</li><li>Lemak maks. 67 g (±5 sdm minyak)</li></ul><p>Karena itu menu ini membatasi gorengan, santan, dan kecap per minggu.</p><small>Sumber: Kemenkes RI (Permenkes 30/2013 jo. 63/2015).</small></section>' +
   '<section class="panduan merah"><h3>⚠️ Batalkan puasa & cari pertolongan bila</h3><ul><li>Pusing berat, pandangan gelap, atau pingsan</li><li>Gemetar, keringat dingin, lemas berat (terutama penderita diabetes)</li><li>Penderita diabetes: gula darah di bawah 70 mg/dL atau di atas 300 mg/dL</li><li>Muntah terus-menerus atau tanda dehidrasi berat</li><li>Ibu hamil: gerakan janin terasa berkurang</li></ul></section>' +
-  '<section class="panduan"><h3>Tentang menu ini</h3><p>Menu disusun berdasarkan Pedoman Gizi Seimbang Kementerian Kesehatan RI untuk orang sehat dan bersifat informasi umum, bukan nasihat medis. Jika ada anggota keluarga dengan diabetes, hipertensi, penyakit ginjal/jantung, sedang hamil atau menyusui, atau memakai obat rutin, konsultasikan dulu ke dokter atau ahli gizi sebelum berpuasa. Perkiraan harga dapat berbeda di setiap daerah.</p></section>';
+  '<section class="panduan"><h3>Tentang menu ini</h3><p>Menu disusun berdasarkan Pedoman Gizi Seimbang Kementerian Kesehatan RI untuk orang sehat dan bersifat informasi umum, bukan nasihat medis. Jika ada anggota keluarga dengan diabetes, hipertensi, penyakit ginjal/jantung, sedang hamil atau menyusui, atau memakai obat rutin, konsultasikan dulu ke dokter atau ahli gizi sebelum berpuasa. Perkiraan harga dapat berbeda di setiap daerah.</p></section>' +
+  '<section class="panduan" id="bantuan"><h3>❓ Bantuan</h3><ul>' +
+  '<li><b>Ganti menu yang tidak cocok:</b> tekan "Ganti menu hari ini" di hari tersebut. Bahan yang tidak disukai (mis. ikan) bisa dihilangkan: tekan "Ubah jawaban", hapus centangnya di pertanyaan lauk, lalu susun lagi.</li>' +
+  '<li><b>Harga di pasarmu beda:</b> ubah lewat "Ubah harga di pasarku (opsional)" di pertanyaan budget. Menu & daftar belanja ikut menyesuaikan.</li>' +
+  '<li><b>Bumbu & cara masak:</b> tekan tulisan "bumbu & cara" di samping nama menu.</li>' +
+  '<li><b>Simpan atau cetak:</b> tekan "Simpan PDF / Cetak" di bagian bawah hasil.</li>' +
+  '<li><b>Tampilan belum berubah:</b> tarik layar ke bawah untuk memuat ulang.</li>' +
+  '<li><b>Buka di HP lain:</b> buka link aplikasi yang sama dan masuk dengan email pembelian. Jawaban perlu diisi ulang di HP baru.</li>' +
+  '</ul><p>Masih bingung atau ada keluhan? ' + (CONFIG.WA ? '<a href="https://wa.me/' + CONFIG.WA + '">Chat admin via WhatsApp</a>' : 'Hubungi admin') + '. Garansi 7 hari berlaku sesuai syarat di halaman pembelian.</p></section>';
 
 /* ---------- cetak / PDF ---------- */
 function siapkanCetak() {
@@ -1008,7 +1016,7 @@ function cekAkses(email) {
   apiPost({ aksi: "cek_akses", email: email }).then(function (j) {
     if (j && j.ok) { state.token = j.token; simpan(); mulaiAplikasi(); }
     else {
-      $("#gate-pesan").innerHTML = "Email ini belum terdaftar sebagai pembeli. " + (CONFIG.BUY_URL ? '<a href="' + esc(CONFIG.BUY_URL) + '">Beli akses di sini</a>' : "") + (CONFIG.WA ? ' atau <a href="https://wa.me/' + esc(CONFIG.WA) + '?text=' + encodeURIComponent("Halo, saya sudah bayar Piring Ramadan tapi email saya belum terdaftar: " + email) + '">hubungi admin</a>.' : "");
+      $("#gate-pesan").innerHTML = "Email ini belum terdaftar sebagai pembeli. Pastikan sama persis dengan email saat membayar (lihat email dari OrderHero), huruf kecil semua, tanpa spasi. " + (CONFIG.BUY_URL ? '<a href="' + esc(CONFIG.BUY_URL) + '">Beli akses di sini</a>' : "") + (CONFIG.WA ? ' atau <a href="https://wa.me/' + esc(CONFIG.WA) + '?text=' + encodeURIComponent("Halo, saya sudah bayar Piring Ramadan tapi email saya belum terdaftar: " + email) + '">hubungi admin</a>.' : "");
     }
   }).catch(function () { $("#gate-pesan").textContent = "Gagal terhubung. Periksa internet lalu coba lagi."; });
 }
