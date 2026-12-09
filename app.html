@@ -1116,8 +1116,12 @@ var PANDUAN_HTML =
   '<section class="panduan merah"><h3>⚠️ Batalkan puasa & cari pertolongan bila</h3><ul><li>Pusing berat, pandangan gelap, atau pingsan</li><li>Gemetar, keringat dingin, lemas berat (terutama penderita diabetes)</li><li>Penderita diabetes: gula darah di bawah 70 mg/dL atau di atas 300 mg/dL</li><li>Muntah terus-menerus atau tanda dehidrasi berat</li><li>Ibu hamil: gerakan janin terasa berkurang</li></ul></section>' +
   '<section class="panduan"><h3>Tentang menu ini</h3><p>Menu disusun berdasarkan Pedoman Gizi Seimbang Kementerian Kesehatan RI untuk orang sehat dan bersifat informasi umum, bukan nasihat medis. Jika ada anggota keluarga dengan diabetes, hipertensi, penyakit ginjal/jantung, sedang hamil atau menyusui, atau memakai obat rutin, konsultasikan dulu ke dokter atau ahli gizi sebelum berpuasa. Perkiraan harga dapat berbeda di setiap daerah.</p></section>' +
   '<section class="panduan" id="bantuan"><h3>❓ Bantuan</h3><ul>' +
-  '<li><b>Ganti menu yang tidak cocok:</b> tekan "Ganti menu hari ini" di hari tersebut. Bahan yang tidak disukai (mis. ikan) bisa dihilangkan: tekan "Ubah jawaban", hapus centangnya di pertanyaan lauk, lalu susun lagi.</li>' +
-  '<li><b>Harga di pasarmu beda:</b> ubah lewat "Ubah harga di pasarku (opsional)" di pertanyaan budget. Menu & daftar belanja ikut menyesuaikan.</li>' +
+  '<li><b>Pilih menu sendiri:</b> tekan ✎ di samping nama menu, lalu pilih dari daftar. Pilihan sayur otomatis disesuaikan dengan lauknya (mis. soto dan bakso sudah lengkap dengan sayurnya). Biaya hari itu dan daftar belanja ikut dihitung ulang.</li>' +
+  '<li><b>Ganti satu hari sekaligus:</b> tekan "Ganti menu hari ini". Menu yang tadi kamu pilih sendiri di hari itu akan ikut diganti.</li>' +
+  '<li><b>Hati-hati dengan "Acak ulang" dan "Ubah jawaban":</b> keduanya menyusun ulang semua menu, jadi menu yang kamu pilih sendiri dan perubahan daftar belanja akan hilang.</li>' +
+  '<li><b>Bahan yang tidak disukai:</b> tekan "Ubah jawaban", hapus centangnya di pertanyaan lauk, lalu susun lagi.</li>' +
+  '<li><b>Ubah jumlah atau harga belanja:</b> di tab Belanja, tekan ✎ di samping barang. Isi jumlah (gram; 1 ons = 100 g, ½ kg = 500 g) dan harga di pasarmu, lalu Simpan. Total ikut berubah; tekan "Kembalikan" untuk angka semula. Buah besar seperti melon dihitung per buah.</li>' +
+  '<li><b>Harga di pasarmu beda untuk semua minggu:</b> ubah lewat "Ubah harga di pasarku (opsional)" di pertanyaan budget, supaya menu disusun sesuai budget dengan harga daerahmu. Harga di aplikasi adalah perkiraan rata-rata nasional awal Desember 2026.</li>' +
   '<li><b>Bumbu & cara masak:</b> tekan tulisan "bumbu & cara" di samping nama menu.</li>' +
   '<li><b>Simpan atau cetak:</b> tekan "Simpan PDF / Cetak" di bagian bawah hasil.</li>' +
   '<li><b>Tampilan belum berubah:</b> tarik layar ke bawah untuk memuat ulang.</li>' +
@@ -1134,7 +1138,7 @@ function siapkanCetak() {
     return "<tr><td><b>" + x.ke + "</b><br><small>" + esc(x.tanggal) + "</small></td><td>" + n([x.sahur.pokok, x.sahur.lauk, x.sahur.sayur, x.sahur.buah]) + "</td><td>Air hangat, kurma" + (x.buka.takjil ? ", " + esc(x.buka.takjil.nama) : "") + "</td><td>" + n([x.malam.pokok, x.malam.lauk, x.malam.sayur, x.malam.buah]) + "</td><td>" + rp(x.biaya) + "</td></tr>";
   }).join("") + "</tbody></table>";
   h += '<h2>Daftar belanja</h2>' + r.belanja.map(function (per) {
-    return '<div class="cetak-belanja"><b>' + esc(per.label) + " — " + rp(per.total) + "</b><p>" + per.item.map(function (x) { return "☐ " + esc(x.nama) + " " + esc(x.jumlah); }).join(" · ") + "</p></div>";
+    var pi = r.belanja.indexOf(per); return '<div class="cetak-belanja"><b>' + esc(per.label) + " — " + rp(totalBelanja(pi)) + "</b><p>" + per.item.map(function (x) { return "☐ " + esc(x.nama) + " " + esc(itemBelanja(pi, x).jumlah); }).join(" · ") + "</p></div>";
   }).join("");
   h += '<h2>Panduan singkat</h2>' + PANDUAN_HTML;
   $("#cetak").innerHTML = h;
