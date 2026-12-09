@@ -119,6 +119,14 @@ footer{text-align:center;color:var(--abu);font-size:12px;padding:24px 16px}
   .panduan{border:1px solid #ccc;page-break-inside:avoid;padding:8pt;margin-bottom:6pt}
   .peringatan{border:1px solid #b3261e;padding:6pt}
 }
+.hari .ubah,.belanja .ubah{border:0;background:none;color:#1f7a5c;font-size:15px;padding:2px 6px;cursor:pointer;margin-left:4px}
+.hari li.kosong span{color:#7a8a83;font-style:italic}
+select.pilih-menu{display:block;width:100%;margin:6px 0;padding:8px;border-radius:10px;border:1px solid #1f7a5c;font:inherit;background:#fff}
+.belanja li:not(.kat){display:flex;flex-wrap:wrap;align-items:center}.belanja li>label{flex:1 1 0;min-width:0}.belanja li>.form-ubah{flex-basis:100%}.belanja li.diubah em{color:#b4590f}
+.form-ubah{display:grid;gap:8px;width:100%;padding:10px;margin:6px 0;background:#f4f8f6;border-radius:10px}
+.form-ubah label{display:grid;gap:4px;font-size:13px}.form-ubah input{padding:8px;border-radius:8px;border:1px solid #c9d6d0;font:inherit}
+.tombol.kecil{padding:6px 14px;font-size:14px}
+.aksi-hari small{display:block;color:#7a8a83;font-size:12px;margin-top:4px}
 </style>
 </head>
 <body>
@@ -196,11 +204,11 @@ var HARGA_ACUAN = {
   singkong:     { nama: "Singkong",            satuan: "kg",    harga: 8000,  kat: "Makanan pokok" },
   oat:          { nama: "Oat",                 satuan: "kg",    harga: 45000, kat: "Makanan pokok" },
 
-  telur:        { nama: "Telur ayam",          satuan: "butir", harga: 1950,  kat: "Lauk", utama: true },
-  ayam:         { nama: "Daging ayam",         satuan: "kg",    harga: 40000, kat: "Lauk", utama: true },
-  daging_sapi:  { nama: "Daging sapi",         satuan: "kg",    harga: 140000,kat: "Lauk", utama: true },
-  ikan_kembung: { nama: "Ikan kembung",        satuan: "kg",    harga: 42000, kat: "Lauk", utama: true },
-  tongkol:      { nama: "Ikan tongkol",        satuan: "kg",    harga: 36000, kat: "Lauk" },
+  telur:        { nama: "Telur ayam",          satuan: "butir", harga: 1750,  kat: "Lauk", utama: true },
+  ayam:         { nama: "Daging ayam",         satuan: "kg",    harga: 38000, kat: "Lauk", utama: true },
+  daging_sapi:  { nama: "Daging sapi",         satuan: "kg",    harga: 145000,kat: "Lauk", utama: true },
+  ikan_kembung: { nama: "Ikan kembung",        satuan: "kg",    harga: 45000, kat: "Lauk", utama: true },
+  tongkol:      { nama: "Ikan tongkol",        satuan: "kg",    harga: 37500, kat: "Lauk" },
   lele:         { nama: "Ikan lele",           satuan: "kg",    harga: 30000, kat: "Lauk" },
   bandeng:      { nama: "Ikan bandeng",        satuan: "kg",    harga: 38000, kat: "Lauk" },
   nila:         { nama: "Ikan nila",           satuan: "kg",    harga: 35000, kat: "Lauk" },
@@ -229,9 +237,9 @@ var HARGA_ACUAN = {
   tomat:        { nama: "Tomat",               satuan: "kg",    harga: 15000, kat: "Sayur" },
 
   pisang:       { nama: "Pisang",              satuan: "kg",    harga: 18000, kat: "Buah", utama: true },
-  pepaya:       { nama: "Pepaya",              satuan: "kg",    harga: 10000, kat: "Buah" },
+  pepaya:       { nama: "Pepaya",              satuan: "kg",    harga: 12000, kat: "Buah" },
   semangka:     { nama: "Semangka",            satuan: "kg",    harga: 9000,  kat: "Buah" },
-  melon:        { nama: "Melon",               satuan: "kg",    harga: 14000, kat: "Buah" },
+  melon:        { nama: "Melon",               satuan: "kg",    harga: 16000, kat: "Buah" },
   jeruk:        { nama: "Jeruk",               satuan: "kg",    harga: 22000, kat: "Buah" },
   salak:        { nama: "Salak",               satuan: "kg",    harga: 15000, kat: "Buah" },
   jambu_biji:   { nama: "Jambu biji",          satuan: "kg",    harga: 15000, kat: "Buah" },
@@ -247,11 +255,17 @@ var HARGA_ACUAN = {
   kacang_tanah: { nama: "Kacang tanah",        satuan: "kg",    harga: 32000, kat: "Lain-lain" },
   bakso:        { nama: "Bakso frozen",        satuan: "kg",    harga: 65000, kat: "Lauk" },
   garbis:       { nama: "Garbis/blewah",       satuan: "kg",    harga: 10000, kat: "Buah" },
-  gula_pasir:   { nama: "Gula pasir",          satuan: "kg",    harga: 18000, kat: "Lain-lain" }
+  gula_pasir:   { nama: "Gula pasir",          satuan: "kg",    harga: 18700, kat: "Lain-lain" },
+  sirup:        { nama: "Sirup (botol 460 ml)",satuan: "botol", harga: 22000, kat: "Lain-lain" },
+  bihun:        { nama: "Bihun",               satuan: "kg",    harga: 26000, kat: "Makanan pokok" },
+  keripik_kentang:{nama:"Keripik/kerupuk kentang",satuan:"kg",  harga: 60000, kat: "Lain-lain" },
+  susu_cair:    { nama: "Susu cair UHT",       satuan: "liter", harga: 18000, kat: "Lain-lain" }
 };
+/* buah besar dibeli per buah (berat rata-rata gram), bukan per gram */
+var BELI_PER_BUAH = { melon: 1500, pepaya: 1000, nanas: 1000 };
 
 /* Biaya bumbu & minyak per porsi menurut cara masak (Rp, perkiraan) */
-var BUMBU_PER_PORSI = { goreng: 1200, santan: 900, semur: 1000, tumis: 800, rebus: 500, kukus: 600, bakar: 900, bacem: 900, mentah: 300 };
+var BUMBU_PER_PORSI = { goreng: 1400, santan: 1050, semur: 1150, tumis: 950, rebus: 600, kukus: 700, bakar: 1050, bacem: 1050, mentah: 350 };
 
 /* Alergen: ikan, udang, seafood (udang/cumi/kerang), telur, kacang, susu, gluten (tepung terigu), santan.
    Tag: cepat (siap <=15 menit), malam (bisa dimasak malam & dipanaskan untuk sahur), asin, kecap, manis.
@@ -261,7 +275,7 @@ var RESEP = [
   /* ---------- LAUK ---------- */
   { id:"L01", jenis:"lauk", nama:"Telur dadar sayur", bahan:[["telur",1.5],["wortel",15]], metode:"goreng", alergen:["telur"], pedas:0, tag:["cepat"], hewani:true,
     cara:"Kocok telur dengan wortel serut & daun bawang, beri sedikit garam. Dadar tipis dengan 1 sdm minyak." },
-  { id:"L02", jenis:"lauk", nama:"Telur rebus balado", bahan:[["telur",1.5],["tomat",20]], metode:"tumis", alergen:["telur"], pedas:1, tag:["cepat","malam"], hewani:true,
+  { id:"L02", jenis:"lauk", nama:"Telur balado", bahan:[["telur",1.5],["tomat",20]], metode:"tumis", alergen:["telur"], pedas:1, tag:["cepat","malam"], hewani:true,
     cara:"Rebus telur 10 menit, kupas. Tumis bawang, cabai, tomat sampai matang, masukkan telur, aduk rata." },
   { id:"L03", jenis:"lauk", nama:"Semur telur tahu", bahan:[["telur",1],["tahu",1]], metode:"semur", alergen:["telur"], pedas:0, tag:["malam","kecap"], hewani:true, daerah:"jawa",
     cara:"Rebus telur. Masak bumbu halus, kecap secukupnya, air; masukkan telur & tahu, masak sampai meresap. Panaskan ulang saat sahur." },
@@ -363,16 +377,16 @@ var RESEP = [
   { id:"S20", jenis:"sayur", nama:"Sayur bening labu siam wortel", bahan:[["labu_siam",60],["wortel",20]], metode:"rebus", alergen:[], pedas:0, tag:["cepat","malam"], cara:"Rebus labu siam & wortel dengan bawang merah iris dan daun salam." },
 
   /* ---------- TAKJIL (selalu didahului air putih hangat + kurma) ---------- */
-  { id:"T01", jenis:"takjil", nama:"Kolak pisang ubi", bahan:[["pisang",50],["ubi",40],["gula_merah",8],["santan",0.3]], metode:"santan", alergen:["santan"], gula:8, tag:["manis"], cara:"Rebus ubi, masukkan pisang, gula merah sedikit, santan encer, daun pandan." },
+  { id:"T01", jenis:"takjil", populer:true, nama:"Kolak pisang ubi", bahan:[["pisang",50],["ubi",40],["gula_merah",8],["santan",0.3]], metode:"santan", alergen:["santan"], gula:8, tag:["manis"], cara:"Rebus ubi, masukkan pisang, gula merah sedikit, santan encer, daun pandan." },
   { id:"T02", jenis:"takjil", nama:"Bubur kacang hijau", bahan:[["kacang_hijau",30],["gula_merah",8],["santan",0.2]], metode:"santan", alergen:["santan"], gula:8, tag:["manis","malam"], cara:"Rendam kacang hijau semalam, rebus sampai pecah, beri gula merah sedikit dan santan encer." },
-  { id:"T03", jenis:"takjil", nama:"Es buah segar tanpa sirup", bahan:[["semangka",60],["melon",50],["pepaya",40]], metode:"mentah", alergen:[], gula:0, tag:[], cara:"Potong dadu buah, tambah air dingin/es batu dan perasan jeruk. Tanpa sirup." },
-  { id:"T04", jenis:"takjil", nama:"Puding agar buah", bahan:[["agar",0.15],["pepaya",30],["gula_merah",5]], metode:"rebus", alergen:[], gula:5, tag:["malam"], cara:"Masak agar dengan sedikit gula, tuang di atas potongan buah, dinginkan." },
+  { id:"T03", jenis:"takjil", populer:true, nama:"Es buah sirup merah", bahan:[["sirup",0.05],["semangka",60],["melon",50],["pepaya",40]], metode:"mentah", alergen:[], gula:6, tag:[], cara:"Potong dadu buah, tambah air dingin, es batu, dan sirup merah secukupnya (±1,5 sdm per gelas)." },
+  { id:"T04", jenis:"takjil", populer:true, nama:"Puding agar buah", bahan:[["agar",0.15],["pepaya",30],["gula_merah",5]], metode:"rebus", alergen:[], gula:5, tag:["malam"], cara:"Masak agar dengan sedikit gula, tuang di atas potongan buah, dinginkan." },
   { id:"T05", jenis:"takjil", nama:"Pisang kukus", bahan:[["pisang",100]], metode:"kukus", alergen:[], gula:0, tag:["cepat"], cara:"Kukus pisang 10 menit, sajikan hangat." },
   { id:"T06", jenis:"takjil", nama:"Ubi rebus", bahan:[["ubi",80]], metode:"rebus", alergen:[], gula:0, tag:["cepat"], cara:"Rebus ubi sampai empuk." },
   { id:"T07", jenis:"takjil", nama:"Jagung rebus", bahan:[["jagung",120]], metode:"rebus", alergen:[], gula:0, tag:["cepat"], cara:"Rebus jagung 15 menit." },
-  { id:"T08", jenis:"takjil", nama:"Bubur sumsum", bahan:[["tepung_beras",20],["gula_merah",8],["santan",0.3]], metode:"santan", alergen:["santan"], gula:8, tag:["manis"], cara:"Masak tepung beras dengan santan encer sampai kental, siram kinca gula merah sedikit." },
+  { id:"T08", jenis:"takjil", populer:true, nama:"Bubur sumsum", bahan:[["tepung_beras",20],["gula_merah",8],["santan",0.3]], metode:"santan", alergen:["santan"], gula:8, tag:["manis"], cara:"Masak tepung beras dengan santan encer sampai kental, siram kinca gula merah sedikit." },
   { id:"T09", jenis:"takjil", nama:"Potongan semangka & melon", bahan:[["semangka",100],["melon",60]], metode:"mentah", alergen:[], gula:0, tag:["cepat"], cara:"Potong buah dingin, sajikan." },
-  { id:"T10", jenis:"takjil", nama:"Es timun serut jeruk", bahan:[["timun",60],["jeruk",30],["gula_merah",4]], metode:"mentah", alergen:[], gula:4, tag:["cepat"], cara:"Serut timun, beri perasan jeruk, sedikit gula, air & es." },
+  { id:"T10", jenis:"takjil", nama:"Es timun serut sirup", bahan:[["sirup",0.05],["timun",60],["jeruk",30],["gula_merah",4]], metode:"mentah", alergen:[], gula:4, tag:["cepat"], cara:"Serut timun, beri perasan jeruk, sedikit gula, air & es." },
   { id:"T11", jenis:"takjil", nama:"Singkong rebus kelapa", bahan:[["singkong",80],["kelapa_parut",10]], metode:"rebus", alergen:["santan"], gula:0, tag:[], cara:"Rebus singkong, taburi kelapa parut kukus sedikit garam." },
   { id:"T12", jenis:"takjil", nama:"Bakwan sayur (sesekali)", bahan:[["tepung",20],["kol",20],["wortel",15],["toge",15]], metode:"goreng", alergen:["gluten"], gula:0, tag:[], cara:"Adonan tepung + sayuran, goreng. Batasi: gorengan sebaiknya tidak setiap hari." },
 
@@ -385,16 +399,16 @@ var RESEP = [
     cara:"Iris tempe tipis dan lebar. Celupkan ke adonan mendoan, goreng sebentar dengan api sedang sampai setengah matang (masih lemas, tidak kering). Tiriskan, sajikan dengan kecap manis dan cabai rawit." },
   { id:"L44", jenis:"lauk", nama:"Telur dadar", bahan:[["telur",1.5]], metode:"goreng", alergen:["telur"], pedas:0, tag:["cepat"], hewani:true,
     cara:"Kocok telur dengan irisan daun bawang dan bawang merah, garam, dan sedikit merica. Panaskan 1 sdm minyak, tuang telur, masak api kecil sampai bagian bawah set, balik, masak sampai matang." },
-  { id:"L45", jenis:"lauk", nama:"Bakso kuah (bakso frozen, kuah bikin sendiri)", bahan:[["bakso",70],["sawi",20]], metode:"rebus", alergen:[], pedas:0, tag:["cepat","malam"], hewani:true,
-    cara:"Goreng bawang putih sampai kekuningan lalu haluskan. Didihkan air (lebih gurih pakai air rebusan tulang/ceker ayam), masukkan bawang putih, merica, garam, dan gula. Masukkan bakso, masak sampai mengapung ±5 menit, tambahkan sawi lalu matikan api. Taburi daun bawang, seledri, dan bawang goreng." },
+  { id:"L45", jenis:"lauk", nama:"Bakso kuah (bakso frozen, sawi, bihun)", bahan:[["bakso",70],["sawi",30],["bihun",15]], metode:"rebus", alergen:[], pedas:0, tag:["cepat","malam"], hewani:true,
+    cara:"Goreng bawang putih sampai kekuningan lalu haluskan. Didihkan air (lebih gurih pakai air rebusan tulang/ceker ayam), masukkan bawang putih, merica, garam, dan gula. Masukkan bakso, masak sampai mengapung ±5 menit, tambahkan sawi lalu matikan api. Sajikan dengan bihun yang sudah diseduh air panas, taburi daun bawang, seledri, dan bawang goreng." },
   { id:"L46", jenis:"lauk", nama:"Tahu bali", bahan:[["tahu",2],["tomat",15]], metode:"goreng", alergen:[], pedas:1, tag:["kecap","malam"], daerah:"jawa",
     cara:"Goreng tahu sampai kulitnya kecokelatan, tiriskan. Tumis bumbu halus bersama daun jeruk sampai harum dan matang. Beri kecap manis, gula merah, garam, dan sedikit air. Masukkan tahu, aduk sampai bumbu mengental dan meresap." },
   { id:"L47", jenis:"lauk", nama:"Tahu tempe goreng", bahan:[["tahu",1.5],["tempe",30]], metode:"goreng", alergen:[], pedas:0, tag:["cepat"],
     cara:"Potong tahu dan tempe. Rendam di air bumbu bawang putih 15 menit, tiriskan. Goreng sampai kuning keemasan. Sajikan dengan sambal atau kecap." },
   { id:"L48", jenis:"lauk", nama:"Kare ayam", bahan:[["ayam",100],["kentang",40],["santan",0.5]], metode:"santan", alergen:["santan"], pedas:0, tag:["malam"], hewani:true,
     cara:"Tumis bumbu halus bersama serai, daun salam, daun jeruk, kayu manis, dan cengkih sampai harum. Masukkan ayam, aduk sampai berubah warna. Tuang ±600 ml air, masak 15 menit. Masukkan kentang potong, lalu santan encer. Aduk terus sampai mendidih dan kentang empuk." },
-  { id:"L49", jenis:"lauk", nama:"Soto ayam", bahan:[["ayam",80],["toge",20],["kol",20],["telur",0.5]], metode:"rebus", alergen:["telur"], pedas:0, tag:["malam"], hewani:true, daerah:"jawa",
-    cara:"Rebus ayam sampai matang (±25 menit), angkat lalu suwir; kaldunya jangan dibuang. Tumis bumbu halus bersama serai, daun salam, daun jeruk, dan lengkuas sampai harum, masukkan ke kaldu, didihkan 10 menit. Rebus telur. Penyajian: nasi, tauge seduh, kol iris, suwiran ayam, telur, lalu siram kuah panas. Beri jeruk nipis, bawang goreng, dan sambal." },
+  { id:"L49", jenis:"lauk", nama:"Soto ayam (kol, tauge, bihun, keripik kentang)", bahan:[["ayam",80],["toge",20],["kol",20],["telur",0.5],["bihun",15],["keripik_kentang",6]], metode:"rebus", alergen:["telur"], pedas:0, tag:["malam"], hewani:true, daerah:"jawa",
+    cara:"Rebus ayam sampai matang (±25 menit), angkat lalu suwir; kaldunya jangan dibuang. Tumis bumbu halus bersama serai, daun salam, daun jeruk, dan lengkuas sampai harum, masukkan ke kaldu, didihkan 10 menit. Rebus telur. Penyajian: nasi, bihun seduh, tauge seduh, kol iris, suwiran ayam, telur, lalu siram kuah panas. Taburi keripik kentang. Beri jeruk nipis, bawang goreng, dan sambal." },
   { id:"L50", jenis:"lauk", nama:"Dadar jagung", bahan:[["jagung",50],["tepung",12],["telur",0.3]], metode:"goreng", alergen:["gluten","telur"], pedas:0, tag:["cepat"],
     cara:"Pipil jagung, tumbuk kasar setengahnya. Campur dengan bumbu halus, telur, tepung, irisan daun bawang dan seledri. Ambil 1 sdm adonan, goreng pipih sampai kuning kecokelatan di kedua sisi." },
   { id:"S21", jenis:"sayur", nama:"Oseng sawi hijau", bahan:[["sawi",80]], metode:"tumis", alergen:[], pedas:0, tag:["cepat"],
@@ -403,10 +417,19 @@ var RESEP = [
     cara:"Tumis bawang putih (dan bawang bombay bila ada) sampai harum. Masukkan wortel dan buncis, lalu kol dan sawi. Beri ±100 ml air, saus tiram, garam, merica, dan sedikit gula. Kentalkan dengan larutan maizena, angkat selagi sayur masih renyah." },
   { id:"S23", jenis:"sayur", nama:"Sayur bening bayam + dadar jagung", bahan:[["bayam",60],["jagung",40],["tepung",8]], metode:"rebus", alergen:["gluten"], pedas:0, tag:["cepat"],
     cara:"Sayur bening: didihkan air dengan irisan bawang merah, bawang putih, dan temu kunci, masukkan bayam, beri garam dan sedikit gula, masak 2 menit. Dadar jagung: campur pipilan jagung, tepung, dan bumbu halus, goreng pipih. Sajikan bersama." },
-  { id:"T13", jenis:"takjil", nama:"Es garbis (blewah)", bahan:[["garbis",80],["gula_pasir",6]], metode:"mentah", alergen:[], gula:6, tag:["cepat"],
+  { id:"T13", jenis:"takjil", nama:"Es garbis (blewah) sirup", bahan:[["sirup",0.05],["garbis",80],["gula_pasir",6]], metode:"mentah", alergen:[], gula:6, tag:["cepat"],
     cara:"Kerok daging garbis memanjang. Beri air matang dingin, sedikit gula atau sirup secukupnya, dan es batu. Bisa ditambah selasih." },
-  { id:"T14", jenis:"takjil", nama:"Es timun selasih", bahan:[["timun",60],["gula_pasir",6],["jeruk",15]], metode:"mentah", alergen:[], gula:6, tag:["cepat"],
+  { id:"T14", jenis:"takjil", nama:"Es timun selasih sirup", bahan:[["sirup",0.05],["timun",60],["gula_pasir",6],["jeruk",15]], metode:"mentah", alergen:[], gula:6, tag:["cepat"],
     cara:"Serut timun memanjang. Beri air matang dingin, gula secukupnya, perasan jeruk nipis, selasih yang sudah direndam, dan es batu." },
+
+  { id:"L51", jenis:"lauk", nama:"Telur bali", bahan:[["telur",1.5],["tomat",15]], metode:"goreng", alergen:["telur"], pedas:1, tag:["malam","kecap"], daerah:"jawa",
+    cara:"Rebus telur 10 menit, kupas, goreng sebentar sampai kulitnya berkerut. Tumis bumbu halus dengan daun jeruk sampai matang, beri kecap manis, gula merah, garam, dan sedikit air. Masukkan telur, masak sampai bumbu mengental." },
+  { id:"L52", jenis:"lauk", nama:"Tahu & telur bali", bahan:[["tahu",1.5],["telur",1]], metode:"goreng", alergen:["telur"], pedas:1, tag:["malam","kecap"], daerah:"jawa",
+    cara:"Goreng tahu sampai kecokelatan. Rebus telur, kupas, goreng sebentar. Tumis bumbu halus dengan daun jeruk sampai matang, beri kecap, gula merah, garam, sedikit air. Masukkan tahu dan telur, masak sampai bumbu meresap." },
+  { id:"T15", jenis:"takjil", populer:true, nama:"Kolak pisang kolang-kaling", bahan:[["pisang",60],["gula_merah",8],["santan",0.3]], metode:"santan", alergen:["santan"], gula:8, tag:["malam"],
+    cara:"Rebus air dengan gula merah, daun pandan, dan sejumput garam. Masukkan pisang potong (dan kolang-kaling bila ada), masak 5 menit. Tuang santan, aduk pelan sampai mendidih." },
+  { id:"T16", jenis:"takjil", populer:true, nama:"Puding susu", bahan:[["agar",0.15],["susu_cair",0.1],["gula_pasir",8]], metode:"rebus", alergen:["susu"], gula:8, tag:["malam"],
+    cara:"Larutkan agar-agar dan gula dengan susu cair dan sedikit air, masak sambil diaduk sampai mendidih. Tuang ke cetakan, dinginkan di kulkas sejak siang atau malam sebelumnya." },
 
   /* ---------- POKOK ---------- */
   { id:"P01", jenis:"pokok", nama:"Nasi putih", bahan:[["beras",90]], metode:"rebus", alergen:[], gi:"tinggi", cara:"" },
@@ -461,6 +484,7 @@ var BUMBU = {
   soto: "Haluskan: 6 bawang merah, 4 bawang putih, 3 kemiri, 2 cm kunyit, 2 cm jahe, ½ sdt merica. Tambahan: 2 batang serai, 3 lembar daun jeruk, 2 lembar daun salam, 2 cm lengkuas, daun bawang, garam. Pelengkap: jeruk nipis, bawang goreng, sambal."
 };
 var BUMBU_RESEP = {
+  L51:"tahu_bali", L52:"tahu_bali",
   L01:"dadar", L02:"balado", L03:"semur", L05:"bacem", L06:"tepung_goreng", L07:"bacem", L08:"sederhana", L09:"pepes", L11:"sederhana",
   L12:"kuning", L15:"kuning", L17:"opor", L18:"kuning", L19:"rica", L20:"pepes", L25:"kuning", L26:"mangut", L28:"pindang", L29:"kuning",
   L30:"woku", L31:"gulai", L32:"semur", L37:"kacang_petis", L39:"semur", L40:"pepes",
@@ -516,6 +540,43 @@ function biayaResep(r, ae, p) {
   if (r.metode && r.jenis !== "buah" && r.jenis !== "pokok") t += (BUMBU_PER_PORSI[r.metode] || 500) * ae * (FAKTOR_WILAYAH[p.wilayah] || 1);
   return t;
 }
+/* ---------- pasangan lauk & sayur yang lazim di rumah Indonesia ---------- */
+var GAYA_LAUK = {
+  goreng: ["L01","L06","L11","L15","L22","L25","L38","L41","L43","L44","L47","L50"],
+  bakar:  ["L18","L21","L29"],
+  pepes:  ["L08","L09","L20","L40","L42"],
+  manis:  ["L03","L04","L05","L07","L10","L13","L24","L32","L35","L39","L12"],
+  pedas:  ["L02","L16","L19","L23","L30","L34","L36","L46","L51","L52"],
+  kuah:   ["L14","L27","L28","L33"],
+  santan: ["L17","L26","L31","L48"],
+  mangkuk:["L45","L49","L37"]   /* soto, bakso, tahu telur: sudah lengkap dengan sayur & pelengkapnya */
+};
+var GAYA_SAYUR = {
+  bening: ["S01","S10","S20","S23","S04","S16"], asem: ["S03"], santan: ["S05","S13"],
+  tumis: ["S02","S06","S07","S08","S09","S11","S15","S17","S21","S22","S14"], urap: ["S12","S18"], lalap: ["S19"]
+};
+var COCOK = { /* gaya sayur -> gaya lauk yang serasi */
+  bening: ["goreng","bakar","pepes","manis","pedas"],
+  asem:   ["goreng","bakar","pepes","pedas","manis"],
+  santan: ["goreng","bakar","pepes","pedas","manis"],
+  tumis:  ["goreng","bakar","pepes","manis","pedas","kuah","santan"],
+  urap:   ["goreng","bakar","pepes"],
+  lalap:  ["goreng","bakar","pepes","pedas"]
+};
+function gayaDari(map, id) { for (var k in map) if (map[k].indexOf(id) >= 0) return k; return ""; }
+function lengkapSemangkuk(l) { return !!l && gayaDari(GAYA_LAUK, l.id) === "mangkuk"; }
+function cocokPasangan(l, sy) {
+  if (lengkapSemangkuk(l)) return !sy;
+  if (!sy) return false;
+  var gl = gayaDari(GAYA_LAUK, l.id), gs = gayaDari(GAYA_SAYUR, sy.id);
+  if (!gl || !gs) return true;
+  if (gs === "urap" && (l.id === "L05" || l.id === "L07")) return true; /* tempe/tahu bacem + urap/pecel */
+  return COCOK[gs].indexOf(gl) >= 0;
+}
+/* sahur: hindari yang memicu sembelit / berat dicerna */
+var BUAH_HINDARI_SAHUR = ["jambu_biji", "salak"];
+var LAUK_HINDARI_SAHUR = ["daging_sapi", "bakso"];
+
 function grupProtein(r) { return GRUP_PROTEIN[r.bahan[0][0]] || "nabati"; }
 function punya(arr, v) { return arr && arr.indexOf(v) >= 0; }
 function irisan(a, b) { return (a || []).some(function (x) { return punya(b, x); }); }
@@ -645,7 +706,7 @@ function hitungMingguan(hari, d) {
       if (punya(r.tag, "kecap")) c.kecap++;
     });
     [h.sahur.lauk, h.malam.lauk].forEach(function (r) { c.lauk[r.id] = (c.lauk[r.id] || 0) + 1; var k = r.bahan[0][0]; c.bahan[k] = (c.bahan[k] || 0) + 1; });
-    [h.sahur.sayur, h.malam.sayur].forEach(function (r) { c.sayur[r.id] = (c.sayur[r.id] || 0) + 1; });
+    [h.sahur.sayur, h.malam.sayur].forEach(function (r) { if (r) c.sayur[r.id] = (c.sayur[r.id] || 0) + 1; });
   }
   return c;
 }
@@ -666,9 +727,12 @@ function pilihHari(d, hari, pool, biaya, a, p, rnd, mode, budget, totalSebelum, 
   var minggu = hitungMingguan(hari, d);
   var lalu = [hari[d - 1], hari[d - 2]].filter(Boolean);
   var laukBaru = {}, bahanBaru = {}; lalu.forEach(function (h) { laukBaru[h.sahur.lauk.id] = 1; laukBaru[h.malam.lauk.id] = 1; bahanBaru[h.sahur.lauk.bahan[0][0]] = 1; bahanBaru[h.malam.lauk.bahan[0][0]] = 1; });
-  var sayurKemarin = {}; if (hari[d - 1]) { sayurKemarin[hari[d - 1].sahur.sayur.id] = 1; sayurKemarin[hari[d - 1].malam.sayur.id] = 1; }
+  var sayurKemarin = {}; if (hari[d - 1]) { [hari[d - 1].sahur.sayur, hari[d - 1].malam.sayur].forEach(function (x) { if (x) sayurKemarin[x.id] = 1; }); }
 
-  var laukSahur = pool.lauk.filter(function (r) { return cocokSahur(r, p); }); if (!laukSahur.length) laukSahur = pool.lauk;
+  var laukSahur = pool.lauk.filter(function (r) { return cocokSahur(r, p) && LAUK_HINDARI_SAHUR.indexOf(r.bahan[0][0]) < 0; }); if (!laukSahur.length) laukSahur = pool.lauk;
+  var buahSahur = pool.buah.filter(function (r) { return BUAH_HINDARI_SAHUR.indexOf(r.bahan[0][0]) < 0; }); if (!buahSahur.length) buahSahur = pool.buah;
+  function sayurUntuk(l, arr) { if (lengkapSemangkuk(l)) return null; var c2 = arr.filter(function (x) { return cocokPasangan(l, x); }); return ph(c2.length ? c2 : arr); }
+  var takjilPop = pool.takjil.filter(function (r) { return r.populer; });
   var sayurSahur = pool.sayur.filter(function (r) { return cocokSahur(r, p); }); if (!sayurSahur.length) sayurSahur = pool.sayur;
   var pokokUtama = pool.pokok.filter(function (r) { return r.id === "P01" || (a.pokokGiSedang && r.id === "P02"); }); if (!pokokUtama.length) pokokUtama = pool.pokok;
 
@@ -677,14 +741,18 @@ function pilihHari(d, hari, pool, biaya, a, p, rnd, mode, budget, totalSebelum, 
   var terbaik = null, skorTerbaik = Infinity;
   function ph(arr) { return pilihHemat(arr, rnd, biaya, tekanan); }
   for (var c = 0; c < 260; c++) {
+    var lS = ph(laukSahur), lM = ph(pool.lauk);
     var calon = {
-      sahur: { pokok: rnd() < 0.95 ? ph(pokokUtama) : ph(pool.pokok), lauk: ph(laukSahur), sayur: ph(sayurSahur), buah: mode.buah2x ? ph(pool.buah) : null },
-      buka: { kurma: true, takjil: mode.takjilItem && pool.takjil.length ? ph(pool.takjil) : null },
-      malam: { pokok: rnd() < 0.95 ? ph(pokokUtama) : ph(pool.pokok), lauk: ph(pool.lauk), sayur: ph(pool.sayur), buah: ph(pool.buah) }
+      sahur: { pokok: rnd() < 0.95 ? ph(pokokUtama) : ph(pool.pokok), lauk: lS, sayur: sayurUntuk(lS, sayurSahur), buah: mode.buah2x ? ph(buahSahur) : null },
+      buka: { kurma: true, takjil: mode.takjilItem && pool.takjil.length ? (takjilPop.length && rnd() < 0.45 ? ph(takjilPop) : ph(pool.takjil)) : null },
+      malam: { pokok: rnd() < 0.95 ? ph(pokokUtama) : ph(pool.pokok), lauk: lM, sayur: sayurUntuk(lM, pool.sayur), buah: ph(pool.buah) }
     };
     var skor = 0, S = calon.sahur, M = calon.malam;
     if (S.lauk.id === M.lauk.id) continue;
-    if (S.sayur.id === M.sayur.id) continue;
+    if (S.sayur && M.sayur && S.sayur.id === M.sayur.id) continue;
+    if (!cocokPasangan(S.lauk, S.sayur) || !cocokPasangan(M.lauk, M.sayur)) skor += 20;
+    if (lengkapSemangkuk(S.lauk) && lengkapSemangkuk(M.lauk)) skor += 6;
+    if (S.lauk.metode === "goreng") skor += 1.5; /* sahur: kurangi gorengan */
     if (laukBaru[S.lauk.id]) skor += 8; if (laukBaru[M.lauk.id]) skor += 8;
     [S.lauk, M.lauk].forEach(function (r) {
       var k = r.bahan[0][0], n = minggu.bahan[k] || 0, utama = k === "tahu" || k === "tempe" || k === "telur";
@@ -693,9 +761,9 @@ function pilihHari(d, hari, pool, biaya, a, p, rnd, mode, budget, totalSebelum, 
       if (!utama && n >= 2) skor += 7;                     /* mis. lele/tongkol maksimal ±2× seminggu */
     });
     if (S.lauk.bahan[0][0] === M.lauk.bahan[0][0]) skor += 5;
-    if (sayurKemarin[S.sayur.id]) skor += 3; if (sayurKemarin[M.sayur.id]) skor += 3;
+    if (S.sayur && sayurKemarin[S.sayur.id]) skor += 3; if (M.sayur && sayurKemarin[M.sayur.id]) skor += 3;
     skor += 3 * ((minggu.lauk[S.lauk.id] || 0) + (minggu.lauk[M.lauk.id] || 0));
-    skor += 1.5 * ((minggu.sayur[S.sayur.id] || 0) + (minggu.sayur[M.sayur.id] || 0));
+    skor += 1.5 * ((S.sayur ? minggu.sayur[S.sayur.id] || 0 : 0) + (M.sayur ? minggu.sayur[M.sayur.id] || 0 : 0));
     if (S.buah && M.buah && S.buah.id === M.buah.id) skor += 1;
     if (grupProtein(S.lauk) === grupProtein(M.lauk) && grupProtein(S.lauk) !== "nabati") skor += 1;
 
@@ -712,8 +780,8 @@ function pilihHari(d, hari, pool, biaya, a, p, rnd, mode, budget, totalSebelum, 
       [S.lauk, M.lauk, S.sayur, M.sayur].forEach(function (r) { if (r.daerah && punya(p.selera, r.daerah)) skor -= 0.8; });
     }
 
-    var b = biaya[S.pokok.id] + biaya[S.lauk.id] + biaya[S.sayur.id] + (S.buah ? biaya[S.buah.id] : 0) +
-            biaya[M.pokok.id] + biaya[M.lauk.id] + biaya[M.sayur.id] + biaya[M.buah.id] +
+    var b = biaya[S.pokok.id] + biaya[S.lauk.id] + (S.sayur ? biaya[S.sayur.id] : 0) + (S.buah ? biaya[S.buah.id] : 0) +
+            biaya[M.pokok.id] + biaya[M.lauk.id] + (M.sayur ? biaya[M.sayur.id] : 0) + biaya[M.buah.id] +
             (calon.buka.takjil ? biaya[calon.buka.takjil.id] : 0) + biayaKurma;
     if (budget) {
       if (b > batasHariIni) skor += 14 + (b - batasHariIni) / 400;
@@ -780,17 +848,22 @@ function daftarBelanja(hari, ae, p, kurmaQty) {
       tambah("kurma", kurmaQty);
     }
     var item = Object.keys(tot).filter(function (k) { return HARGA_ACUAN[k]; }).map(function (k) {
-      var b = HARGA_ACUAN[k], q = tot[k], tampil, biayaItem;
+      var b = HARGA_ACUAN[k], q = tot[k], tampil, biayaItem, qb, hs, sat;
+      if (b.satuan === "kg" && BELI_PER_BUAH[k]) {
+        var berat = BELI_PER_BUAH[k], nb = Math.max(1, Math.ceil(q / berat - 0.15));
+        hs = berat / 1000 * hargaSatuan(k, p); qb = nb; sat = "buah";
+        return { key: k, nama: b.nama, kat: b.kat, jumlah: nb + " buah (±" + (Math.round(nb * berat / 100) / 10).toString().replace(".", ",") + " kg)", biaya: Math.round(nb * hs / 100) * 100, q: qb, hs: hs, sat: sat };
+      }
       if (b.satuan === "kg") {
         var g = Math.ceil(q / 50) * 50;
         tampil = g >= 1000 ? (Math.round(g / 100) / 10).toString().replace(".", ",") + " kg" : g + " g";
-        biayaItem = g / 1000 * hargaSatuan(k, p);
+        biayaItem = g / 1000 * hargaSatuan(k, p); qb = g; hs = hargaSatuan(k, p); sat = "g";
       } else {
         var u = Math.ceil(q - 1e-9);
         tampil = u + " " + b.satuan;
-        biayaItem = u * hargaSatuan(k, p);
+        biayaItem = u * hargaSatuan(k, p); qb = u; hs = hargaSatuan(k, p); sat = b.satuan;
       }
-      return { key: k, nama: b.nama, kat: b.kat, jumlah: tampil, biaya: Math.round(biayaItem / 100) * 100 };
+      return { key: k, nama: b.nama, kat: b.kat, jumlah: tampil, biaya: Math.round(biayaItem / 100) * 100, q: qb, hs: hs, sat: sat };
     });
     var urut = ["Makanan pokok", "Lauk", "Sayur", "Buah", "Lain-lain"];
     item.sort(function (x, y) { return urut.indexOf(x.kat) - urut.indexOf(y.kat) || x.nama.localeCompare(y.nama); });
@@ -800,17 +873,50 @@ function daftarBelanja(hari, ae, p, kurmaQty) {
   });
 }
 
+/* ---------- ubah menu sendiri ---------- */
+function resepById(id) { for (var i = 0; i < RESEP.length; i++) if (RESEP[i].id === id) return RESEP[i]; return null; }
+function hitungBiayaHari(h, r) {
+  var p = r.profil, ae = r.ae, t = biayaBahan("kurma", r.kurmaQty, p);
+  [h.sahur.pokok, h.sahur.lauk, h.sahur.sayur, h.sahur.buah, h.malam.pokok, h.malam.lauk, h.malam.sayur, h.malam.buah, h.buka.takjil].forEach(function (x) { if (x) t += biayaResep(x, ae, p); });
+  return t;
+}
+function pilihanUntuk(r, h, slot) { /* daftar resep yang boleh dipilih untuk satu slot */
+  var bag = slot.split("."), jenis = bag[1] === "takjil" ? "takjil" : bag[1];
+  var opsi = RESEP.filter(function (x) { return x.jenis === jenis && bolehResep(x, r.aturan, r.profil); });
+  if (jenis === "sayur") { var l = h[bag[0]].lauk; opsi = opsi.filter(function (x) { return cocokPasangan(l, x); }); }
+  if (bag[0] === "sahur" && jenis === "buah") opsi = opsi.filter(function (x) { return BUAH_HINDARI_SAHUR.indexOf(x.bahan[0][0]) < 0; });
+  return opsi;
+}
+function terapkanUbah(r, idx, slot, id) {
+  var h = r.hari[idx], bag = slot.split("."), x = id ? resepById(id) : null;
+  if (!h || (id && !x)) return;
+  h[bag[0]][bag[1]] = x;
+  if (bag[1] === "lauk" && bag[0] !== "buka") { /* sayur ikut menyesuaikan pasangan */
+    if (lengkapSemangkuk(x)) h[bag[0]].sayur = null;
+    else if (!cocokPasangan(x, h[bag[0]].sayur)) {
+      var c = pilihanUntuk(r, h, bag[0] + ".sayur").sort(function (a, b) { return biayaResep(a, r.ae, r.profil) - biayaResep(b, r.ae, r.profil); });
+      h[bag[0]].sayur = c[0] || null;
+    }
+  }
+  h.biaya = hitungBiayaHari(h, r);
+}
+function hitungUlangRingkasan(r) {
+  var t = r.hari.reduce(function (s2, h) { return s2 + h.biaya; }, 0);
+  r.ringkasan.total = Math.round(t); r.ringkasan.rata2 = Math.round(t / r.hari.length);
+  r.belanja = daftarBelanja(r.hari, r.ae, r.profil, r.kurmaQty);
+}
+
 if (typeof module !== "undefined") module.exports = { buatRencana: buatRencana, gantiHari: gantiHari, hitungAE: hitungAE, biayaResep: biayaResep, aturanDariProfil: aturanDariProfil };
 </script>
 <script>/* ===== Piring Ramadan — TAMPILAN ===== */
 var KUNCI_SIMPAN = "piringRamadan.v1";
-var state = { langkah: 0, profil: null, acakUlang: 0, ganti: [], rencana: null, tab: "menu", token: null, catatanAI: null };
+var state = { langkah: 0, profil: null, acakUlang: 0, ganti: [], ubahMenu: {}, ubahBelanja: {}, rencana: null, tab: "menu", token: null, catatanAI: null };
 
 function $(s, el) { return (el || document).querySelector(s); }
 function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
 function rp(n) { return "Rp" + Math.round(n || 0).toLocaleString("id-ID"); }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-function simpan() { try { localStorage.setItem(KUNCI_SIMPAN, JSON.stringify({ profil: state.profil, acakUlang: state.acakUlang, ganti: state.ganti, token: state.token, centang: state.centang || {}, catatanAI: Array.isArray(state.catatanAI) ? state.catatanAI : null, catatanKunci: state.catatanKunci || "" })); } catch (e) {} }
+function simpan() { try { localStorage.setItem(KUNCI_SIMPAN, JSON.stringify({ profil: state.profil, acakUlang: state.acakUlang, ganti: state.ganti, ubahMenu: state.ubahMenu || {}, ubahBelanja: state.ubahBelanja || {}, token: state.token, centang: state.centang || {}, catatanAI: Array.isArray(state.catatanAI) ? state.catatanAI : null, catatanKunci: state.catatanKunci || "" })); } catch (e) {} }
 function muat() { try { return JSON.parse(localStorage.getItem(KUNCI_SIMPAN) || "null"); } catch (e) { return null; } }
 
 var PROFIL_AWAL = {
@@ -903,31 +1009,36 @@ function validasi() {
 function susun() {
   var r = buatRencana(state.profil, { acakUlang: state.acakUlang });
   state.ganti.forEach(function (g) { gantiHari(r, g[0], g[1]); });
+  var um = state.ubahMenu || {};
+  Object.keys(um).forEach(function (k) { var a = k.split("|"); terapkanUbah(r, +a[0], a[1], um[k]); });
+  if (Object.keys(um).length) hitungUlangRingkasan(r);
   state.rencana = r;
   simpan();
   tampilkanHasil();
   mintaCatatanAI();
 }
 
-function barisMenu(label, ikon, items, waktu) {
+function barisMenu(label, ikon, items, waktu, idx, slots) {
   return '<div class="sesi"><div class="sesi-h"><span class="ikon" aria-hidden="true">' + ikon + "</span><b>" + label + "</b>" + (waktu ? "<small>" + waktu + "</small>" : "") + "</div><ul>" +
-    items.filter(Boolean).map(function (x) {
+    items.map(function (x, n) {
+      var slot = slots && slots[n], ub = slot ? '<button type="button" class="ubah" data-ubah="' + idx + "|" + slot + '" aria-label="Ganti menu ini">✎</button>' : "";
+      if (!x) return slot && /sayur$/.test(slot) ? '<li class="kosong"><span>(sayur sudah ada di dalam mangkuk)</span>' + ub + "</li>" : "";
       if (typeof x === "string") return "<li>" + esc(x) + "</li>";
       var bb = bumbuUntuk(x);
       var isi = (bb.length ? '<p class="bumbu"><b>Bumbu (±4 porsi):</b> ' + bb.map(esc).join("<br>") + "</p>" : "") + (x.cara ? "<p><b>Cara:</b> " + esc(x.cara) + "</p>" : "");
-      return '<li><span>' + esc(x.nama) + "</span>" + (isi ? '<details><summary>' + (bb.length ? "bumbu & cara" : "cara") + "</summary>" + isi + "</details>" : "") + "</li>";
+      return '<li><span>' + esc(x.nama) + "</span>" + ub + (isi ? '<details><summary>' + (bb.length ? "bumbu & cara" : "cara") + "</summary>" + isi + "</details>" : "") + "</li>";
     }).join("") + "</ul></div>";
 }
 
 function kartuHari(h, i) {
   var r = state.rencana, kurma = punya(r.profil.kondisi, "diabetes") ? "Kurma 2–3 butir" : "Kurma 3 butir";
-  var siapMalam = [h.sahur.lauk, h.sahur.sayur].filter(function (x) { return punya(x.tag, "malam"); });
+  var siapMalam = [h.sahur.lauk, h.sahur.sayur].filter(function (x) { return x && punya(x.tag, "malam"); });
   return '<article class="hari" id="hari-' + h.ke + '"><header><div><b>Hari ' + h.ke + '</b><small>' + esc(h.tanggal) + '</small></div><span class="biaya">' + rp(h.biaya) + "</span></header>" +
-    barisMenu("Sahur", "🌙", [h.sahur.pokok, h.sahur.lauk, h.sahur.sayur, h.sahur.buah, "Air putih 2 gelas"], "") +
+    barisMenu("Sahur", "🌙", [h.sahur.pokok, h.sahur.lauk, h.sahur.sayur, h.sahur.buah, "Air putih 2 gelas"], "", i, ["sahur.pokok", "sahur.lauk", "sahur.sayur", h.sahur.buah ? "sahur.buah" : ""]) +
     (siapMalam.length ? '<p class="tip">Siapkan malam sebelumnya: ' + siapMalam.map(function (x) { return esc(x.nama); }).join(" & ") + ". Simpan di kulkas, panaskan sampai panas merata saat sahur.</p>" : "") +
-    barisMenu("Berbuka", "🌅", ["Air putih hangat", kurma, h.buka.takjil], "bertahap") +
-    barisMenu("Makan malam", "🍽️", [h.malam.pokok, h.malam.lauk, h.malam.sayur, h.malam.buah], "setelah Magrib") +
-    '<div class="aksi-hari"><button type="button" class="link" data-ganti="' + i + '">↻ Ganti menu hari ini</button></div></article>';
+    barisMenu("Berbuka", "🌅", ["Air putih hangat", kurma, h.buka.takjil], "bertahap", i, ["", "", h.buka.takjil ? "buka.takjil" : ""]) +
+    barisMenu("Makan malam", "🍽️", [h.malam.pokok, h.malam.lauk, h.malam.sayur, h.malam.buah], "setelah Magrib", i, ["malam.pokok", "malam.lauk", "malam.sayur", "malam.buah"]) +
+    '<div class="aksi-hari"><button type="button" class="link" data-ganti="' + i + '">↻ Ganti menu hari ini</button><small>Tekan ✎ untuk memilih menu sendiri</small></div></article>';
 }
 
 function tampilkanHasil() {
@@ -955,12 +1066,13 @@ function renderTab() {
     h = '<div class="lompat">' + r.hari.map(function (x) { return '<a href="#hari-' + x.ke + '">' + x.ke + "</a>"; }).join("") + "</div>" + r.hari.map(kartuHari).join("");
   } else if (state.tab === "belanja") {
     state.centang = state.centang || {};
-    h = '<p class="hint">Jumlah sudah dibulatkan ke atas. Centang yang sudah dibeli.</p>' + r.belanja.map(function (per, pi) {
+    h = '<p class="hint">Jumlah sudah dibulatkan ke atas. Centang yang sudah dibeli. Tekan ✎ untuk mengubah jumlah atau harga sesuai pasarmu (mis. daging ½ kg jadi 1 ons).</p>' + r.belanja.map(function (per, pi) {
       var kat = "";
-      return '<section class="belanja"><header><b>' + esc(per.label) + '</b><span>' + rp(per.total) + '</span></header><ul>' + per.item.map(function (x) {
+      return '<section class="belanja"><header><b>' + esc(per.label) + '</b><span>' + rp(totalBelanja(pi)) + '</span></header><ul>' + per.item.map(function (x) {
         var id = pi + ":" + x.key, head = "";
         if (x.kat !== kat) { kat = x.kat; head = '<li class="kat">' + esc(kat) + "</li>"; }
-        return head + '<li><label><input type="checkbox" data-cek="' + id + '"' + (state.centang[id] ? " checked" : "") + '><span>' + esc(x.nama) + '</span><em>' + esc(x.jumlah) + '</em><small>' + rp(x.biaya) + "</small></label></li>";
+        var v = itemBelanja(pi, x);
+        return head + '<li' + (v.diubah ? ' class="diubah"' : "") + '><label><input type="checkbox" data-cek="' + id + '"' + (state.centang[id] ? " checked" : "") + '><span>' + esc(x.nama) + '</span><em>' + esc(v.jumlah) + '</em><small>' + rp(v.biaya) + '</small></label><button type="button" class="ubah" data-ubahbelanja="' + id + '" aria-label="Ubah jumlah atau harga">✎</button></li>';
       }).join("") + '</ul><div class="aksi-belanja"><button type="button" class="link" data-salin="' + pi + '">Salin daftar</button><a class="link" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(teksBelanja(pi)) + '">Kirim ke WhatsApp</a></div></section>';
     }).join("") + '<section class="belanja"><header><b>Bumbu & dapur (cek stok)</b></header><ul>' + BUMBU_DAPUR.map(function (x) { return "<li><label><input type=\"checkbox\"><span>" + esc(x) + "</span></label></li>"; }).join("") + "</ul></section>";
   } else {
@@ -969,9 +1081,30 @@ function renderTab() {
   $("#isi-tab").innerHTML = h;
 }
 
+function satuanTeks(x, q) {
+  if (x.sat === "g") return q >= 1000 ? (Math.round(q / 100) / 10).toString().replace(".", ",") + " kg" : q + " g";
+  return q + " " + x.sat;
+}
+function itemBelanja(pi, x) {
+  var u = (state.ubahBelanja || {})[pi + ":" + x.key];
+  if (!u) return { jumlah: x.jumlah, biaya: x.biaya, diubah: false };
+  var q = u.q != null ? u.q : x.q, hs = u.hs != null ? u.hs : x.hs;
+  var biaya = x.sat === "g" ? q / 1000 * hs : q * hs;
+  return { jumlah: satuanTeks(x, q), biaya: Math.round(biaya / 100) * 100, diubah: true };
+}
+function totalBelanja(pi) { return state.rencana.belanja[pi].item.reduce(function (s2, x) { return s2 + itemBelanja(pi, x).biaya; }, 0); }
 function teksBelanja(pi) {
   var per = state.rencana.belanja[pi];
-  return "Belanja " + per.label + "\n" + per.item.map(function (x) { return "- " + x.nama + ": " + x.jumlah; }).join("\n") + "\nPerkiraan: " + rp(per.total) + "\n(dari Piring Ramadan)";
+  return "Belanja " + per.label + "\n" + per.item.map(function (x) { return "- " + x.nama + ": " + itemBelanja(pi, x).jumlah; }).join("\n") + "\nPerkiraan: " + rp(totalBelanja(pi)) + "\n(dari Piring Ramadan)";
+}
+function formUbahBelanja(id) {
+  var a = id.split(":"), pi = +a[0], x = state.rencana.belanja[pi].item.filter(function (y) { return y.key === a[1]; })[0]; if (!x) return "";
+  var u = (state.ubahBelanja || {})[id] || {}, q = u.q != null ? u.q : x.q, hs = u.hs != null ? u.hs : x.hs;
+  var lblQ = x.sat === "g" ? "Jumlah (gram, 1 ons = 100 g)" : "Jumlah (" + x.sat + ")";
+  var lblH = x.sat === "g" ? "Harga per kg" : "Harga per " + x.sat;
+  return '<div class="form-ubah" data-form="' + id + '"><label>' + lblQ + '<input type="number" inputmode="numeric" min="0" step="' + (x.sat === "g" ? 50 : 1) + '" value="' + Math.round(q) + '" data-f="q"></label>' +
+    '<label>' + lblH + ' (Rp)<input type="number" inputmode="numeric" min="0" step="500" value="' + Math.round(hs) + '" data-f="hs"></label>' +
+    '<div><button type="button" class="tombol kecil" data-simpanbelanja="' + id + '">Simpan</button> <button type="button" class="link" data-resetbelanja="' + id + '">Kembalikan</button></div></div>';
 }
 
 var PANDUAN_HTML =
@@ -1033,7 +1166,7 @@ function mintaCatatanAI() {
   apiPost({ aksi: "catatan", token: state.token,
     profil: { dewasa: p.dewasa, remaja: p.remaja, anak: p.anak, balita: p.balita, kondisi: p.kondisi, alergi: p.alergi, budget: p.budget, wilayah: p.wilayah, waktuSahur: p.waktuSahur, selera: p.selera },
     ringkasan: { rata2: r.ringkasan.rata2, hemat: r.hemat, melebihi: r.ringkasan.budget && r.ringkasan.rata2 > r.ringkasan.budget * 1.03,
-      contoh: r.hari.slice(0, 3).map(function (h) { return { sahur: h.sahur.lauk.nama + " + " + h.sahur.sayur.nama, malam: h.malam.lauk.nama + " + " + h.malam.sayur.nama }; }) }
+      contoh: r.hari.slice(0, 3).map(function (h) { return { sahur: h.sahur.lauk.nama + (h.sahur.sayur ? " + " + h.sahur.sayur.nama : ""), malam: h.malam.lauk.nama + (h.malam.sayur ? " + " + h.malam.sayur.nama : "") }; }) }
   }).then(function (j) { state.catatanAI = (j && j.catatan) || null; simpan(); renderCatatanAI(); })
     .catch(function () { state.catatanAI = null; renderCatatanAI(); });
 }
@@ -1050,7 +1183,7 @@ function mulaiAplikasi() {
   var simpanan = muat();
   if (simpanan && simpanan.profil) {
     state.profil = Object.assign({}, PROFIL_AWAL, simpanan.profil);
-    state.acakUlang = simpanan.acakUlang || 0; state.ganti = simpanan.ganti || []; state.centang = simpanan.centang || {};
+    state.acakUlang = simpanan.acakUlang || 0; state.ganti = simpanan.ganti || []; state.ubahMenu = simpanan.ubahMenu || {}; state.ubahBelanja = simpanan.ubahBelanja || {}; state.centang = simpanan.centang || {};
     susun();
   } else {
     state.profil = JSON.parse(JSON.stringify(PROFIL_AWAL));
@@ -1082,23 +1215,60 @@ document.addEventListener("click", function (e) {
   if (t.id === "btn-lanjut") {
     bacaInputLangkah(); var err = validasi(); $("#galat").textContent = err; if (err) return;
     if (state.langkah < LANGKAH.length - 1) { state.langkah++; renderLangkah(); window.scrollTo(0, 0); }
-    else { state.acakUlang = 0; state.ganti = []; state.centang = {}; susun(); window.scrollTo(0, 0); }
+    else { state.acakUlang = 0; state.ganti = []; state.ubahMenu = {}; state.ubahBelanja = {}; state.centang = {}; susun(); window.scrollTo(0, 0); }
     return;
   }
   if (t.id === "btn-kembali") { bacaInputLangkah(); state.langkah = Math.max(0, state.langkah - 1); renderLangkah(); return; }
   if (t.dataset.tab) { state.tab = t.dataset.tab; renderTab(); return; }
   if (t.dataset.ganti != null) {
     var idx = parseInt(t.dataset.ganti, 10), putaran = state.ganti.filter(function (g) { return g[0] === idx; }).length + 1;
-    state.ganti.push([idx, putaran]); gantiHari(state.rencana, idx, putaran); simpan();
+    state.ganti.push([idx, putaran]); gantiHari(state.rencana, idx, putaran);
+    Object.keys(state.ubahMenu || {}).forEach(function (k) { if (+k.split("|")[0] === idx) delete state.ubahMenu[k]; });
+    simpan();
     var kartu = $("#hari-" + (idx + 1)); kartu.outerHTML = kartuHari(state.rencana.hari[idx], idx);
     tampilkanRingkasSaja(); return;
   }
+  if (t.dataset.ubah) {
+    var a2 = t.dataset.ubah.split("|"), di = +a2[0], slot = a2[1], hh = state.rencana.hari[di];
+    var bag = slot.split("."), skr = hh[bag[0]][bag[1]];
+    var opsi = pilihanUntuk(state.rencana, hh, slot);
+    var li = t.closest("li"), sel = document.createElement("select");
+    sel.className = "pilih-menu"; sel.dataset.pilih = t.dataset.ubah;
+    sel.innerHTML = (bag[1] === "sayur" && lengkapSemangkuk(hh[bag[0]].lauk) ? '<option value="">(tanpa sayur — sudah di mangkuk)</option>' : "") +
+      opsi.map(function (x) { return '<option value="' + x.id + '"' + (skr && skr.id === x.id ? " selected" : "") + ">" + esc(x.nama) + "</option>"; }).join("");
+    li.appendChild(sel); t.remove(); try { sel.focus(); } catch (er) {}
+    return;
+  }
+  if (t.dataset.ubahbelanja) {
+    var li2 = t.closest("li"), ada = li2.querySelector(".form-ubah");
+    if (ada) { ada.remove(); return; }
+    li2.insertAdjacentHTML("beforeend", formUbahBelanja(t.dataset.ubahbelanja)); return;
+  }
+  if (t.dataset.simpanbelanja) {
+    var f = t.closest(".form-ubah"), q2 = parseFloat(f.querySelector('[data-f="q"]').value), hs2 = parseFloat(f.querySelector('[data-f="hs"]').value);
+    state.ubahBelanja = state.ubahBelanja || {};
+    state.ubahBelanja[t.dataset.simpanbelanja] = { q: isNaN(q2) ? null : Math.max(0, q2), hs: isNaN(hs2) ? null : Math.max(0, hs2) };
+    simpan(); renderTab(); return;
+  }
+  if (t.dataset.resetbelanja) { delete (state.ubahBelanja || {})[t.dataset.resetbelanja]; simpan(); renderTab(); return; }
   if (t.dataset.salin != null) { var tx = teksBelanja(+t.dataset.salin); try { navigator.clipboard.writeText(tx).then(function () { t.textContent = "Tersalin ✓"; }, function () { t.textContent = "Gagal menyalin"; }); } catch (er) { t.textContent = "Gagal menyalin"; } return; }
   if (t.id === "btn-cetak") { siapkanCetak(); try { window.print(); } catch (er) {} return; }
   if (t.id === "btn-ubah") { $("#hasil").hidden = true; $("#wizard").hidden = false; state.langkah = 0; renderLangkah(); window.scrollTo(0, 0); return; }
-  if (t.id === "btn-acak") { state.acakUlang++; state.ganti = []; susun(); return; }
+  if (t.id === "btn-acak") { state.acakUlang++; state.ganti = []; state.ubahMenu = {}; state.ubahBelanja = {}; susun(); return; }
 });
 document.addEventListener("change", function (e) {
+  if (e.target.dataset.pilih) {
+    var a3 = e.target.dataset.pilih.split("|"), di3 = +a3[0];
+    state.ubahMenu = state.ubahMenu || {};
+    state.ubahMenu[e.target.dataset.pilih] = e.target.value;
+    if (/\.lauk$/.test(a3[1])) delete state.ubahMenu[di3 + "|" + a3[1].replace("lauk", "sayur")];
+    terapkanUbah(state.rencana, di3, a3[1], e.target.value);
+    var hS = state.rencana.hari[di3];
+    if (/\.lauk$/.test(a3[1])) { var sKey = a3[1].replace("lauk", "sayur"), sB = sKey.split("."); state.ubahMenu[di3 + "|" + sKey] = hS[sB[0]].sayur ? hS[sB[0]].sayur.id : ""; }
+    hitungUlangRingkasan(state.rencana); state.ubahBelanja = {}; simpan();
+    $("#hari-" + (di3 + 1)).outerHTML = kartuHari(hS, di3);
+    tampilkanRingkasSaja(); return;
+  }
   if (e.target.dataset.cek) { state.centang = state.centang || {}; state.centang[e.target.dataset.cek] = e.target.checked; simpan(); }
 });
 function tampilkanRingkasSaja() {
