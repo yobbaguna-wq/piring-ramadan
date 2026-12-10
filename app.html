@@ -127,6 +127,9 @@ select.pilih-menu{display:block;width:100%;margin:6px 0;padding:8px;border-radiu
 .form-ubah label{display:grid;gap:4px;font-size:13px}.form-ubah input{padding:8px;border-radius:8px;border:1px solid #c9d6d0;font:inherit}
 .tombol.kecil{padding:6px 14px;font-size:14px}
 .aksi-hari small{display:block;color:#7a8a83;font-size:12px;margin-top:4px}
+#panel-gangguan{position:fixed;inset:0;background:rgba(10,40,30,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9999}
+.kotak-gangguan{background:#fff;border-radius:16px;padding:20px;max-width:360px;display:grid;gap:10px;font-size:15px}
+.kotak-gangguan p{margin:0}.kotak-gangguan .tombol{border:0;border-radius:12px;padding:12px;background:#1f7a5c;color:#fff;font:inherit;font-weight:600;cursor:pointer}.kotak-gangguan .link{border:0;background:none;color:#1f7a5c;font:inherit;font-weight:600;padding:6px;cursor:pointer}.kotak-gangguan .kecil{font-size:13px;color:#5d6b65}
 </style>
 </head>
 <body>
@@ -1289,6 +1292,35 @@ document.addEventListener("change", function (e) {
 function tampilkanRingkasSaja() {
   var tab = state.tab; tampilkanHasil(); state.tab = tab;
 }
+
+/* ---------- pengaman: kalau ada error, tampilkan pesan, bukan layar kosong ---------- */
+var panelGangguanTampil = false;
+function aturSimpanan(ubah) {
+  try { var d = JSON.parse(localStorage.getItem(KUNCI_SIMPAN) || "{}"); ubah(d); localStorage.setItem(KUNCI_SIMPAN, JSON.stringify(d)); } catch (e) {}
+}
+function tampilkanGangguan(pesan) {
+  if (panelGangguanTampil) return; panelGangguanTampil = true;
+  try {
+    var el = document.createElement("div"); el.id = "panel-gangguan";
+    el.innerHTML = '<div class="kotak-gangguan"><b>Maaf, aplikasi mengalami gangguan</b>' +
+      '<p>Data dan akses Kakak tetap aman. Coba langkah di bawah berurutan:</p>' +
+      '<button type="button" class="tombol" data-gg="muat">1. Muat ulang</button>' +
+      '<button type="button" class="tombol" data-gg="susun">2. Susun ulang menu (jawaban tetap)</button>' +
+      '<button type="button" class="link" data-gg="awal">3. Isi ulang dari awal</button>' +
+      '<p class="kecil">Kalau masih bermasalah, ' + (CONFIG.WA ? '<a href="https://wa.me/' + CONFIG.WA + '?text=' + encodeURIComponent("Halo admin, Piring Ramadan saya error: " + String(pesan || "").slice(0, 120)) + '">kirim pesan ke admin</a>' : "hubungi admin") + '.</p></div>';
+    document.body.appendChild(el);
+    el.addEventListener("click", function (e) {
+      var k = e.target.dataset && e.target.dataset.gg; if (!k) return;
+      if (k === "susun") aturSimpanan(function (d) { d.ganti = []; d.ubahMenu = {}; d.ubahBelanja = {}; d.acakUlang = (d.acakUlang || 0) + 1; });
+      if (k === "awal") aturSimpanan(function (d) { d.profil = null; d.ganti = []; d.ubahMenu = {}; d.ubahBelanja = {}; d.acakUlang = 0; d.centang = {}; });
+      location.reload();
+    });
+  } catch (e) {}
+}
+window.addEventListener("error", function (e) {
+  if (!e || !e.error) return; /* abaikan error dari ekstensi / sumber lain tanpa detail */
+  tampilkanGangguan(e.message);
+});
 
 window.addEventListener("beforeprint", function () { if (state.rencana) siapkanCetak(); });
 
