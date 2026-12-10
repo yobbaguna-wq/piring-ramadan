@@ -566,6 +566,7 @@ var COCOK = { /* gaya sayur -> gaya lauk yang serasi */
 function gayaDari(map, id) { for (var k in map) if (map[k].indexOf(id) >= 0) return k; return ""; }
 function lengkapSemangkuk(l) { return !!l && gayaDari(GAYA_LAUK, l.id) === "mangkuk"; }
 function cocokPasangan(l, sy) {
+  if (!l) return true;
   if (lengkapSemangkuk(l)) return !sy;
   if (!sy) return false;
   var gl = gayaDari(GAYA_LAUK, l.id), gs = gayaDari(GAYA_SAYUR, sy.id);
@@ -652,6 +653,11 @@ function buatRencana(p, opsi) {
   var pool = { lauk: [], sayur: [], takjil: [], pokok: [], buah: [] };
   RESEP.forEach(function (r) { if (bolehResep(r, a, p)) pool[r.jenis].push(r); });
   if (!pool.pokok.length) pool.pokok = RESEP.filter(function (r) { return r.id === "P02"; });
+  if (!pool.lauk.length) { /* pilihan protein & alergi saling meniadakan: pakai lauk nabati yang aman */
+    pool.lauk = RESEP.filter(function (r) { return r.jenis === "lauk" && !r.hewani && !(r.alergen || []).some(function (x) { return punya(p.alergi || [], x); }); });
+    if (!pool.lauk.length) pool.lauk = RESEP.filter(function (r) { return r.jenis === "lauk"; });
+  }
+  if (!pool.sayur.length) pool.sayur = RESEP.filter(function (r) { return r.jenis === "sayur"; });
   if (!pool.buah.length) pool.buah = RESEP.filter(function (r) { return r.id === "B01"; });
 
   var biaya = {}; /* cache biaya per resep untuk keluarga */
@@ -777,7 +783,7 @@ function pilihHari(d, hari, pool, biaya, a, p, rnd, mode, budget, totalSebelum, 
     if (!S.lauk.hewani && !M.lauk.hewani) skor += 2.5; /* usahakan ada protein hewani tiap hari */
     if (p.waktuSahur === "malam" && !punya(S.lauk.tag, "malam")) skor += 1.5;
     if (p.selera && p.selera.length && !punya(p.selera, "campur")) {
-      [S.lauk, M.lauk, S.sayur, M.sayur].forEach(function (r) { if (r.daerah && punya(p.selera, r.daerah)) skor -= 0.8; });
+      [S.lauk, M.lauk, S.sayur, M.sayur].forEach(function (r) { if (r && r.daerah && punya(p.selera, r.daerah)) skor -= 0.8; });
     }
 
     var b = biaya[S.pokok.id] + biaya[S.lauk.id] + (S.sayur ? biaya[S.sayur.id] : 0) + (S.buah ? biaya[S.buah.id] : 0) +
@@ -807,6 +813,11 @@ function gantiHari(rencana, idx, putaran) {
   var pool = { lauk: [], sayur: [], takjil: [], pokok: [], buah: [] };
   RESEP.forEach(function (r) { if (bolehResep(r, a, p)) pool[r.jenis].push(r); });
   if (!pool.pokok.length) pool.pokok = RESEP.filter(function (r) { return r.id === "P02"; });
+  if (!pool.lauk.length) { /* pilihan protein & alergi saling meniadakan: pakai lauk nabati yang aman */
+    pool.lauk = RESEP.filter(function (r) { return r.jenis === "lauk" && !r.hewani && !(r.alergen || []).some(function (x) { return punya(p.alergi || [], x); }); });
+    if (!pool.lauk.length) pool.lauk = RESEP.filter(function (r) { return r.jenis === "lauk"; });
+  }
+  if (!pool.sayur.length) pool.sayur = RESEP.filter(function (r) { return r.jenis === "sayur"; });
   if (!pool.buah.length) pool.buah = RESEP.filter(function (r) { return r.id === "B01"; });
   var biaya = {}; RESEP.forEach(function (r) { biaya[r.id] = biayaResep(r, ae, p); });
   var biayaKurma = biayaBahan("kurma", rencana.kurmaQty, p);
