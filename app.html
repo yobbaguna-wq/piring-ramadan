@@ -218,8 +218,8 @@ var HARGA_ACUAN = {
   teri:         { nama: "Ikan teri kering",    satuan: "kg",    harga: 120000,kat: "Lauk" },
   udang:        { nama: "Udang",               satuan: "kg",    harga: 90000, kat: "Lauk" },
   cumi:         { nama: "Cumi",                satuan: "kg",    harga: 85000, kat: "Lauk" },
-  tempe:        { nama: "Tempe",               satuan: "kg",    harga: 14000, kat: "Lauk", utama: true },
-  tahu:         { nama: "Tahu (potong sedang)",satuan: "potong",harga: 700,   kat: "Lauk", utama: true },
+  tempe:        { nama: "Tempe",               satuan: "kg",    harga: 20000, kat: "Lauk", utama: true }, /* ±Rp6.000 per papan ±300 g; harga kedelai naik Des 2026 */
+  tahu:         { nama: "Tahu",                satuan: "potong",harga: 900,   kat: "Lauk", utama: true },
   kacang_hijau: { nama: "Kacang hijau",        satuan: "kg",    harga: 25000, kat: "Lauk" },
   kacang_merah: { nama: "Kacang merah",        satuan: "kg",    harga: 30000, kat: "Lauk" },
 
@@ -262,13 +262,35 @@ var HARGA_ACUAN = {
   sirup:        { nama: "Sirup (botol 460 ml)",satuan: "botol", harga: 22000, kat: "Lain-lain" },
   bihun:        { nama: "Bihun",               satuan: "kg",    harga: 26000, kat: "Makanan pokok" },
   keripik_kentang:{nama:"Keripik/kerupuk kentang",satuan:"kg",  harga: 60000, kat: "Lain-lain" },
-  susu_cair:    { nama: "Susu cair UHT",       satuan: "liter", harga: 18000, kat: "Lain-lain" }
+  susu_cair:    { nama: "Susu cair UHT",       satuan: "liter", harga: 18000, kat: "Lain-lain" },
+  ati_ampela:   { nama: "Ati ampela ayam",     satuan: "kg",    harga: 40000, kat: "Lauk" },
+  kepala_kakap: { nama: "Kepala ikan kakap",   satuan: "kg",    harga: 45000, kat: "Lauk" },
+  ikan_asin_gabus:{nama:"Ikan asin gabus",     satuan: "kg",    harga: 160000,kat: "Lauk" },
+  pindang:      { nama: "Ikan pindang (tongkol/salem)", satuan: "kg", harga: 40000, kat: "Lauk" },
+  paru_sapi:    { nama: "Paru sapi",           satuan: "kg",    harga: 100000,kat: "Lauk" },
+  telur_puyuh:  { nama: "Telur puyuh",         satuan: "butir", harga: 450,   kat: "Lauk" },
+  sosis:        { nama: "Sosis ayam",          satuan: "kg",    harga: 55000, kat: "Lauk" },
+  jamur:        { nama: "Jamur tiram",         satuan: "kg",    harga: 25000, kat: "Sayur" },
+  petai:        { nama: "Petai",               satuan: "papan", harga: 10000, kat: "Sayur" },
+  cabai_rawit:  { nama: "Cabai rawit",         satuan: "kg",    harga: 84000, kat: "Sayur" },
+  cabai_merah:  { nama: "Cabai merah keriting",satuan: "kg",    harga: 75000, kat: "Sayur" },
+  bawang_merah: { nama: "Bawang merah",        satuan: "kg",    harga: 36500, kat: "Sayur" },
+  mie_kering:   { nama: "Mie telur kering",    satuan: "kg",    harga: 30000, kat: "Makanan pokok" },
+  soun:         { nama: "Soun",                satuan: "kg",    harga: 40000, kat: "Makanan pokok" },
+  mangga:       { nama: "Mangga",              satuan: "kg",    harga: 25000, kat: "Buah" },
+  alpukat:      { nama: "Alpukat",             satuan: "kg",    harga: 30000, kat: "Buah" },
+  kelapa_muda:  { nama: "Kelapa muda",         satuan: "buah",  harga: 12000, kat: "Buah" },
+  tepung_panir: { nama: "Tepung panir/roti",   satuan: "kg",    harga: 35000, kat: "Lain-lain" },
+  cendol:       { nama: "Cendol hijau (jadi)", satuan: "kg",    harga: 20000, kat: "Lain-lain" },
+  nata:         { nama: "Nata de coco",        satuan: "kg",    harga: 15000, kat: "Lain-lain" },
+  skm:          { nama: "Susu kental manis (sachet)", satuan: "sachet", harga: 1800, kat: "Lain-lain" }
 };
 /* buah besar dibeli per buah (berat rata-rata gram), bukan per gram */
-var BELI_PER_BUAH = { melon: 1500, pepaya: 1000, nanas: 1000 };
+var BELI_PER_BUAH = { melon: 1500, pepaya: 1000, nanas: 1000, tempe: 300 };
+var SATUAN_BELI = { tempe: "papan" }; /* selain ini: "buah" */
 
 /* Biaya bumbu & minyak per porsi menurut cara masak (Rp, perkiraan) */
-var BUMBU_PER_PORSI = { goreng: 1400, santan: 1050, semur: 1150, tumis: 950, rebus: 600, kukus: 700, bakar: 1050, bacem: 1050, mentah: 350 };
+var BUMBU_PER_PORSI = { sambal: 400, goreng: 1400, santan: 1050, semur: 1150, tumis: 950, rebus: 600, kukus: 700, bakar: 1050, bacem: 1050, mentah: 350 };
 
 /* Alergen: ikan, udang, seafood (udang/cumi/kerang), telur, kacang, susu, gluten (tepung terigu), santan.
    Tag: cepat (siap <=15 menit), malam (bisa dimasak malam & dipanaskan untuk sahur), asin, kecap, manis.
@@ -292,7 +314,7 @@ var RESEP = [
     cara:"Ungkep tahu dengan bumbu bacem sampai meresap. Panggang di teflon saat sahur." },
   { id:"L08", jenis:"lauk", nama:"Tahu kukus isi sayur", bahan:[["tahu",2],["wortel",15],["telur",0.3]], metode:"kukus", alergen:["telur"], pedas:0, tag:["malam"], hewani:false,
     cara:"Hancurkan tahu, campur wortel cincang, sedikit telur & bumbu halus (lihat bumbu di bawah). Masukkan ke wadah, kukus 20 menit." },
-  { id:"L09", jenis:"lauk", nama:"Pepes tahu kemangi", bahan:[["tahu",2],["tomat",10]], metode:"kukus", alergen:[], pedas:1, tag:["malam"], hewani:false, daerah:"sunda",
+  { id:"L09", jenis:"lauk", nama:"Pepes tahu pedas kemangi", bahan:[["tahu",2],["tomat",10]], metode:"kukus", alergen:[], pedas:1, tag:["malam"], hewani:false, daerah:"sunda",
     cara:"Campur tahu dengan bumbu halus, tomat & kemangi, bungkus daun pisang, kukus 30 menit. Bisa dibuat malam." },
   { id:"L10", jenis:"lauk", nama:"Tumis tahu tempe kecap", bahan:[["tahu",1],["tempe",40]], metode:"tumis", alergen:[], pedas:1, tag:["cepat","kecap"], hewani:false,
     cara:"Potong dadu tahu & tempe, tumis dengan bawang, cabai, sedikit kecap dan air sampai meresap." },
@@ -362,10 +384,10 @@ var RESEP = [
   { id:"S02", jenis:"sayur", nama:"Tumis kangkung bawang putih", bahan:[["kangkung",80]], metode:"tumis", alergen:[], pedas:0, tag:["cepat"], cara:"Tumis bawang putih, masukkan kangkung, api besar 2 menit. (Tanpa terasi)" },
   { id:"S03", jenis:"sayur", nama:"Sayur asem", bahan:[["labu_siam",40],["kacang_panjang",25],["jagung",30],["kacang_tanah",8]], metode:"rebus", alergen:["kacang"], pedas:0, tag:["malam"], daerah:"sunda", cara:"Rebus sayuran dengan bumbu sayur asem dan asam jawa. Bisa dipanaskan ulang." },
   { id:"S04", jenis:"sayur", nama:"Sayur sop", bahan:[["wortel",30],["kol",30],["kentang",30]], metode:"rebus", alergen:[], pedas:0, tag:["malam"], cara:"Rebus wortel & kentang, masukkan kol, bumbu bawang putih, merica, garam secukupnya." },
-  { id:"S05", jenis:"sayur", nama:"Sayur lodeh", bahan:[["labu_siam",40],["kacang_panjang",20],["terong",30],["santan",0.4]], metode:"santan", alergen:["santan"], pedas:0, tag:["malam"], daerah:"jawa", cara:"Masak sayuran dengan bumbu lodeh dan santan encer. Panaskan sampai mendidih sebelum disajikan." },
+  { id:"S05", jenis:"sayur", nama:"Sayur lodeh labu siam", bahan:[["labu_siam",40],["kacang_panjang",20],["terong",30],["santan",0.4]], metode:"santan", alergen:["santan"], pedas:0, tag:["malam"], daerah:"jawa", cara:"Masak sayuran dengan bumbu lodeh dan santan encer. Panaskan sampai mendidih sebelum disajikan." },
   { id:"S06", jenis:"sayur", nama:"Capcay kuah", bahan:[["sawi",40],["wortel",20],["kol",30],["brokoli",15]], metode:"tumis", alergen:[], pedas:0, tag:["cepat"], cara:"Tumis bawang putih, masukkan wortel, lalu sayuran lain, beri sedikit air dan larutan maizena." },
   { id:"S07", jenis:"sayur", nama:"Tumis buncis wortel", bahan:[["buncis",50],["wortel",25]], metode:"tumis", alergen:[], pedas:0, tag:["cepat","malam"], cara:"Tumis bawang, masukkan buncis & wortel iris, beri sedikit air, masak sampai layu." },
-  { id:"S08", jenis:"sayur", nama:"Tumis kacang panjang tempe", bahan:[["kacang_panjang",50],["tempe",20]], metode:"tumis", alergen:[], pedas:1, tag:["cepat"], cara:"Tumis bawang & cabai, masukkan tempe dadu lalu kacang panjang, masak sampai matang." },
+  { id:"S08", jenis:"sayur", nama:"Oseng kacang panjang tempe", bahan:[["kacang_panjang",50],["tempe",20]], metode:"tumis", alergen:[], pedas:1, tag:["cepat"], cara:"Tumis bawang & cabai, masukkan tempe dadu lalu kacang panjang, masak sampai matang." },
   { id:"S09", jenis:"sayur", nama:"Tumis tauge", bahan:[["toge",70]], metode:"tumis", alergen:[], pedas:0, tag:["cepat"], cara:"Tumis bawang putih, masukkan tauge, api besar 1 menit agar tetap renyah." },
   { id:"S10", jenis:"sayur", nama:"Sayur bening oyong", bahan:[["oyong",80]], metode:"rebus", alergen:[], pedas:0, tag:["cepat"], cara:"Didihkan air berbumbu bawang, masukkan oyong, masak 3 menit." },
   { id:"S11", jenis:"sayur", nama:"Tumis labu siam", bahan:[["labu_siam",80]], metode:"tumis", alergen:[], pedas:0, tag:["cepat","malam"], cara:"Tumis bawang, masukkan labu siam korek api, beri sedikit air, masak sampai layu." },
@@ -449,7 +471,92 @@ var RESEP = [
   { id:"B05", jenis:"buah", nama:"Jeruk",      bahan:[["jeruk",120]],     asam:true  },
   { id:"B06", jenis:"buah", nama:"Salak",      bahan:[["salak",100]],     asam:false },
   { id:"B07", jenis:"buah", nama:"Jambu biji", bahan:[["jambu_biji",150]],asam:false },
-  { id:"B08", jenis:"buah", nama:"Nanas",      bahan:[["nanas",120]],     asam:true  }
+  { id:"B08", jenis:"buah", nama:"Nanas",      bahan:[["nanas",120]],     asam:true  },
+  /* ---------- tambahan bank data (masukan pembeli, Des 2026) ---------- */
+  { id:"L53", jenis:"lauk", nama:"Ayam kemangi", bahan:[["ayam",100],["tomat",10],["cabai_rawit",3]], metode:"tumis", alergen:[], pedas:1, tag:["malam"], hewani:true, daerah:"jawa",
+    cara:"Ungkep ayam dengan bumbu kuning sampai empuk. Tumis bumbu iris, masukkan ayam, tomat dan cabai rawit, masak sampai bumbu meresap. Masukkan kemangi terakhir." },
+  { id:"L54", jenis:"lauk", nama:"Sambal goreng ati ampela", bahan:[["ati_ampela",70],["cabai_merah",6],["kentang",30]], metode:"tumis", alergen:[], pedas:1, tag:["malam"], hewani:true, daerah:"jawa",
+    cara:"Rebus ati ampela dengan salam & garam, potong dadu. Goreng kentang dadu. Tumis bumbu sampai harum, masukkan ati ampela dan kentang, beri sedikit air, masak sampai bumbu kering." },
+  { id:"L55", jenis:"lauk", nama:"Ayam lodho", bahan:[["ayam",100],["santan",0.5],["cabai_rawit",4]], metode:"santan", alergen:["santan"], pedas:2, tag:["malam"], hewani:true, daerah:"jawa",
+    cara:"Bakar/panggang ayam sebentar sampai kecokelatan. Tumis bumbu, masukkan ayam dan santan, masak api kecil sampai kuah menyusut dan meresap. Masukkan cabai rawit utuh." },
+  { id:"L56", jenis:"lauk", nama:"Ayam katsu", bahan:[["ayam",90],["tepung",10],["telur",0.3],["tepung_panir",20]], metode:"goreng", alergen:["gluten","telur"], pedas:0, tag:["malam"], hewani:true,
+    cara:"Pipihkan fillet ayam, bumbui garam & merica. Balur tepung, celup telur, gulingkan di tepung panir. Bisa disimpan beku. Goreng api sedang sampai kuning keemasan." },
+  { id:"L57", jenis:"lauk", nama:"Telur dadar ala Padang", bahan:[["telur",1.5],["tepung_beras",5],["cabai_merah",4]], metode:"goreng", alergen:["telur"], pedas:1, tag:["malam"], hewani:true, daerah:"padang",
+    cara:"Kocok telur dengan bumbu, cabai, daun bawang dan sedikit tepung beras. Goreng dengan minyak agak banyak di wajan kecil supaya tebal dan berongga, balik sekali." },
+  { id:"L58", jenis:"lauk", nama:"Mie goreng ayam (dengan sawi)", bahan:[["ayam",40],["mie_kering",60],["sawi",30],["telur",0.3]], metode:"tumis", alergen:["gluten","telur"], pedas:0, tag:["cepat","kecap"], hewani:true,
+    cara:"Rebus mie, tiriskan. Tumis bawang putih, masukkan ayam suwir dan telur orak-arik, lalu sawi dan mie. Bumbui kecap, saus tiram, garam & merica. Sudah termasuk karbohidrat, tidak perlu nasi." },
+  { id:"L59", jenis:"lauk", nama:"Rawon (tauge pendek, telur asin/rebus)", bahan:[["daging_sapi",55],["toge",20],["telur",0.5]], metode:"rebus", alergen:["telur"], pedas:0, tag:["malam"], hewani:true, daerah:"jawa",
+    cara:"Rebus daging sampai empuk. Tumis bumbu rawon (dengan kluwek), masukkan ke kaldu, masak api kecil 30 menit. Sajikan dengan tauge pendek, telur, sambal dan kerupuk." },
+  { id:"L60", jenis:"lauk", nama:"Oseng cumi pete", bahan:[["cumi",60],["petai",0.15],["cabai_merah",5]], metode:"tumis", alergen:["seafood"], pedas:2, tag:["cepat"], hewani:true,
+    cara:"Tumis bawang dan cabai iris, masukkan cumi potong dan pete. Masak sebentar (2–3 menit) supaya cumi tidak alot. Bumbui kecap sedikit, garam, gula." },
+  { id:"L61", jenis:"lauk", nama:"Pedas manis ikan asin gabus", bahan:[["ikan_asin_gabus",25],["tempe",30],["cabai_merah",5]], metode:"tumis", alergen:["ikan"], pedas:1, tag:["malam","asin","kecap"], hewani:true,
+    cara:"Rendam ikan asin di air panas 10 menit lalu goreng. Goreng tempe dadu. Tumis bumbu, beri kecap dan gula merah, masukkan ikan dan tempe, aduk sampai kering." },
+  { id:"L62", jenis:"lauk", nama:"Ayam goreng ketumbar", bahan:[["ayam",100]], metode:"goreng", alergen:[], pedas:0, tag:["malam"], hewani:true, daerah:"jawa",
+    cara:"Ungkep ayam dengan bumbu ketumbar sampai air habis. Simpan di kulkas. Goreng sebentar saat akan disajikan." },
+  { id:"L63", jenis:"lauk", nama:"Gulai kepala ikan kakap", bahan:[["kepala_kakap",120],["santan",0.5],["tomat",10]], metode:"santan", alergen:["ikan","santan"], pedas:1, tag:["malam"], hewani:true, daerah:"padang",
+    cara:"Lumuri kepala ikan dengan jeruk nipis & garam. Tumis bumbu gulai, tambahkan santan dan air, didihkan. Masukkan kepala ikan dan tomat, masak api kecil sampai matang. Jangan diaduk terlalu sering." },
+  { id:"L64", jenis:"lauk", nama:"Oseng pindang cabe", bahan:[["pindang",80],["cabai_merah",5],["cabai_rawit",3]], metode:"tumis", alergen:["ikan"], pedas:2, tag:["malam"], hewani:true, daerah:"jawa",
+    cara:"Suwir/potong ikan pindang, goreng sebentar. Tumis bawang, cabai merah & rawit iris, lengkuas dan salam. Masukkan pindang, beri sedikit air, garam dan gula." },
+  { id:"L65", jenis:"lauk", nama:"Rendang daging", bahan:[["daging_sapi",60],["santan",0.8],["kelapa_parut",10]], metode:"santan", alergen:["santan"], pedas:1, tag:["malam"], hewani:true, daerah:"padang",
+    cara:"Masak santan dengan bumbu halus dan daging di api kecil sambil diaduk 2–3 jam sampai kering dan berminyak. Tambahkan kelapa sangrai halus. Tahan beberapa hari di kulkas." },
+  { id:"L66", jenis:"lauk", nama:"Oseng mercon paru", bahan:[["paru_sapi",50],["cabai_rawit",8]], metode:"tumis", alergen:[], pedas:2, tag:["malam"], hewani:true, daerah:"jawa",
+    cara:"Rebus paru sampai empuk, potong kecil, goreng sebentar. Tumis bumbu dan cabai rawit yang banyak, masukkan paru, beri kecap sedikit, masak sampai bumbu kering. Sangat pedas." },
+  { id:"L67", jenis:"lauk", nama:"Ayam goreng balut telur (ala Padang)", bahan:[["ayam",100],["telur",0.5],["tepung_beras",5]], metode:"goreng", alergen:["telur"], pedas:0, tag:["malam"], hewani:true, daerah:"padang",
+    cara:"Ungkep ayam dengan bumbu kuning. Kocok telur dengan sedikit tepung beras dan bumbu ungkep. Celup ayam ke telur, goreng sambil disiram adonan telur sampai menempel dan renyah." },
+  { id:"L68", jenis:"lauk", nama:"Oseng suun tempe", bahan:[["tempe",40],["soun",25],["cabai_merah",3]], metode:"tumis", alergen:[], pedas:1, tag:["cepat","kecap"], hewani:false, daerah:"jawa",
+    cara:"Rendam soun air panas, tiriskan. Goreng tempe korek api sebentar. Tumis bawang dan cabai, masukkan tempe dan soun, bumbui kecap, garam, merica." },
+  { id:"L69", jenis:"lauk", nama:"Balado telur puyuh", bahan:[["telur_puyuh",6],["cabai_merah",8],["tomat",10]], metode:"tumis", alergen:["telur"], pedas:2, tag:["malam"], hewani:true, daerah:"padang",
+    cara:"Rebus dan kupas telur puyuh, goreng sebentar. Tumis bumbu balado sampai matang dan berminyak, masukkan telur puyuh, aduk rata." },
+  { id:"L70", jenis:"lauk", nama:"Krengsengan ayam", bahan:[["ayam",100],["tomat",10],["cabai_rawit",2]], metode:"tumis", alergen:[], pedas:1, tag:["malam","kecap"], hewani:true, daerah:"jawa",
+    cara:"Tumis bumbu krengsengan, masukkan ayam potong kecil, beri kecap, petis (bila suka) dan sedikit air. Masak sampai empuk dan kuah mengental." },
+  { id:"L71", jenis:"lauk", nama:"Tumis ayam jamur", bahan:[["ayam",70],["jamur",50]], metode:"tumis", alergen:[], pedas:0, tag:["cepat","malam"], hewani:true,
+    cara:"Tumis bawang putih, masukkan ayam fillet iris, lalu jamur tiram suwir. Bumbui saus tiram, garam, merica. Kentalkan sedikit maizena bila suka." },
+  { id:"L72", jenis:"lauk", nama:"Osek-osek tongkol kemangi", bahan:[["tongkol",80],["cabai_rawit",3],["tomat",10]], metode:"tumis", alergen:["ikan"], pedas:2, tag:["malam"], hewani:true, daerah:"jawa",
+    cara:"Kukus/goreng tongkol, suwir kasar. Tumis bumbu iris dan cabai, masukkan tongkol dan tomat, aduk sampai kering. Masukkan kemangi terakhir." },
+  { id:"L73", jenis:"lauk", nama:"Cumi tepung", bahan:[["cumi",70],["tepung",20]], metode:"goreng", alergen:["seafood","gluten"], pedas:0, tag:["cepat"], hewani:true,
+    cara:"Potong cumi bentuk cincin, lumuri bawang putih & garam. Gulingkan ke tepung bumbu, goreng sebentar di minyak panas sampai renyah." },
+  { id:"L74", jenis:"lauk", nama:"Nasi goreng ayam (timun & kol)", bahan:[["ayam",40],["beras",80],["telur",0.5],["kol",20],["timun",20]], metode:"tumis", alergen:["telur"], pedas:1, tag:["cepat","kecap"], hewani:true,
+    cara:"Pakai nasi dingin. Tumis bumbu nasi goreng, masukkan ayam suwir dan telur, lalu nasi dan kol iris. Bumbui kecap, garam. Sajikan dengan timun. Sudah termasuk nasi." },
+  { id:"L75", jenis:"lauk", nama:"Nasi goreng sosis", bahan:[["sosis",40],["beras",80],["telur",0.5],["kol",20],["timun",20]], metode:"tumis", alergen:["telur"], pedas:1, tag:["cepat","kecap"], hewani:true,
+    cara:"Pakai nasi dingin. Tumis bumbu, masukkan sosis iris dan telur, lalu nasi dan kol. Bumbui kecap, garam. Sajikan dengan timun. Sudah termasuk nasi." },
+  { id:"L76", jenis:"lauk", nama:"Chicken pop pedas manis", bahan:[["ayam",90],["tepung",20],["cabai_merah",3]], metode:"goreng", alergen:["gluten"], pedas:1, tag:["manis"], hewani:true,
+    cara:"Potong fillet ayam kecil, balur tepung bumbu, goreng renyah. Tumis bawang putih, saus sambal, saus tomat, sedikit kecap & gula, masukkan ayam, aduk cepat." },
+  { id:"L77", jenis:"lauk", nama:"Ayam bakar bumbu rujak", bahan:[["ayam",100],["santan",0.3],["cabai_merah",4]], metode:"bakar", alergen:["santan"], pedas:1, tag:["malam"], hewani:true, daerah:"jawa",
+    cara:"Ungkep ayam dengan bumbu rujak dan santan encer sampai kuah mengental. Simpan di kulkas. Bakar di teflon sambil diolesi sisa bumbu saat akan disajikan." },
+  { id:"S24", jenis:"sayur", nama:"Tumis daun singkong", bahan:[["daun_singkong",80]], metode:"tumis", alergen:[], pedas:0, tag:["cepat"],
+    cara:"Rebus daun singkong sampai empuk, peras, iris. Tumis bawang dan cabai, masukkan daun singkong, garam, sedikit gula." },
+  { id:"S25", jenis:"sayur", nama:"Cah sawi putih", bahan:[["sawi",80]], metode:"tumis", alergen:[], pedas:0, tag:["cepat"],
+    cara:"Tumis bawang putih, masukkan sawi putih potong, beri saus tiram sedikit dan garam. Masak sebentar agar tetap renyah." },
+  { id:"S26", jenis:"sayur", nama:"Sayur bening bayam", bahan:[["bayam",80]], metode:"rebus", alergen:[], pedas:0, tag:["cepat"],
+    cara:"Didihkan air dengan bawang merah iris dan temu kunci, masukkan bayam, beri garam & sedikit gula. Angkat begitu layu." },
+  { id:"K01", jenis:"sambal", nama:"Sambal bawang", bahan:[["cabai_rawit",6]], metode:"sambal", alergen:[], pedas:2, tag:["cepat"],
+    cara:"Ulek cabai rawit, bawang putih dan garam, siram minyak panas." },
+  { id:"K02", jenis:"sambal", nama:"Sambal tomat", bahan:[["tomat",25],["cabai_merah",4],["cabai_rawit",2]], metode:"sambal", alergen:[], pedas:1, tag:["cepat"],
+    cara:"Goreng cabai, bawang dan tomat sebentar, ulek dengan garam dan sedikit gula." },
+  { id:"K03", jenis:"sambal", nama:"Sambal terasi", bahan:[["cabai_merah",5],["cabai_rawit",2],["tomat",15]], metode:"sambal", alergen:[], pedas:2, tag:["cepat"],
+    cara:"Goreng cabai, bawang dan tomat, ulek bersama terasi bakar, garam dan gula merah." },
+  { id:"K04", jenis:"sambal", nama:"Sambal matah", bahan:[["bawang_merah",12],["cabai_rawit",4]], metode:"sambal", alergen:[], pedas:2, tag:["cepat"],
+    cara:"Iris tipis bawang merah, cabai rawit, serai dan daun jeruk. Beri garam, perasan jeruk limau, siram minyak kelapa hangat." },
+  { id:"T17", jenis:"takjil", populer:true, nama:"Es cendol", bahan:[["cendol",50],["santan",0.3],["gula_merah",10]], metode:"mentah", alergen:["santan"], gula:10, tag:["cepat"],
+    cara:"Masak gula merah dengan pandan jadi sirup. Rebus santan encer dengan sedikit garam. Sajikan cendol, sirup gula merah, santan dan es batu." },
+  { id:"T18", jenis:"takjil", populer:true, nama:"Es pisang ijo", bahan:[["pisang",60],["tepung",15],["tepung_beras",5],["santan",0.3],["sirup",0.04],["gula_pasir",4]], metode:"kukus", alergen:["gluten","santan"], gula:8, tag:["manis"],
+    cara:"Bungkus pisang kepok kukus dengan adonan tepung hijau pandan, kukus 15 menit. Sajikan dengan bubur sumsum, sirup merah dan es." },
+  { id:"T19", jenis:"takjil", nama:"Es kuwut melon", bahan:[["melon",70],["kelapa_muda",0.15],["sirup",0.03]], metode:"mentah", alergen:[], gula:5, tag:["cepat"],
+    cara:"Campur melon serut, kelapa muda kerok, biji selasih, perasan jeruk nipis, sedikit sirup dan es batu." },
+  { id:"T20", jenis:"takjil", nama:"Es sirup selasih", bahan:[["sirup",0.06]], metode:"mentah", alergen:[], gula:8, tag:["cepat"],
+    cara:"Rendam biji selasih di air sampai mengembang. Campur dengan sirup, air dingin dan es batu." },
+  { id:"T21", jenis:"takjil", populer:true, nama:"Es buah susu", bahan:[["semangka",50],["melon",40],["pepaya",30],["skm",0.5]], metode:"mentah", alergen:["susu"], gula:8, tag:["cepat"],
+    cara:"Potong dadu buah, tambah es batu dan air dingin, siram susu kental manis secukupnya." },
+  { id:"T22", jenis:"takjil", nama:"Jus mangga", bahan:[["mangga",120]], metode:"mentah", alergen:[], gula:5, tag:["cepat"],
+    cara:"Blender mangga matang dengan air dingin dan es. Mangga manis tidak perlu tambahan gula." },
+  { id:"T23", jenis:"takjil", populer:true, nama:"Jus alpukat", bahan:[["alpukat",100],["skm",0.4]], metode:"mentah", alergen:["susu"], gula:6, tag:["cepat"],
+    cara:"Blender alpukat dengan air dingin dan es, tuang ke gelas yang sudah diberi susu kental manis." },
+  { id:"T24", jenis:"takjil", nama:"Jus melon", bahan:[["melon",130]], metode:"mentah", alergen:[], gula:5, tag:["cepat"],
+    cara:"Blender melon dengan air dingin dan es. Tambah sedikit gula hanya bila melon kurang manis." },
+  { id:"T25", jenis:"takjil", nama:"Es jelly susu", bahan:[["agar",0.15],["susu_cair",0.08],["gula_pasir",8]], metode:"mentah", alergen:["susu"], gula:8, tag:["malam"],
+    cara:"Masak jelly/agar sesuai petunjuk, dinginkan, potong dadu. Sajikan dengan susu dingin dan es batu." },
+  { id:"T26", jenis:"takjil", nama:"Es sirup nata de coco", bahan:[["nata",50],["sirup",0.05]], metode:"mentah", alergen:[], gula:7, tag:["cepat"],
+    cara:"Campur nata de coco dengan sirup, air dingin dan es batu." }
 ];
 
 /* Kamus bumbu (takaran rumahan untuk ±4 porsi; sesuaikan selera) */
@@ -484,9 +591,26 @@ var BUMBU = {
   bakso_kuah: "4 siung bawang putih (goreng, lalu haluskan), ½ sdt merica, 1 sdt garam, ½ sdt gula, ±1,5 liter air atau kaldu; pelengkap: daun bawang, seledri, bawang goreng, sambal.",
   tahu_bali: "Haluskan: 8 cabai merah, 5 bawang merah, 3 bawang putih, 1 tomat, ½ cm terasi (bila suka). Tambahan: 2 sdm kecap manis, 1 sdt gula merah, garam, 2 lembar daun jeruk.",
   kare: "Haluskan: 6 bawang merah, 4 bawang putih, 3 kemiri, 2 cm kunyit, 1 cm jahe, 1 sdt ketumbar, ½ sdt jintan (atau 1 sdm bubuk kari). Tambahan: 1 batang serai, 2 lembar daun salam, 2 lembar daun jeruk, 2 cm kayu manis, 2 butir cengkih, garam & sedikit gula.",
+  sambal_goreng: "Haluskan: 6 bawang merah, 3 bawang putih, 6 cabai merah, 1 cm lengkuas. Tambahan: 2 lembar daun salam, 1 sdm gula merah, garam, sedikit air asam, 2 sdm santan kental (bila suka).",
+  lodho: "Haluskan: 8 bawang merah, 4 bawang putih, 4 kemiri, 2 cm kunyit, 2 cm kencur, 1 sdt ketumbar. Tambahan: 2 batang serai, 3 daun jeruk, 2 lembar salam, 2 cm lengkuas, cabai rawit utuh sesuai selera, garam, gula.",
+  katsu: "Bumbu ayam: ½ sdt garam, ¼ sdt merica, 1 siung bawang putih parut. Pelapis: tepung terigu, 1 butir telur kocok, tepung panir. Saus: saus tomat + saus tiram + sedikit kecap.",
+  dadar_padang: "Haluskan: 4 bawang merah, 2 bawang putih, 3 cabai merah (atau cabai giling), ½ sdt kunyit bubuk, garam. Tambahan: 2 batang daun bawang iris, 1 sdm tepung beras.",
+  mie_goreng: "Haluskan: 3 bawang merah, 3 bawang putih, 2 kemiri, ¼ sdt merica. Tambahan: 2 sdm kecap manis, 1 sdm saus tiram, garam, daun bawang.",
+  rawon: "Haluskan: 8 bawang merah, 5 bawang putih, 4 kluwek (ambil isinya, rendam air panas), 3 kemiri, 2 cm kunyit, 2 cm jahe, 1 sdt ketumbar. Tambahan: 2 batang serai, 4 lembar daun jeruk, 2 lembar salam, 2 cm lengkuas, garam, sedikit gula. Pelengkap: tauge pendek, sambal, kerupuk.",
+  tumis_pedas: "Iris: 5 bawang merah, 3 bawang putih, 5–10 cabai rawit + 4 cabai merah (sesuai selera). Tambahan: 2 cm lengkuas, 2 lembar salam, 1 sdm kecap manis, garam & gula.",
+  pedas_manis: "Iris/haluskan: 4 bawang merah, 3 bawang putih, 4 cabai merah. Tambahan: 2 sdm kecap manis, 2 sdm saus sambal, 1 sdm saus tomat, 1 sdt gula merah, garam.",
+  ketumbar: "Haluskan: 5 bawang putih, 3 bawang merah, 1½ sdm ketumbar sangrai, 2 cm kunyit, 1 sdt garam. Tambahan: 2 lembar salam, 1 batang serai, ±400 ml air untuk ungkep.",
+  rendang: "Haluskan: 10 bawang merah, 6 bawang putih, 10 cabai merah (sesuai selera), 3 cm jahe, 3 cm lengkuas, 2 cm kunyit. Tambahan: 2 batang serai, 4 daun jeruk, 1 lembar daun kunyit, 2 butir asam kandis, 100 g kelapa sangrai halus, garam. Untuk ±1 kg daging & 1,5 liter santan.",
+  krengsengan: "Iris: 6 bawang merah, 4 bawang putih, 3 cabai merah, 3 cabai rawit, 1 tomat. Tambahan: 1 sdm petis (ganti kecap bila alergi udang), 3 sdm kecap manis, 2 cm lengkuas, garam, gula.",
+  nasi_goreng: "Haluskan: 4 bawang merah, 3 bawang putih, 2 cabai merah, ½ cm terasi (bila suka). Tambahan: 2 sdm kecap manis, garam, sedikit merica. Untuk ±3 piring nasi dingin.",
+  rujak: "Haluskan: 8 bawang merah, 4 bawang putih, 6 cabai merah, 3 kemiri, 2 cm kunyit, 2 cm jahe, 1 cm terasi. Tambahan: 2 batang serai, 3 daun jeruk, 1 sdm air asam, 1 sdm gula merah, garam, 200 ml santan.",
   soto: "Haluskan: 6 bawang merah, 4 bawang putih, 3 kemiri, 2 cm kunyit, 2 cm jahe, ½ sdt merica. Tambahan: 2 batang serai, 3 lembar daun jeruk, 2 lembar daun salam, 2 cm lengkuas, daun bawang, garam. Pelengkap: jeruk nipis, bawang goreng, sambal."
 };
 var BUMBU_RESEP = {
+  L53:["kuning","tumis"], L54:"sambal_goreng", L55:"lodho", L56:"katsu", L57:"dadar_padang", L58:"mie_goreng", L59:"rawon", L60:"tumis_pedas", L61:"pedas_manis",
+  L62:"ketumbar", L63:"gulai", L64:"tumis_pedas", L65:"rendang", L66:"tumis_pedas", L67:["kuning","dadar_padang"], L68:"tumis", L69:"balado", L70:"krengsengan",
+  L71:"tumis", L72:"tumis_pedas", L73:"tepung_goreng", L74:"nasi_goreng", L75:"nasi_goreng", L76:["tepung_goreng","pedas_manis"], L77:"rujak",
+  S24:"tumis", S25:"tumis", S26:"bening",
   L51:"tahu_bali", L52:"tahu_bali",
   L01:"dadar", L02:"balado", L03:"semur", L05:"bacem", L06:"tepung_goreng", L07:"bacem", L08:"sederhana", L09:"pepes", L11:"sederhana",
   L12:"kuning", L15:"kuning", L17:"opor", L18:"kuning", L19:"rica", L20:"pepes", L25:"kuning", L26:"mangut", L28:"pindang", L29:"kuning",
@@ -515,7 +639,8 @@ var NAMA_HARI = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"]
 var NAMA_BULAN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
 
 var GRUP_PROTEIN = { ayam: "ayam", ikan_kembung: "ikan", tongkol: "ikan", lele: "ikan", bandeng: "ikan", nila: "ikan", teri: "ikan",
-  udang: "seafood", cumi: "seafood", telur: "telur", daging_sapi: "daging", tempe: "nabati", tahu: "nabati", kacang_merah: "nabati", bakso: "daging", jagung: "nabati" };
+  udang: "seafood", cumi: "seafood", telur: "telur", daging_sapi: "daging", tempe: "nabati", tahu: "nabati", kacang_merah: "nabati", bakso: "daging", jagung: "nabati",
+  ati_ampela: "ayam", kepala_kakap: "ikan", ikan_asin_gabus: "ikan", pindang: "ikan", paru_sapi: "daging", telur_puyuh: "telur", sosis: "ayam" };
 
 function acak(seed) { /* mulberry32 */
   var a = seed >>> 0;
@@ -545,18 +670,19 @@ function biayaResep(r, ae, p) {
 }
 /* ---------- pasangan lauk & sayur yang lazim di rumah Indonesia ---------- */
 var GAYA_LAUK = {
-  goreng: ["L01","L06","L11","L15","L22","L25","L38","L41","L43","L44","L47","L50"],
-  bakar:  ["L18","L21","L29"],
+  goreng: ["L01","L06","L11","L15","L22","L25","L38","L41","L43","L44","L47","L50","L56","L57","L62","L67","L73"],
+  bakar:  ["L18","L21","L29","L77"],
   pepes:  ["L08","L09","L20","L40","L42"],
-  manis:  ["L03","L04","L05","L07","L10","L13","L24","L32","L35","L39","L12"],
-  pedas:  ["L02","L16","L19","L23","L30","L34","L36","L46","L51","L52"],
+  manis:  ["L03","L04","L05","L07","L10","L13","L24","L32","L35","L39","L12","L61","L68","L70","L71"],
+  pedas:  ["L02","L16","L19","L23","L30","L34","L36","L46","L51","L52","L53","L54","L60","L64","L66","L69","L72","L76"],
   kuah:   ["L14","L27","L28","L33"],
-  santan: ["L17","L26","L31","L48"],
-  mangkuk:["L45","L49","L37"]   /* soto, bakso, tahu telur: sudah lengkap dengan sayur & pelengkapnya */
+  sepiring:["L58","L74","L75"], /* mie/nasi goreng: sudah termasuk karbohidrat & sayur */
+  santan: ["L17","L26","L31","L48","L55","L63","L65"],
+  mangkuk:["L45","L49","L37","L59"]   /* soto, bakso, tahu telur: sudah lengkap dengan sayur & pelengkapnya */
 };
 var GAYA_SAYUR = {
-  bening: ["S01","S10","S20","S23","S04","S16"], asem: ["S03"], santan: ["S05","S13"],
-  tumis: ["S02","S06","S07","S08","S09","S11","S15","S17","S21","S22","S14"], urap: ["S12","S18"], lalap: ["S19"]
+  bening: ["S01","S10","S20","S23","S04","S16","S26"], asem: ["S03"], santan: ["S05","S13"],
+  tumis: ["S02","S06","S07","S08","S09","S11","S15","S17","S21","S22","S14","S24","S25"], urap: ["S12","S18"], lalap: ["S19"]
 };
 var COCOK = { /* gaya sayur -> gaya lauk yang serasi */
   bening: ["goreng","bakar","pepes","manis","pedas"],
@@ -567,7 +693,10 @@ var COCOK = { /* gaya sayur -> gaya lauk yang serasi */
   lalap:  ["goreng","bakar","pepes","pedas"]
 };
 function gayaDari(map, id) { for (var k in map) if (map[k].indexOf(id) >= 0) return k; return ""; }
-function lengkapSemangkuk(l) { return !!l && gayaDari(GAYA_LAUK, l.id) === "mangkuk"; }
+function lengkapSemangkuk(l) { var g = l ? gayaDari(GAYA_LAUK, l.id) : ""; return g === "mangkuk" || g === "sepiring"; }
+function lengkapSepiring(l) { return !!l && gayaDari(GAYA_LAUK, l.id) === "sepiring"; }
+function perluSambal(l, sy) { var g = l ? gayaDari(GAYA_LAUK, l.id) : ""; return (g === "goreng" || g === "bakar" || g === "pepes") && !(sy && sy.id === "S19"); }
+function semuaItem(h) { return [h.sahur.pokok, h.sahur.lauk, h.sahur.sayur, h.sahur.buah, h.sahur.sambal, h.malam.pokok, h.malam.lauk, h.malam.sayur, h.malam.buah, h.malam.sambal, h.buka.takjil].filter(Boolean); }
 function cocokPasangan(l, sy) {
   if (!l) return true;
   if (lengkapSemangkuk(l)) return !sy;
@@ -579,7 +708,7 @@ function cocokPasangan(l, sy) {
 }
 /* sahur: hindari yang memicu sembelit / berat dicerna */
 var BUAH_HINDARI_SAHUR = ["jambu_biji", "salak"];
-var LAUK_HINDARI_SAHUR = ["daging_sapi", "bakso"];
+var LAUK_HINDARI_SAHUR = ["daging_sapi", "bakso", "paru_sapi"];
 
 function grupProtein(r) { return GRUP_PROTEIN[r.bahan[0][0]] || "nabati"; }
 function punya(arr, v) { return arr && arr.indexOf(v) >= 0; }
@@ -653,7 +782,7 @@ function buatRencana(p, opsi) {
   var rnd = acak(seed);
   var nHari = p.hari || 30;
 
-  var pool = { lauk: [], sayur: [], takjil: [], pokok: [], buah: [] };
+  var pool = { lauk: [], sayur: [], takjil: [], pokok: [], buah: [], sambal: [] };
   RESEP.forEach(function (r) { if (bolehResep(r, a, p)) pool[r.jenis].push(r); });
   if (!pool.pokok.length) pool.pokok = RESEP.filter(function (r) { return r.id === "P02"; });
   if (!pool.lauk.length) { /* pilihan protein & alergi saling meniadakan: pakai lauk nabati yang aman */
@@ -752,15 +881,20 @@ function pilihHari(d, hari, pool, biaya, a, p, rnd, mode, budget, totalSebelum, 
   for (var c = 0; c < 260; c++) {
     var lS = ph(laukSahur), lM = ph(pool.lauk);
     var calon = {
-      sahur: { pokok: rnd() < 0.95 ? ph(pokokUtama) : ph(pool.pokok), lauk: lS, sayur: sayurUntuk(lS, sayurSahur), buah: mode.buah2x ? ph(buahSahur) : null },
+      sahur: { pokok: lengkapSepiring(lS) ? null : rnd() < 0.95 ? ph(pokokUtama) : ph(pool.pokok), lauk: lS, sayur: sayurUntuk(lS, sayurSahur), buah: mode.buah2x ? ph(buahSahur) : null },
       buka: { kurma: true, takjil: mode.takjilItem && pool.takjil.length ? (takjilPop.length && rnd() < 0.45 ? ph(takjilPop) : ph(pool.takjil)) : null },
-      malam: { pokok: rnd() < 0.95 ? ph(pokokUtama) : ph(pool.pokok), lauk: lM, sayur: sayurUntuk(lM, pool.sayur), buah: ph(pool.buah) }
+      malam: { pokok: lengkapSepiring(lM) ? null : rnd() < 0.95 ? ph(pokokUtama) : ph(pool.pokok), lauk: lM, sayur: sayurUntuk(lM, pool.sayur), buah: ph(pool.buah) }
     };
+    if (pool.sambal.length) {
+      if (perluSambal(lM, calon.malam.sayur) && rnd() < 0.6) calon.malam.sambal = pool.sambal[Math.floor(rnd() * pool.sambal.length)];
+      if (perluSambal(lS, calon.sahur.sayur) && rnd() < 0.3) calon.sahur.sambal = pool.sambal[Math.floor(rnd() * pool.sambal.length)];
+    }
     var skor = 0, S = calon.sahur, M = calon.malam;
     if (S.lauk.id === M.lauk.id) continue;
     if (S.sayur && M.sayur && S.sayur.id === M.sayur.id) continue;
     if (!cocokPasangan(S.lauk, S.sayur) || !cocokPasangan(M.lauk, M.sayur)) skor += 20;
     if (lengkapSemangkuk(S.lauk) && lengkapSemangkuk(M.lauk)) skor += 6;
+    if (lengkapSepiring(S.lauk)) skor += 2; /* nasi/mie goreng lebih cocok untuk makan malam */
     if (S.lauk.metode === "goreng") skor += 1.5; /* sahur: kurangi gorengan */
     if (laukBaru[S.lauk.id]) skor += 8; if (laukBaru[M.lauk.id]) skor += 8;
     [S.lauk, M.lauk].forEach(function (r) {
@@ -789,9 +923,7 @@ function pilihHari(d, hari, pool, biaya, a, p, rnd, mode, budget, totalSebelum, 
       [S.lauk, M.lauk, S.sayur, M.sayur].forEach(function (r) { if (r && r.daerah && punya(p.selera, r.daerah)) skor -= 0.8; });
     }
 
-    var b = biaya[S.pokok.id] + biaya[S.lauk.id] + (S.sayur ? biaya[S.sayur.id] : 0) + (S.buah ? biaya[S.buah.id] : 0) +
-            biaya[M.pokok.id] + biaya[M.lauk.id] + (M.sayur ? biaya[M.sayur.id] : 0) + biaya[M.buah.id] +
-            (calon.buka.takjil ? biaya[calon.buka.takjil.id] : 0) + biayaKurma;
+    var b = semuaItem(calon).reduce(function (t, r) { return t + biaya[r.id]; }, 0) + biayaKurma;
     if (budget) {
       if (b > batasHariIni) skor += 14 + (b - batasHariIni) / 400;
       else skor += (batasHariIni - b) / budget * 2.5; /* manfaatkan budget untuk gizi, jangan terlalu jauh di bawah */
@@ -813,7 +945,7 @@ function tanggalKe(mulai, i) {
 function gantiHari(rencana, idx, putaran) {
   var p = rencana.profil, a = rencana.aturan, ae = rencana.ae;
   var rnd = acak(rencana.seed + 104729 * (idx + 1) + (putaran || 1) * 31);
-  var pool = { lauk: [], sayur: [], takjil: [], pokok: [], buah: [] };
+  var pool = { lauk: [], sayur: [], takjil: [], pokok: [], buah: [], sambal: [] };
   RESEP.forEach(function (r) { if (bolehResep(r, a, p)) pool[r.jenis].push(r); });
   if (!pool.pokok.length) pool.pokok = RESEP.filter(function (r) { return r.id === "P02"; });
   if (!pool.lauk.length) { /* pilihan protein & alergi saling meniadakan: pakai lauk nabati yang aman */
@@ -856,8 +988,8 @@ function daftarBelanja(hari, ae, p, kurmaQty) {
     function tambah(k, q) { tot[k] = (tot[k] || 0) + q; }
     for (var i = rentang[0]; i < rentang[1]; i++) {
       var h = hari[i];
-      [h.sahur.pokok, h.sahur.lauk, h.sahur.sayur, h.sahur.buah, h.malam.pokok, h.malam.lauk, h.malam.sayur, h.malam.buah, h.buka.takjil].forEach(function (r) {
-        if (!r) return; r.bahan.forEach(function (x) { tambah(x[0], x[1] * ae); });
+      semuaItem(h).forEach(function (r) {
+        r.bahan.forEach(function (x) { tambah(x[0], x[1] * ae); });
       });
       tambah("kurma", kurmaQty);
     }
@@ -865,8 +997,8 @@ function daftarBelanja(hari, ae, p, kurmaQty) {
       var b = HARGA_ACUAN[k], q = tot[k], tampil, biayaItem, qb, hs, sat;
       if (b.satuan === "kg" && BELI_PER_BUAH[k]) {
         var berat = BELI_PER_BUAH[k], nb = Math.max(1, Math.ceil(q / berat - 0.15));
-        hs = berat / 1000 * hargaSatuan(k, p); qb = nb; sat = "buah";
-        return { key: k, nama: b.nama, kat: b.kat, jumlah: nb + " buah (±" + (Math.round(nb * berat / 100) / 10).toString().replace(".", ",") + " kg)", biaya: Math.round(nb * hs / 100) * 100, q: qb, hs: hs, sat: sat };
+        hs = berat / 1000 * hargaSatuan(k, p); qb = nb; sat = SATUAN_BELI[k] || "buah";
+        return { key: k, nama: b.nama, kat: b.kat, jumlah: nb + " " + sat + " (±" + (nb * berat >= 1000 ? (Math.round(nb * berat / 100) / 10).toString().replace(".", ",") + " kg" : nb * berat + " g") + ")", biaya: Math.round(nb * hs / 100) * 100, q: qb, hs: hs, sat: sat };
       }
       if (b.satuan === "kg") {
         var g = Math.ceil(q / 50) * 50;
@@ -891,7 +1023,7 @@ function daftarBelanja(hari, ae, p, kurmaQty) {
 function resepById(id) { for (var i = 0; i < RESEP.length; i++) if (RESEP[i].id === id) return RESEP[i]; return null; }
 function hitungBiayaHari(h, r) {
   var p = r.profil, ae = r.ae, t = biayaBahan("kurma", r.kurmaQty, p);
-  [h.sahur.pokok, h.sahur.lauk, h.sahur.sayur, h.sahur.buah, h.malam.pokok, h.malam.lauk, h.malam.sayur, h.malam.buah, h.buka.takjil].forEach(function (x) { if (x) t += biayaResep(x, ae, p); });
+  semuaItem(h).forEach(function (x) { t += biayaResep(x, ae, p); });
   return t;
 }
 function pilihanUntuk(r, h, slot) { /* daftar resep yang boleh dipilih untuk satu slot */
@@ -905,6 +1037,9 @@ function terapkanUbah(r, idx, slot, id) {
   var h = r.hari[idx], bag = slot.split("."), x = id ? resepById(id) : null;
   if (!h || (id && !x)) return;
   h[bag[0]][bag[1]] = x;
+  if (bag[1] === "lauk" && bag[0] !== "buka") {
+    if (lengkapSepiring(x)) h[bag[0]].pokok = null; else if (!h[bag[0]].pokok) h[bag[0]].pokok = resepById("P01");
+  }
   if (bag[1] === "lauk" && bag[0] !== "buka") { /* sayur ikut menyesuaikan pasangan */
     if (lengkapSemangkuk(x)) h[bag[0]].sayur = null;
     else if (!cocokPasangan(x, h[bag[0]].sayur)) {
@@ -982,7 +1117,8 @@ function renderLangkah() {
       '<details class="harga"><summary>Ubah harga di pasarku (opsional)</summary><small class="hint">Kosongkan untuk memakai harga acuan.</small>' +
       Object.keys(HARGA_ACUAN).filter(function (k) { return HARGA_ACUAN[k].utama; }).map(function (k) {
         var b = HARGA_ACUAN[k];
-        return '<div class="inline"><span>' + esc(b.nama) + " / " + b.satuan + '</span><input type="number" inputmode="numeric" data-harga="' + k + '" value="' + (p.hargaUser[k] || "") + '" placeholder="' + Math.round(b.harga * (FAKTOR_WILAYAH[p.wilayah] || 1)) + '"></div>';
+        var perB = SATUAN_BELI[k] && BELI_PER_BUAH[k];
+        return '<div class="inline"><span>' + esc(b.nama) + " / " + (perB ? SATUAN_BELI[k] + " (±" + BELI_PER_BUAH[k] + " g)" : b.satuan) + '</span><input type="number" inputmode="numeric" data-harga="' + k + '" value="' + (p.hargaUser[k] ? Math.round(perB ? p.hargaUser[k] * BELI_PER_BUAH[k] / 1000 : p.hargaUser[k]) : "") + '" placeholder="' + Math.round(b.harga * (FAKTOR_WILAYAH[p.wilayah] || 1)) + '"></div>';
       }).join("") + "</details></div>";
   } else if (i === 2) {
     h += '<div class="q"><label>5. Lauk yang biasa kamu masak</label>' + grupChip("protein", [["ayam", "Ayam"], ["ikan", "Ikan"], ["telur", "Telur"], ["nabati", "Tempe & tahu"], ["daging", "Daging sapi"], ["seafood", "Udang & cumi"]], true) + "</div>";
@@ -1008,7 +1144,7 @@ function renderLangkah() {
 function bacaInputLangkah() {
   var p = state.profil, b = $("#budgetLain");
   if (b && b.value) p.budget = Math.max(20000, parseInt(b.value, 10) || p.budget);
-  $$("[data-harga]").forEach(function (el) { var v = parseInt(el.value, 10); if (v > 0) p.hargaUser[el.dataset.harga] = v; else delete p.hargaUser[el.dataset.harga]; });
+  $$("[data-harga]").forEach(function (el) { var v = parseInt(el.value, 10), kk = el.dataset.harga; if (v > 0 && SATUAN_BELI[kk] && BELI_PER_BUAH[kk]) v = Math.round(v * 1000 / BELI_PER_BUAH[kk]); if (v > 0) p.hargaUser[kk] = v; else delete p.hargaUser[el.dataset.harga]; });
   var m = $("#mulai"); if (m && m.value) p.mulai = m.value;
 }
 
@@ -1036,7 +1172,7 @@ function barisMenu(label, ikon, items, waktu, idx, slots) {
   return '<div class="sesi"><div class="sesi-h"><span class="ikon" aria-hidden="true">' + ikon + "</span><b>" + label + "</b>" + (waktu ? "<small>" + waktu + "</small>" : "") + "</div><ul>" +
     items.map(function (x, n) {
       var slot = slots && slots[n], ub = slot ? '<button type="button" class="ubah" data-ubah="' + idx + "|" + slot + '" aria-label="Ganti menu ini">✎</button>' : "";
-      if (!x) return slot && /sayur$/.test(slot) ? '<li class="kosong"><span>(sayur sudah ada di dalam mangkuk)</span>' + ub + "</li>" : "";
+      if (!x) return slot && /sayur$/.test(slot) ? '<li class="kosong"><span>(sayur sudah termasuk)</span>' + ub + "</li>" : slot && /pokok$/.test(slot) ? '<li class="kosong"><span>(nasi/mie sudah termasuk)</span></li>' : "";
       if (typeof x === "string") return "<li>" + esc(x) + "</li>";
       var bb = bumbuUntuk(x);
       var isi = (bb.length ? '<p class="bumbu"><b>Bumbu (±4 porsi):</b> ' + bb.map(esc).join("<br>") + "</p>" : "") + (x.cara ? "<p><b>Cara:</b> " + esc(x.cara) + "</p>" : "");
@@ -1048,10 +1184,10 @@ function kartuHari(h, i) {
   var r = state.rencana, kurma = punya(r.profil.kondisi, "diabetes") ? "Kurma 2–3 butir" : "Kurma 3 butir";
   var siapMalam = [h.sahur.lauk, h.sahur.sayur].filter(function (x) { return x && punya(x.tag, "malam"); });
   return '<article class="hari" id="hari-' + h.ke + '"><header><div><b>Hari ' + h.ke + '</b><small>' + esc(h.tanggal) + '</small></div><span class="biaya">' + rp(h.biaya) + "</span></header>" +
-    barisMenu("Sahur", "🌙", [h.sahur.pokok, h.sahur.lauk, h.sahur.sayur, h.sahur.buah, "Air putih 2 gelas"], "", i, ["sahur.pokok", "sahur.lauk", "sahur.sayur", h.sahur.buah ? "sahur.buah" : ""]) +
+    barisMenu("Sahur", "🌙", [h.sahur.pokok, h.sahur.lauk, h.sahur.sambal, h.sahur.sayur, h.sahur.buah, "Air putih 2 gelas"], "", i, ["sahur.pokok", "sahur.lauk", h.sahur.sambal ? "sahur.sambal" : "", "sahur.sayur", h.sahur.buah ? "sahur.buah" : ""]) +
     (siapMalam.length ? '<p class="tip">Siapkan malam sebelumnya: ' + siapMalam.map(function (x) { return esc(x.nama); }).join(" & ") + ". Simpan di kulkas, panaskan sampai panas merata saat sahur.</p>" : "") +
     barisMenu("Berbuka", "🌅", ["Air putih hangat", kurma, h.buka.takjil], "bertahap", i, ["", "", h.buka.takjil ? "buka.takjil" : ""]) +
-    barisMenu("Makan malam", "🍽️", [h.malam.pokok, h.malam.lauk, h.malam.sayur, h.malam.buah], "setelah Magrib", i, ["malam.pokok", "malam.lauk", "malam.sayur", "malam.buah"]) +
+    barisMenu("Makan malam", "🍽️", [h.malam.pokok, h.malam.lauk, h.malam.sambal, h.malam.sayur, h.malam.buah], "setelah Magrib", i, ["malam.pokok", "malam.lauk", h.malam.sambal ? "malam.sambal" : "", "malam.sayur", "malam.buah"]) +
     '<div class="aksi-hari"><button type="button" class="link" data-ganti="' + i + '">↻ Ganti menu hari ini</button><small>Tekan ✎ untuk memilih menu sendiri</small></div></article>';
 }
 
@@ -1153,7 +1289,7 @@ function siapkanCetak() {
   if (r.aturan.peringatan.length) h += '<div class="peringatan"><ul>' + r.aturan.peringatan.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
   h += '<table><thead><tr><th>Hari</th><th>Sahur</th><th>Berbuka</th><th>Makan malam</th><th>Biaya</th></tr></thead><tbody>' + r.hari.map(function (x) {
     function n(a) { return a.filter(Boolean).map(function (y) { return esc(y.nama); }).join(", "); }
-    return "<tr><td><b>" + x.ke + "</b><br><small>" + esc(x.tanggal) + "</small></td><td>" + n([x.sahur.pokok, x.sahur.lauk, x.sahur.sayur, x.sahur.buah]) + "</td><td>Air hangat, kurma" + (x.buka.takjil ? ", " + esc(x.buka.takjil.nama) : "") + "</td><td>" + n([x.malam.pokok, x.malam.lauk, x.malam.sayur, x.malam.buah]) + "</td><td>" + rp(x.biaya) + "</td></tr>";
+    return "<tr><td><b>" + x.ke + "</b><br><small>" + esc(x.tanggal) + "</small></td><td>" + n([x.sahur.pokok, x.sahur.lauk, x.sahur.sambal, x.sahur.sayur, x.sahur.buah]) + "</td><td>Air hangat, kurma" + (x.buka.takjil ? ", " + esc(x.buka.takjil.nama) : "") + "</td><td>" + n([x.malam.pokok, x.malam.lauk, x.malam.sambal, x.malam.sayur, x.malam.buah]) + "</td><td>" + rp(x.biaya) + "</td></tr>";
   }).join("") + "</tbody></table>";
   h += '<h2>Daftar belanja</h2>' + r.belanja.map(function (per) {
     var pi = r.belanja.indexOf(per); return '<div class="cetak-belanja"><b>' + esc(per.label) + " — " + rp(totalBelanja(pi)) + "</b><p>" + per.item.map(function (x) { return "☐ " + esc(x.nama) + " " + esc(itemBelanja(pi, x).jumlah); }).join(" · ") + "</p></div>";
