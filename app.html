@@ -695,7 +695,7 @@ var COCOK = { /* gaya sayur -> gaya lauk yang serasi */
 function gayaDari(map, id) { for (var k in map) if (map[k].indexOf(id) >= 0) return k; return ""; }
 function lengkapSemangkuk(l) { var g = l ? gayaDari(GAYA_LAUK, l.id) : ""; return g === "mangkuk" || g === "sepiring"; }
 function lengkapSepiring(l) { return !!l && gayaDari(GAYA_LAUK, l.id) === "sepiring"; }
-function perluSambal(l, sy) { var g = l ? gayaDari(GAYA_LAUK, l.id) : ""; return (g === "goreng" || g === "bakar" || g === "pepes") && !(sy && sy.id === "S19"); }
+function perluSambal(l, sy) { var g = l ? gayaDari(GAYA_LAUK, l.id) : ""; if (l && /sambal|sambel|balado|rica|mercon|penyet|lado/i.test(l.nama)) return false; return (g === "goreng" || g === "bakar" || g === "pepes") && !(sy && sy.id === "S19"); }
 function semuaItem(h) { return [h.sahur.pokok, h.sahur.lauk, h.sahur.sayur, h.sahur.buah, h.sahur.sambal, h.malam.pokok, h.malam.lauk, h.malam.sayur, h.malam.buah, h.malam.sambal, h.buka.takjil].filter(Boolean); }
 function cocokPasangan(l, sy) {
   if (!l) return true;
