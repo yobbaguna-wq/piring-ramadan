@@ -124,7 +124,7 @@ footer{text-align:center;color:var(--abu);font-size:12px;padding:24px 16px}
 select.pilih-menu{display:block;width:100%;margin:6px 0;padding:8px;border-radius:10px;border:1px solid #1f7a5c;font:inherit;background:#fff}
 .belanja li:not(.kat){display:flex;flex-wrap:wrap;align-items:center}.belanja li>label{flex:1 1 0;min-width:0}.belanja li>.form-ubah{flex-basis:100%}.belanja li.diubah em{color:#b4590f}
 .form-ubah{display:grid;gap:8px;width:100%;padding:10px;margin:6px 0;background:#f4f8f6;border-radius:10px}
-.form-ubah label{display:grid;gap:4px;font-size:13px}.form-ubah input{padding:8px;border-radius:8px;border:1px solid #c9d6d0;font:inherit}
+.belanja .form-ubah label{display:block;grid-template-columns:none;padding:0;font-size:14px;font-weight:600;cursor:auto}.belanja .form-ubah label small{display:block;font-weight:400;color:#5d6b65;margin:2px 0 6px;grid-column:auto}.belanja .form-ubah input{display:block;width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:2px solid #1f7a5c;font-size:18px;font-weight:600;background:#fff}.form-ubah .galat{color:#b3261e;font-size:13px;font-weight:600}.belanja .form-ubah .tombol{border:0;border-radius:10px;padding:10px 18px;background:#1f7a5c;color:#fff;font-weight:600}
 .tombol.kecil{padding:6px 14px;font-size:14px}
 .aksi-hari small{display:block;color:#7a8a83;font-size:12px;margin-top:4px}
 #panel-gangguan{position:fixed;inset:0;background:rgba(10,40,30,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9999}
@@ -1103,6 +1103,7 @@ function itemBelanja(pi, x) {
   var u = (state.ubahBelanja || {})[pi + ":" + x.key];
   if (!u) return { jumlah: x.jumlah, biaya: x.biaya, diubah: false };
   var q = u.q != null ? u.q : x.q, hs = u.hs != null ? u.hs : x.hs;
+  if (q > Math.max(x.q * 5, x.sat === "g" ? 2000 : 10) || hs > Math.max(x.hs * 5, 50000)) return { jumlah: x.jumlah, biaya: x.biaya, diubah: false };
   var biaya = x.sat === "g" ? q / 1000 * hs : q * hs;
   return { jumlah: satuanTeks(x, q), biaya: Math.round(biaya / 100) * 100, diubah: true };
 }
@@ -1114,10 +1115,13 @@ function teksBelanja(pi) {
 function formUbahBelanja(id) {
   var a = id.split(":"), pi = +a[0], x = state.rencana.belanja[pi].item.filter(function (y) { return y.key === a[1]; })[0]; if (!x) return "";
   var u = (state.ubahBelanja || {})[id] || {}, q = u.q != null ? u.q : x.q, hs = u.hs != null ? u.hs : x.hs;
-  var lblQ = x.sat === "g" ? "Jumlah (gram, 1 ons = 100 g)" : "Jumlah (" + x.sat + ")";
-  var lblH = x.sat === "g" ? "Harga per kg" : "Harga per " + x.sat;
-  return '<div class="form-ubah" data-form="' + id + '"><label>' + lblQ + '<input type="number" inputmode="numeric" min="0" step="' + (x.sat === "g" ? 50 : 1) + '" value="' + Math.round(q) + '" data-f="q"></label>' +
-    '<label>' + lblH + ' (Rp)<input type="number" inputmode="numeric" min="0" step="500" value="' + Math.round(hs) + '" data-f="hs"></label>' +
+  if (q > Math.max(x.q * 5, x.sat === "g" ? 2000 : 10) || hs > Math.max(x.hs * 5, 50000)) { q = x.q; hs = x.hs; } /* data lama tidak masuk akal: mulai dari saran */
+  var lblQ = x.sat === "g" ? "Jumlah dalam gram" : "Jumlah (" + x.sat + ")";
+  var tipQ = x.sat === "g" ? "1 ons = 100 g · ½ kg = 500 g · 1 kg = 1000 g. Saran aplikasi: " + satuanTeks(x, x.q) : "Saran aplikasi: " + satuanTeks(x, x.q);
+  var lblH = x.sat === "g" ? "Harga per kg (Rp)" : "Harga per " + x.sat + " (Rp)";
+  return '<div class="form-ubah" data-form="' + id + '"><label>' + lblQ + '<small>' + esc(tipQ) + '</small><input type="number" inputmode="numeric" min="0" step="' + (x.sat === "g" ? 50 : 1) + '" value="' + Math.round(q) + '" data-f="q"></label>' +
+    '<label>' + lblH + '<small>Perkiraan aplikasi: ' + rp(x.hs) + '</small><input type="number" inputmode="numeric" min="0" step="500" value="' + Math.round(hs) + '" data-f="hs"></label>' +
+    '<div class="galat" aria-live="polite"></div>' +
     '<div><button type="button" class="tombol kecil" data-simpanbelanja="' + id + '">Simpan</button> <button type="button" class="link" data-resetbelanja="' + id + '">Kembalikan</button></div></div>';
 }
 
@@ -1264,6 +1268,13 @@ document.addEventListener("click", function (e) {
   }
   if (t.dataset.simpanbelanja) {
     var f = t.closest(".form-ubah"), q2 = parseFloat(f.querySelector('[data-f="q"]').value), hs2 = parseFloat(f.querySelector('[data-f="hs"]').value);
+    var ab = t.dataset.simpanbelanja.split(":"), xo = state.rencana.belanja[+ab[0]].item.filter(function (y) { return y.key === ab[1]; })[0];
+    var batasQ = Math.max(xo.q * 5, xo.sat === "g" ? 2000 : 10), batasH = Math.max(xo.hs * 5, 50000), salah = "";
+    if (isNaN(q2) || q2 < 0) salah = "Jumlah belum diisi dengan benar.";
+    else if (q2 > batasQ) salah = "Jumlah " + satuanTeks(xo, q2) + " terlalu banyak (lebih dari 5× saran). Periksa lagi angkanya.";
+    else if (isNaN(hs2) || hs2 <= 0) salah = "Harga belum diisi dengan benar.";
+    else if (hs2 > batasH) salah = "Harga " + rp(hs2) + " terlalu tinggi (lebih dari 5× perkiraan). Periksa lagi angkanya.";
+    if (salah) { f.querySelector(".galat").textContent = salah; return; }
     state.ubahBelanja = state.ubahBelanja || {};
     state.ubahBelanja[t.dataset.simpanbelanja] = { q: isNaN(q2) ? null : Math.max(0, q2), hs: isNaN(hs2) ? null : Math.max(0, hs2) };
     simpan(); renderTab(); return;
