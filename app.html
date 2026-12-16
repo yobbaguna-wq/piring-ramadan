@@ -127,6 +127,10 @@ select.pilih-menu{display:block;width:100%;margin:6px 0;padding:8px;border-radiu
 .belanja .form-ubah label{display:block;grid-template-columns:none;padding:0;font-size:14px;font-weight:600;cursor:auto}.belanja .form-ubah label small{display:block;font-weight:400;color:#5d6b65;margin:2px 0 6px;grid-column:auto}.belanja .form-ubah input{display:block;width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:2px solid #1f7a5c;font-size:18px;font-weight:600;background:#fff}.form-ubah .galat{color:#b3261e;font-size:13px;font-weight:600}.belanja .form-ubah .tombol{border:0;border-radius:10px;padding:10px 18px;background:#1f7a5c;color:#fff;font-weight:600}
 .tombol.kecil{padding:6px 14px;font-size:14px}
 .aksi-hari small{display:block;color:#7a8a83;font-size:12px;margin-top:4px}
+.alg{display:inline-block;font-size:11px;line-height:1.5;padding:0 7px;margin-left:6px;border-radius:999px;background:#fdeccb;color:#7a4b00;white-space:nowrap}
+.form-ubah .semua span{display:flex;align-items:center;gap:8px}.form-ubah .semua input{width:20px;height:20px;min-width:20px;margin:0;padding:0}
+.alg-ket{font-size:12px;color:#7a4b00}
+.harga h4{margin:14px 0 4px;font-size:14px}
 #panel-gangguan{position:fixed;inset:0;background:rgba(10,40,30,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9999}
 .kotak-gangguan{background:#fff;border-radius:16px;padding:20px;max-width:360px;display:grid;gap:10px;font-size:15px}
 .kotak-gangguan p{margin:0}.kotak-gangguan .tombol{border:0;border-radius:12px;padding:12px;background:#1f7a5c;color:#fff;font:inherit;font-weight:600;cursor:pointer}.kotak-gangguan .link{border:0;background:none;color:#1f7a5c;font:inherit;font-weight:600;padding:6px;cursor:pointer}.kotak-gangguan .kecil{font-size:13px;color:#5d6b65}
@@ -539,7 +543,7 @@ var RESEP = [
     cara:"Iris tipis bawang merah, cabai rawit, serai dan daun jeruk. Beri garam, perasan jeruk limau, siram minyak kelapa hangat." },
   { id:"T17", jenis:"takjil", populer:true, nama:"Es cendol", bahan:[["cendol",50],["santan",0.3],["gula_merah",10]], metode:"mentah", alergen:["santan"], gula:10, tag:["cepat"],
     cara:"Masak gula merah dengan pandan jadi sirup. Rebus santan encer dengan sedikit garam. Sajikan cendol, sirup gula merah, santan dan es batu." },
-  { id:"T18", jenis:"takjil", populer:true, nama:"Es pisang ijo", bahan:[["pisang",60],["tepung",15],["tepung_beras",5],["santan",0.3],["sirup",0.04],["gula_pasir",4]], metode:"kukus", alergen:["gluten","santan"], gula:8, tag:["manis"],
+  { id:"T18", daerah:"sulawesi", jenis:"takjil", populer:true, nama:"Es pisang ijo", bahan:[["pisang",60],["tepung",15],["tepung_beras",5],["santan",0.3],["sirup",0.04],["gula_pasir",4]], metode:"kukus", alergen:["gluten","santan"], gula:8, tag:["manis"],
     cara:"Bungkus pisang kepok kukus dengan adonan tepung hijau pandan, kukus 15 menit. Sajikan dengan bubur sumsum, sirup merah dan es." },
   { id:"T19", jenis:"takjil", nama:"Es kuwut melon", bahan:[["melon",70],["kelapa_muda",0.15],["sirup",0.03]], metode:"mentah", alergen:[], gula:5, tag:["cepat"],
     cara:"Campur melon serut, kelapa muda kerok, biji selasih, perasan jeruk nipis, sedikit sirup dan es batu." },
@@ -640,7 +644,7 @@ var NAMA_BULAN = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep",
 
 var GRUP_PROTEIN = { ayam: "ayam", ikan_kembung: "ikan", tongkol: "ikan", lele: "ikan", bandeng: "ikan", nila: "ikan", teri: "ikan",
   udang: "seafood", cumi: "seafood", telur: "telur", daging_sapi: "daging", tempe: "nabati", tahu: "nabati", kacang_merah: "nabati", bakso: "daging", jagung: "nabati",
-  ati_ampela: "ayam", kepala_kakap: "ikan", ikan_asin_gabus: "ikan", pindang: "ikan", paru_sapi: "daging", telur_puyuh: "telur", sosis: "ayam" };
+  ati_ampela: "ayam", kepala_kakap: "ikan", ikan_asin_gabus: "ikan", pindang: "ikan", patin: "ikan", oncom: "nabati", paru_sapi: "daging", telur_puyuh: "telur", sosis: "ayam" };
 
 function acak(seed) { /* mulberry32 */
   var a = seed >>> 0;
@@ -684,6 +688,7 @@ var GAYA_SAYUR = {
   bening: ["S01","S10","S20","S23","S04","S16","S26"], asem: ["S03"], santan: ["S05","S13"],
   tumis: ["S02","S06","S07","S08","S09","S11","S15","S17","S21","S22","S14","S24","S25"], urap: ["S12","S18"], lalap: ["S19"]
 };
+RESEP.forEach(function (r) { if (r.gaya) (r.jenis === "sayur" ? GAYA_SAYUR : GAYA_LAUK)[r.gaya].push(r.id); });
 var COCOK = { /* gaya sayur -> gaya lauk yang serasi */
   bening: ["goreng","bakar","pepes","manis","pedas"],
   asem:   ["goreng","bakar","pepes","pedas","manis"],
@@ -695,8 +700,8 @@ var COCOK = { /* gaya sayur -> gaya lauk yang serasi */
 function gayaDari(map, id) { for (var k in map) if (map[k].indexOf(id) >= 0) return k; return ""; }
 function lengkapSemangkuk(l) { var g = l ? gayaDari(GAYA_LAUK, l.id) : ""; return g === "mangkuk" || g === "sepiring"; }
 function lengkapSepiring(l) { return !!l && gayaDari(GAYA_LAUK, l.id) === "sepiring"; }
-function perluSambal(l, sy) { var g = l ? gayaDari(GAYA_LAUK, l.id) : ""; if (l && /sambal|sambel|balado|rica|mercon|penyet|lado/i.test(l.nama)) return false; return (g === "goreng" || g === "bakar" || g === "pepes") && !(sy && sy.id === "S19"); }
-function semuaItem(h) { return [h.sahur.pokok, h.sahur.lauk, h.sahur.sayur, h.sahur.buah, h.sahur.sambal, h.malam.pokok, h.malam.lauk, h.malam.sayur, h.malam.buah, h.malam.sambal, h.buka.takjil].filter(Boolean); }
+function perluSambal(l, sy) { var g = l ? gayaDari(GAYA_LAUK, l.id) : ""; if (l && /sambal|sambel|balado|rica|mercon|penyet|lado|dabu|cobek|gejrot/i.test(l.nama)) return false; return (g === "goreng" || g === "bakar" || g === "pepes") && !(sy && sy.id === "S19"); }
+function semuaItem(h) { return [h.sahur.pokok, h.sahur.lauk, h.sahur.sayur, h.sahur.buah, h.sahur.sambal, h.malam.pokok, h.malam.lauk, h.malam.sayur, h.malam.buah, h.malam.sambal, h.malam.pendamping, h.sahur.pendamping, h.buka.takjil].filter(Boolean); }
 function cocokPasangan(l, sy) {
   if (!l) return true;
   if (lengkapSemangkuk(l)) return !sy;
@@ -713,6 +718,63 @@ var LAUK_HINDARI_SAHUR = ["daging_sapi", "bakso", "paru_sapi"];
 function grupProtein(r) { return GRUP_PROTEIN[r.bahan[0][0]] || "nabati"; }
 function punya(arr, v) { return arr && arr.indexOf(v) >= 0; }
 function irisan(a, b) { return (a || []).some(function (x) { return punya(b, x); }); }
+
+/* ---------- alergen ----------
+   alergenLengkap = semua alergen yang pasti/umum ada (dari bahan, kemasan, dan bumbu wajib): menu DIBUANG bila cocok dengan alergi pengguna.
+   bumbuPilihan   = terasi / saus tiram / kerupuk / kecap yang bisa dihilangkan atau diganti: menu tetap ada, teks bumbunya disesuaikan. */
+var NAMA_ALERGEN = { ikan: "ikan", udang: "udang", seafood: "seafood", telur: "telur", kacang: "kacang tanah", santan: "kelapa/santan", gluten: "gandum", susu: "susu", kedelai: "kedelai" };
+var ALERGEN_BAHAN = {
+  telur: ["telur"], telur_puyuh: ["telur"], mie_kering: ["gluten", "telur"], tepung: ["gluten"], tepung_panir: ["gluten", "telur", "susu", "kedelai"],
+  bakso: ["gluten", "telur", "kedelai"], sosis: ["gluten", "telur", "susu", "kedelai"], /* produk kemasan: umum mengandung, dianggap ada */
+  tempe: ["kedelai"], tahu: ["kedelai"], oncom: ["kacang", "kedelai"], kacang_tanah: ["kacang"],
+  santan: ["santan"], kelapa_parut: ["santan"], kelapa_muda: ["santan"], nata: ["santan"], cendol: [], susu_cair: ["susu"], skm: ["susu"],
+  udang: ["udang", "seafood"], cumi: ["seafood"], ikan_kembung: ["ikan"], tongkol: ["ikan"], lele: ["ikan"], bandeng: ["ikan"], nila: ["ikan"], patin: ["ikan"], teri: ["ikan"],
+  kepala_kakap: ["ikan"], ikan_asin_gabus: ["ikan"], pindang: ["ikan"]
+};
+var BUMBU_WAJIB = { L37: ["udang", "ikan"], L70: ["udang", "ikan"], L77: ["udang", "ikan"], K03: ["udang", "ikan"], K04: ["santan"], L54: ["santan"] }; /* petis, terasi, minyak kelapa/santan yang jadi ciri masakannya */
+RESEP.forEach(function (r) {
+  var s = (r.alergen || []).slice(), teks = ((r.cara || "") + " " + bumbuUntuk(r).join(" ")).toLowerCase();
+  function tambah(x) { if (s.indexOf(x) < 0) s.push(x); }
+  (r.bahan || []).forEach(function (b) { (ALERGEN_BAHAN[b[0]] || []).forEach(tambah); });
+  (BUMBU_WAJIB[r.id] || []).forEach(tambah);
+  if (/kecap|tauco|kedelai/.test(teks)) tambah("kedelai");
+  if (/tauco/.test(teks)) tambah("gluten");
+  r.alergenLengkap = s;
+  r.bumbuPilihan = [];
+  if (/terasi/.test(teks) && !/tanpa terasi/.test(teks) && s.indexOf("udang") < 0) r.bumbuPilihan.push("terasi (udang)");
+  if (/saus tiram/.test(teks)) r.bumbuPilihan.push("saus tiram (seafood)");
+  if (/kerupuk/.test(teks)) r.bumbuPilihan.push("kerupuk (bisa mengandung udang)");
+  if (/kecap/.test(teks) && s.indexOf("gluten") < 0) r.bumbuPilihan.push("kecap (bisa mengandung gandum)");
+});
+function kenaAlergi(r, alergi) { return !!r && irisan(r.alergenLengkap, alergi); }
+/* sesuaikan teks bumbu & cara dengan alergi: bumbu pilihan dihapus, kecap diberi peringatan */
+function teksAman(teks, alergi) {
+  function buang(t, nama) {
+    return t.replace(new RegExp("(tanpa )?((½|¼|\\d+)\\s*(cm|sdt|sdm)\\s*)?" + nama + "( bakar)?( sedikit)?( \\((bila suka|bila ada)\\))?", "gi"), function (m, tanpa) { return tanpa ? m : "(tanpa " + nama + ")"; });
+  }
+  if (punya(alergi, "udang") || punya(alergi, "ikan")) teks = buang(teks, "terasi");
+  if (punya(alergi, "seafood") || punya(alergi, "udang")) teks = buang(teks, "saus tiram");
+  if (punya(alergi, "udang") || punya(alergi, "ikan")) teks = buang(teks, "kerupuk");
+  if (punya(alergi, "gluten")) teks = teks.replace(/kecap( manis)?/gi, function (m) { return m + " (pilih yang tanpa gandum, cek label)"; });
+  return teks;
+}
+/* jaring pengaman terakhir: ganti HANYA menu yang kena alergi, menu lain tidak disentuh */
+function amankanAlergi(r) {
+  var al = r.aturan.alergi, n = 0; if (!al.length) return 0;
+  r.hari.forEach(function (h, i) {
+    ["sahur.lauk", "sahur.pendamping", "sahur.sayur", "sahur.sambal", "buka.takjil", "malam.lauk", "malam.pendamping", "malam.sayur", "malam.sambal"].forEach(function (slot) {
+      var b = slot.split("."), x = h[b[0]][b[1]]; if (!kenaAlergi(x, al)) return;
+      var dekat = {}; [r.hari[i - 2], r.hari[i - 1], h, r.hari[i + 1], r.hari[i + 2]].forEach(function (y) { if (y) semuaItem(y).forEach(function (z) { dekat[z.id] = (dekat[z.id] || 0) + 1; }); });
+      var asal = biayaResep(x, r.ae, r.profil);
+      var c = pilihanUntuk(r, h, slot, true); if (slot === "sahur.lauk") { var cs = c.filter(function (y) { return cocokSahur(y, r.profil) && LAUK_HINDARI_SAHUR.indexOf(y.bahan[0][0]) < 0; }); if (cs.length) c = cs; }
+      c = c.map(function (y) { return { y: y, s: Math.abs(biayaResep(y, r.ae, r.profil) - asal) + (dekat[y.id] || 0) * 50000 }; }).sort(function (p, q) { return p.s - q.s || (p.y.id < q.y.id ? -1 : 1); });
+      n++;
+      if (c.length) terapkanUbah(r, i, slot, c[0].y.id); else { h[b[0]][b[1]] = null; h.biaya = hitungBiayaHari(h, r); }
+    });
+  });
+  if (n) hitungUlangRingkasan(r);
+  return n;
+}
 
 /* ---------- aturan dari profil ---------- */
 function aturanDariProfil(p) {
@@ -750,8 +812,10 @@ function aturanDariProfil(p) {
   return a;
 }
 
-function bolehResep(r, a, p) {
-  if (irisan(r.alergen, a.alergi)) return false;
+function bolehResep(r, a, p, lama) { /* lama: penanda alergen versi 1, hanya supaya menu pembeli lama tersusun sama (lalu diamankan oleh amankanAlergi) */
+  if (irisan(lama ? r.alergen : r.alergenLengkap, a.alergi)) return false;
+  if (r.khusus && !punya(p.selera, r.daerah)) return false; /* bahan khas daerah */
+  if (r.baru && a.pokokGiSedang && r.gi === "tinggi") return false;
   if ((r.pedas || 0) > a.pedasMaks) return false;
   if (a.tanpaAsin && punya(r.tag, "asin")) return false;
   if (r.jenis === "lauk") {
@@ -774,23 +838,48 @@ function cocokSahur(r, p) {
 }
 
 /* ---------- penyusunan ---------- */
+var VERSI_MENU = 2; /* 1 = mesin lama (menu pembeli lama tidak berubah), 2 = budget longgar + pengaman, 3 = + resep masakan daerah baru */
+var MIN_LAUK = 8;
+function susunPool(p, a, versi) {
+  if (versi >= 2) return susunPool2(p, a, versi);
+  var pool = { lauk: [], sayur: [], takjil: [], pokok: [], buah: [], sambal: [] };
+  RESEP.forEach(function (r) { if (!r.baru && bolehResep(r, a, p, true)) pool[r.jenis].push(r); });
+  if (!pool.pokok.length) pool.pokok = RESEP.filter(function (r) { return !r.baru && r.id === "P02"; });
+  if (!pool.lauk.length) { /* pilihan protein & alergi saling meniadakan: pakai lauk nabati yang aman */
+    pool.lauk = RESEP.filter(function (r) { return !r.baru && r.jenis === "lauk" && !r.hewani && !(r.alergen || []).some(function (x) { return punya(p.alergi || [], x); }); });
+    if (!pool.lauk.length) pool.lauk = RESEP.filter(function (r) { return !r.baru && r.jenis === "lauk"; });
+  }
+  if (!pool.sayur.length) pool.sayur = RESEP.filter(function (r) { return !r.baru && r.jenis === "sayur"; });
+  if (!pool.buah.length) pool.buah = RESEP.filter(function (r) { return !r.baru && r.id === "B01"; });
+  return { pool: pool, tambahan: false };
+}
+function susunPool2(p, a, versi) {
+  function ada(r) { return versi >= 3 || !r.baru; }
+  var pool = { lauk: [], sayur: [], takjil: [], pokok: [], buah: [], sambal: [] }, tambahan = false;
+  RESEP.forEach(function (r) { if (ada(r) && bolehResep(r, a, p)) pool[r.jenis].push(r); });
+  if (!pool.pokok.length) pool.pokok = RESEP.filter(function (r) { return r.id === "P02"; });
+  if (pool.lauk.length < MIN_LAUK) {
+    /* lauk terlalu sedikit setelah pantangan disaring: tambah lauk lain yang TETAP lolos alergi, pedas, dan kondisi */
+    var q = Object.assign({}, p, { protein: [] });
+    var semua = RESEP.filter(function (r) { return r.jenis === "lauk" && ada(r) && pool.lauk.indexOf(r) < 0 && bolehResep(r, a, q); });
+    var nabati = semua.filter(function (r) { return grupProtein(r) === "nabati"; });
+    pool.lauk = pool.lauk.concat(nabati); tambahan = nabati.length > 0;
+    if (pool.lauk.length < 3) { pool.lauk = pool.lauk.concat(semua.filter(function (r) { return nabati.indexOf(r) < 0; })); tambahan = true; }
+  }
+  if (!pool.buah.length) pool.buah = RESEP.filter(function (r) { return r.id === "B01"; });
+  return { pool: pool, tambahan: tambahan };
+}
+
 function buatRencana(p, opsi) {
   opsi = opsi || {};
+  var versi = opsi.versi || VERSI_MENU;
   var ae = Math.max(hitungAE(p), 0.4);
   var a = aturanDariProfil(p);
   var seed = hashTeks(JSON.stringify(p)) + (opsi.acakUlang || 0) * 7919;
   var rnd = acak(seed);
   var nHari = p.hari || 30;
 
-  var pool = { lauk: [], sayur: [], takjil: [], pokok: [], buah: [], sambal: [] };
-  RESEP.forEach(function (r) { if (bolehResep(r, a, p)) pool[r.jenis].push(r); });
-  if (!pool.pokok.length) pool.pokok = RESEP.filter(function (r) { return r.id === "P02"; });
-  if (!pool.lauk.length) { /* pilihan protein & alergi saling meniadakan: pakai lauk nabati yang aman */
-    pool.lauk = RESEP.filter(function (r) { return r.jenis === "lauk" && !r.hewani && !(r.alergen || []).some(function (x) { return punya(p.alergi || [], x); }); });
-    if (!pool.lauk.length) pool.lauk = RESEP.filter(function (r) { return r.jenis === "lauk"; });
-  }
-  if (!pool.sayur.length) pool.sayur = RESEP.filter(function (r) { return r.jenis === "sayur"; });
-  if (!pool.buah.length) pool.buah = RESEP.filter(function (r) { return r.id === "B01"; });
+  var sus = susunPool(p, a, versi), pool = sus.pool;
 
   var biaya = {}; /* cache biaya per resep untuk keluarga */
   RESEP.forEach(function (r) { biaya[r.id] = biayaResep(r, ae, p); });
@@ -798,6 +887,7 @@ function buatRencana(p, opsi) {
   var biayaKurma = biayaBahan("kurma", kurmaQty, p);
 
   var hemat = [];
+  if (sus.tambahan) hemat.push("Pilihan laukmu tinggal sedikit setelah disaring dengan pantangan & kondisi, jadi kami tambahkan lauk lain (tetap disaring dengan pantanganmu) supaya menunya tidak berulang terus.");
   var mode = { buah2x: true, takjilItem: true };
   function minimum(arr) { return arr.length ? Math.min.apply(null, arr.map(function (r) { return biaya[r.id]; })) : 0; }
   function biayaMinHari() {
@@ -810,6 +900,10 @@ function buatRencana(p, opsi) {
   if (budget && biayaMinHari() * 1.05 > budget) { mode.buah2x = false; hemat.push("Buah disajikan 1× sehari (saat makan malam) agar sesuai budget."); }
   var budgetKurang = budget && biayaMinHari() > budget;
   var tekanan = budget ? biayaMinHari() / budget : 0;
+  function rerata(arr) { return arr.length ? arr.reduce(function (s, r) { return s + biaya[r.id]; }, 0) / arr.length : 0; }
+  var biayaBiasa = rerata(pool.pokok.filter(function (r) { return r.id === "P01" || r.id === "P02"; })) * 2 + rerata(pool.lauk) * 2 + rerata(pool.sayur) * 2 + rerata(pool.buah) * 2 + rerata(pool.takjil) + biayaKurma;
+  mode.versi = versi; mode.biasa = biayaBiasa;
+  mode.longgar = versi >= 2 && budget && biayaBiasa ? budget / biayaBiasa : 0; /* > 1,15 = budget di atas kebutuhan menu biasa */
 
   var hari = [];
   var totalBiaya = 0;
@@ -825,7 +919,7 @@ function buatRencana(p, opsi) {
   var melebihi = budget && rata > budget * 1.03;
   return {
     melebihi: !!melebihi, saranBudget: melebihi ? Math.ceil(rata / 5000) * 5000 : 0,
-    profil: p, ae: ae, aturan: a, hemat: hemat, budgetKurang: !!budgetKurang,
+    versi: versi, profil: p, ae: ae, aturan: a, hemat: hemat, budgetKurang: !!budgetKurang,
     biayaMinimum: Math.round(biayaMinHari()), hari: hari, tekanan: tekanan,
     ringkasan: { total: Math.round(totalBiaya), rata2: Math.round(rata), budget: budget, perOrang: Math.round(rata / Math.max(1, (p.dewasa || 0) + (p.remaja || 0) + (p.anak || 0) + (p.balita || 0))) },
     belanja: daftarBelanja(hari, ae, p, kurmaQty),
@@ -837,12 +931,13 @@ function hitungMingguan(hari, d) {
   var mulai = Math.floor(d / 7) * 7, c = { goreng: 0, santan: 0, kecap: 0, lauk: {}, sayur: {}, bahan: {} };
   for (var i = mulai; i < d; i++) {
     var h = hari[i]; if (!h) continue;
-    [h.sahur.lauk, h.malam.lauk, h.sahur.sayur, h.malam.sayur, h.buka.takjil].forEach(function (r) {
+    [h.sahur.lauk, h.malam.lauk, h.malam.pendamping, h.sahur.pendamping, h.sahur.sayur, h.malam.sayur, h.buka.takjil].forEach(function (r) {
       if (!r) return;
       if (r.metode === "goreng") c.goreng++;
       if (r.metode === "santan") c.santan++;
       if (punya(r.tag, "kecap")) c.kecap++;
     });
+    [h.malam.pendamping, h.sahur.pendamping].forEach(function (x) { if (x) c.lauk[x.id] = (c.lauk[x.id] || 0) + 1; });
     [h.sahur.lauk, h.malam.lauk].forEach(function (r) { c.lauk[r.id] = (c.lauk[r.id] || 0) + 1; var k = r.bahan[0][0]; c.bahan[k] = (c.bahan[k] || 0) + 1; });
     [h.sahur.sayur, h.malam.sayur].forEach(function (r) { if (r) c.sayur[r.id] = (c.sayur[r.id] || 0) + 1; });
   }
@@ -878,8 +973,23 @@ function pilihHari(d, hari, pool, biaya, a, p, rnd, mode, budget, totalSebelum, 
 
   var terbaik = null, skorTerbaik = Infinity;
   function ph(arr) { return pilihHemat(arr, rnd, biaya, tekanan); }
+  var v2 = mode.versi >= 2, longgar = v2 && mode.longgar > 1.15;
+  var daerah = v2 ? (p.selera || []).filter(function (x) { return x !== "campur"; }) : [];
+  function khas(arr) { return daerah.length ? arr.filter(function (r) { return punya(daerah, r.daerah); }) : []; }
+  function atas(arr) { var u = arr.slice().sort(function (x, y) { return biaya[y.id] - biaya[x.id]; }); return u.slice(0, Math.max(6, Math.ceil(u.length / 2))); }
+  var khasS = khas(laukSahur), khasM = khas(pool.lauk), khasT = khas(pool.takjil), khasSy = khas(pool.sayur);
+  var atasS = longgar ? atas(laukSahur) : [], atasM = longgar ? atas(pool.lauk) : [];
+  function pilihLauk(arr, ks, at) {
+    if (v2) { if (ks.length && rnd() < 0.4) return ph(ks); if (at.length && rnd() < 0.5) return pilih(at, rnd); }
+    return ph(arr);
+  }
+  var sangatLonggar = v2 && mode.longgar > 1.75;
+  var pendampingPool = longgar && !punya(p.kondisi, "ginjal") ? /* penyakit ginjal: protein tidak ditambah */ pool.lauk.filter(function (r) { var g = grupProtein(r); return (g === "nabati" || g === "telur") && ["mangkuk", "sepiring", "santan", "kuah"].indexOf(gayaDari(GAYA_LAUK, r.id)) < 0; }) : [];
+  var pendampingSahur = sangatLonggar ? pendampingPool.filter(function (r) { return cocokSahur(r, p) && r.metode !== "goreng"; }) : [];
+  var pakai = {}; /* sudah dipakai berapa kali sebulan ini */
+  if (v2) hari.forEach(function (h) { [h.sahur.lauk, h.malam.lauk, h.malam.pendamping, h.sahur.pendamping, h.buka.takjil].forEach(function (x) { if (x) pakai[x.id] = (pakai[x.id] || 0) + 1; }); });
   for (var c = 0; c < 260; c++) {
-    var lS = ph(laukSahur), lM = ph(pool.lauk);
+    var lS = pilihLauk(laukSahur, khasS, atasS), lM = pilihLauk(pool.lauk, khasM, atasM);
     var calon = {
       sahur: { pokok: lengkapSepiring(lS) ? null : rnd() < 0.95 ? ph(pokokUtama) : ph(pool.pokok), lauk: lS, sayur: sayurUntuk(lS, sayurSahur), buah: mode.buah2x ? ph(buahSahur) : null },
       buka: { kurma: true, takjil: mode.takjilItem && pool.takjil.length ? (takjilPop.length && rnd() < 0.45 ? ph(takjilPop) : ph(pool.takjil)) : null },
@@ -889,9 +999,25 @@ function pilihHari(d, hari, pool, biaya, a, p, rnd, mode, budget, totalSebelum, 
       if (perluSambal(lM, calon.malam.sayur) && rnd() < 0.6) calon.malam.sambal = pool.sambal[Math.floor(rnd() * pool.sambal.length)];
       if (perluSambal(lS, calon.sahur.sayur) && rnd() < 0.3) calon.sahur.sambal = pool.sambal[Math.floor(rnd() * pool.sambal.length)];
     }
+    if (khasT.length && calon.buka.takjil && rnd() < 0.25) calon.buka.takjil = ph(khasT);
+    if (khasSy.length && calon.malam.sayur && rnd() < 0.4) { var ksy = khasSy.filter(function (x) { return cocokPasangan(lM, x); }); if (ksy.length) calon.malam.sayur = ph(ksy); }
+    if (pendampingPool.length && rnd() < 0.75) {
+      var pd = pilih(pendampingPool, rnd);
+      if (pd.id !== lM.id && pd.id !== lS.id && pd.bahan[0][0] !== lM.bahan[0][0] && !(pd.metode === "goreng" && lM.metode === "goreng") && !(minggu.lauk[pd.id])) calon.malam.pendamping = pd;
+    }
+    if (pendampingSahur.length && rnd() < 0.75) {
+      var ps = pilih(pendampingSahur, rnd), pm = calon.malam.pendamping;
+      if (ps.id !== lM.id && ps.id !== lS.id && ps.bahan[0][0] !== lS.bahan[0][0] && !(pm && pm.id === ps.id) && !minggu.lauk[ps.id] && !lengkapSepiring(lS)) calon.sahur.pendamping = ps;
+    }
     var skor = 0, S = calon.sahur, M = calon.malam;
-    if (S.lauk.id === M.lauk.id) continue;
-    if (S.sayur && M.sayur && S.sayur.id === M.sayur.id) continue;
+    /* 60 percobaan terakhir: kalau belum ada susunan sama sekali (pilihan sangat sempit), boleh lauk/sayur yang sama */
+    var darurat = v2 && c >= 200 && !terbaik;
+    if (S.lauk.id === M.lauk.id) { if (!darurat) continue; skor += 30; }
+    if (S.sayur && M.sayur && S.sayur.id === M.sayur.id) { if (!darurat) continue; skor += 10; }
+    if (v2) {
+      skor += 2.5 * (Math.max(0, (pakai[S.lauk.id] || 0) - 2) + Math.max(0, (pakai[M.lauk.id] || 0) - 2)); /* satu lauk ±3-5x sebulan */
+      if (calon.buka.takjil) skor += 1.2 * (pakai[calon.buka.takjil.id] || 0);
+    }
     if (!cocokPasangan(S.lauk, S.sayur) || !cocokPasangan(M.lauk, M.sayur)) skor += 20;
     if (lengkapSemangkuk(S.lauk) && lengkapSemangkuk(M.lauk)) skor += 6;
     if (lengkapSepiring(S.lauk)) skor += 2; /* nasi/mie goreng lebih cocok untuk makan malam */
@@ -901,7 +1027,7 @@ function pilihHari(d, hari, pool, biaya, a, p, rnd, mode, budget, totalSebelum, 
       var k = r.bahan[0][0], n = minggu.bahan[k] || 0, utama = k === "tahu" || k === "tempe" || k === "telur";
       if (bahanBaru[k] && !utama) skor += 4;               /* bahan sama 2 hari berturut */
       skor += (utama ? 0.8 : 2.2) * n;                    /* makin sering dalam seminggu, makin dihindari */
-      if (!utama && n >= 2) skor += 7;                     /* mis. lele/tongkol maksimal ±2× seminggu */
+      if (!utama && n >= (sangatLonggar ? 3 : 2)) skor += 7;                     /* mis. lele/tongkol maksimal ±2× seminggu */
     });
     if (S.lauk.bahan[0][0] === M.lauk.bahan[0][0]) skor += 5;
     if (S.sayur && sayurKemarin[S.sayur.id]) skor += 3; if (M.sayur && sayurKemarin[M.sayur.id]) skor += 3;
@@ -910,7 +1036,7 @@ function pilihHari(d, hari, pool, biaya, a, p, rnd, mode, budget, totalSebelum, 
     if (S.buah && M.buah && S.buah.id === M.buah.id) skor += 1;
     if (grupProtein(S.lauk) === grupProtein(M.lauk) && grupProtein(S.lauk) !== "nabati") skor += 1;
 
-    var item = [S.lauk, M.lauk, S.sayur, M.sayur, calon.buka.takjil].filter(Boolean);
+    var item = [S.lauk, M.lauk, S.sayur, M.sayur, M.pendamping, S.pendamping, calon.buka.takjil].filter(Boolean);
     var gor = minggu.goreng, san = minggu.santan, kec = minggu.kecap;
     item.forEach(function (r) { if (r.metode === "goreng") gor++; if (r.metode === "santan") san++; if (punya(r.tag, "kecap")) kec++; });
     if (gor > a.maksGoreng) skor += 6 * (gor - a.maksGoreng);
@@ -920,13 +1046,13 @@ function pilihHari(d, hari, pool, biaya, a, p, rnd, mode, budget, totalSebelum, 
     if (!S.lauk.hewani && !M.lauk.hewani) skor += 2.5; /* usahakan ada protein hewani tiap hari */
     if (p.waktuSahur === "malam" && !punya(S.lauk.tag, "malam")) skor += 1.5;
     if (p.selera && p.selera.length && !punya(p.selera, "campur")) {
-      [S.lauk, M.lauk, S.sayur, M.sayur].forEach(function (r) { if (r && r.daerah && punya(p.selera, r.daerah)) skor -= 0.8; });
+      [S.lauk, M.lauk, S.sayur, M.sayur].forEach(function (r) { if (r && r.daerah && punya(p.selera, r.daerah)) skor -= v2 && r.jenis === "lauk" ? 1.5 : 0.8; });
     }
 
     var b = semuaItem(calon).reduce(function (t, r) { return t + biaya[r.id]; }, 0) + biayaKurma;
     if (budget) {
       if (b > batasHariIni) skor += 14 + (b - batasHariIni) / 400;
-      else skor += (batasHariIni - b) / budget * 2.5; /* manfaatkan budget untuk gizi, jangan terlalu jauh di bawah */
+      else skor += (longgar ? (batasHariIni - b) / mode.biasa * (sangatLonggar ? 24 : 14) : (batasHariIni - b) / budget * 2.5); /* manfaatkan budget untuk gizi, jangan terlalu jauh di bawah */
     }
     skor += rnd() * 1.2;
     if (skor < skorTerbaik) { skorTerbaik = skor; terbaik = calon; terbaik.biaya = b; }
@@ -945,15 +1071,7 @@ function tanggalKe(mulai, i) {
 function gantiHari(rencana, idx, putaran) {
   var p = rencana.profil, a = rencana.aturan, ae = rencana.ae;
   var rnd = acak(rencana.seed + 104729 * (idx + 1) + (putaran || 1) * 31);
-  var pool = { lauk: [], sayur: [], takjil: [], pokok: [], buah: [], sambal: [] };
-  RESEP.forEach(function (r) { if (bolehResep(r, a, p)) pool[r.jenis].push(r); });
-  if (!pool.pokok.length) pool.pokok = RESEP.filter(function (r) { return r.id === "P02"; });
-  if (!pool.lauk.length) { /* pilihan protein & alergi saling meniadakan: pakai lauk nabati yang aman */
-    pool.lauk = RESEP.filter(function (r) { return r.jenis === "lauk" && !r.hewani && !(r.alergen || []).some(function (x) { return punya(p.alergi || [], x); }); });
-    if (!pool.lauk.length) pool.lauk = RESEP.filter(function (r) { return r.jenis === "lauk"; });
-  }
-  if (!pool.sayur.length) pool.sayur = RESEP.filter(function (r) { return r.jenis === "sayur"; });
-  if (!pool.buah.length) pool.buah = RESEP.filter(function (r) { return r.id === "B01"; });
+  var pool = susunPool(p, a, rencana.versi).pool;
   var biaya = {}; RESEP.forEach(function (r) { biaya[r.id] = biayaResep(r, ae, p); });
   var biayaKurma = biayaBahan("kurma", rencana.kurmaQty, p);
   var sebelum = rencana.hari.slice(0, idx);
@@ -1026,10 +1144,17 @@ function hitungBiayaHari(h, r) {
   semuaItem(h).forEach(function (x) { t += biayaResep(x, ae, p); });
   return t;
 }
-function pilihanUntuk(r, h, slot) { /* daftar resep yang boleh dipilih untuk satu slot */
-  var bag = slot.split("."), jenis = bag[1] === "takjil" ? "takjil" : bag[1];
+function pilihanUntuk(r, h, slot, otomatis) { /* otomatis: dipilih mesin, jadi menu versi lama tidak memakai resep baru */
+  var o = pilihanSemua(r, h, slot);
+  return otomatis && r.versi < 3 ? o.filter(function (x) { return !x.baru; }) : o;
+}
+function pilihanSemua(r, h, slot) { /* daftar resep yang boleh dipilih untuk satu slot */
+  var bag = slot.split("."), jenis = bag[1] === "pendamping" ? "lauk" : bag[1];
   var opsi = RESEP.filter(function (x) { return x.jenis === jenis && bolehResep(x, r.aturan, r.profil); });
+  if (jenis === "lauk" && bag[1] === "lauk" && opsi.length < MIN_LAUK) { var bebas = Object.assign({}, r.profil, { protein: [] }); opsi = RESEP.filter(function (x) { return x.jenis === "lauk" && bolehResep(x, r.aturan, bebas) && (opsi.indexOf(x) >= 0 || grupProtein(x) === "nabati"); });
+    if (opsi.length < 3) opsi = RESEP.filter(function (x) { return x.jenis === "lauk" && bolehResep(x, r.aturan, bebas); }); }
   if (jenis === "sayur") { var l = h[bag[0]].lauk; opsi = opsi.filter(function (x) { return cocokPasangan(l, x); }); }
+  if (bag[1] === "pendamping") { var lm = h[bag[0]].lauk; opsi = opsi.filter(function (x) { var g = grupProtein(x); return (g === "nabati" || g === "telur") && (!lm || x.id !== lm.id) && ["mangkuk", "sepiring", "santan", "kuah"].indexOf(gayaDari(GAYA_LAUK, x.id)) < 0; }); }
   if (bag[0] === "sahur" && jenis === "buah") opsi = opsi.filter(function (x) { return BUAH_HINDARI_SAHUR.indexOf(x.bahan[0][0]) < 0; });
   return opsi;
 }
@@ -1043,7 +1168,7 @@ function terapkanUbah(r, idx, slot, id) {
   if (bag[1] === "lauk" && bag[0] !== "buka") { /* sayur ikut menyesuaikan pasangan */
     if (lengkapSemangkuk(x)) h[bag[0]].sayur = null;
     else if (!cocokPasangan(x, h[bag[0]].sayur)) {
-      var c = pilihanUntuk(r, h, bag[0] + ".sayur").sort(function (a, b) { return biayaResep(a, r.ae, r.profil) - biayaResep(b, r.ae, r.profil); });
+      var c = pilihanUntuk(r, h, bag[0] + ".sayur", true).sort(function (a, b) { return biayaResep(a, r.ae, r.profil) - biayaResep(b, r.ae, r.profil); });
       h[bag[0]].sayur = c[0] || null;
     }
   }
@@ -1059,13 +1184,13 @@ if (typeof module !== "undefined") module.exports = { buatRencana: buatRencana, 
 </script>
 <script>/* ===== Piring Ramadan — TAMPILAN ===== */
 var KUNCI_SIMPAN = "piringRamadan.v1";
-var state = { langkah: 0, profil: null, acakUlang: 0, ganti: [], ubahMenu: {}, ubahBelanja: {}, rencana: null, tab: "menu", token: null, catatanAI: null };
+var state = { versiMenu: VERSI_MENU, langkah: 0, profil: null, acakUlang: 0, ganti: [], ubahMenu: {}, ubahBelanja: {}, rencana: null, tab: "menu", token: null, catatanAI: null };
 
 function $(s, el) { return (el || document).querySelector(s); }
 function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
 function rp(n) { return "Rp" + Math.round(n || 0).toLocaleString("id-ID"); }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-function simpan() { try { localStorage.setItem(KUNCI_SIMPAN, JSON.stringify({ profil: state.profil, acakUlang: state.acakUlang, ganti: state.ganti, ubahMenu: state.ubahMenu || {}, ubahBelanja: state.ubahBelanja || {}, token: state.token, centang: state.centang || {}, catatanAI: Array.isArray(state.catatanAI) ? state.catatanAI : null, catatanKunci: state.catatanKunci || "" })); } catch (e) {} }
+function simpan() { try { localStorage.setItem(KUNCI_SIMPAN, JSON.stringify({ versiMenu: state.versiMenu, profil: state.profil, acakUlang: state.acakUlang, ganti: state.ganti, ubahMenu: state.ubahMenu || {}, ubahBelanja: state.ubahBelanja || {}, token: state.token, centang: state.centang || {}, catatanAI: Array.isArray(state.catatanAI) ? state.catatanAI : null, catatanKunci: state.catatanKunci || "" })); } catch (e) {} }
 function muat() { try { return JSON.parse(localStorage.getItem(KUNCI_SIMPAN) || "null"); } catch (e) { return null; } }
 
 var PROFIL_AWAL = {
@@ -1114,15 +1239,20 @@ function renderLangkah() {
       '<div class="inline"><span>atau isi sendiri</span><input type="number" inputmode="numeric" min="20000" step="5000" id="budgetLain" value="' + (preset.indexOf(p.budget) < 0 ? p.budget : "") + '" placeholder="mis. 85000"></div>' +
       '<small class="hint">Sudah termasuk sahur, takjil, dan makan malam.</small></div>';
     h += '<div class="q"><label>4. Kamu tinggal di</label>' + grupChip("wilayah", [["jawa", "Jawa"], ["sumatra", "Sumatra"], ["kalimantan", "Kalimantan"], ["sulawesi", "Sulawesi"], ["bali_nusra", "Bali & Nusa Tenggara"], ["maluku_papua", "Maluku & Papua"]], false) +
-      '<details class="harga"><summary>Ubah harga di pasarku (opsional)</summary><small class="hint">Kosongkan untuk memakai harga acuan.</small>' +
-      Object.keys(HARGA_ACUAN).filter(function (k) { return HARGA_ACUAN[k].utama; }).map(function (k) {
-        var b = HARGA_ACUAN[k];
-        var perB = SATUAN_BELI[k] && BELI_PER_BUAH[k];
-        return '<div class="inline"><span>' + esc(b.nama) + " / " + (perB ? SATUAN_BELI[k] + " (±" + BELI_PER_BUAH[k] + " g)" : b.satuan) + '</span><input type="number" inputmode="numeric" data-harga="' + k + '" value="' + (p.hargaUser[k] ? Math.round(perB ? p.hargaUser[k] * BELI_PER_BUAH[k] / 1000 : p.hargaUser[k]) : "") + '" placeholder="' + Math.round(b.harga * (FAKTOR_WILAYAH[p.wilayah] || 1)) + '"></div>';
-      }).join("") + "</details></div>";
+      '<details class="harga"' + (Object.keys(p.hargaUser || {}).length ? " open" : "") + '><summary>Ubah harga di pasarku (opsional)</summary><small class="hint">Kosongkan untuk memakai harga acuan (angka abu-abu). Harga yang kamu isi dipakai untuk menyusun menu, biaya harian, dan semua daftar belanja.</small>' +
+      (function () {
+        function baris(k) {
+          var b = HARGA_ACUAN[k], perB = SATUAN_BELI[k] && BELI_PER_BUAH[k];
+          return '<div class="inline"><span>' + esc(b.nama) + " / " + (perB ? SATUAN_BELI[k] + " (±" + BELI_PER_BUAH[k] + " g)" : b.satuan) + '</span><input type="number" inputmode="numeric" data-harga="' + k + '" value="' + (p.hargaUser[k] ? Math.round(perB ? p.hargaUser[k] * BELI_PER_BUAH[k] / 1000 : p.hargaUser[k]) : "") + '" placeholder="' + Math.round(b.harga * (perB ? BELI_PER_BUAH[k] / 1000 : 1) * (FAKTOR_WILAYAH[p.wilayah] || 1)) + '"></div>';
+        }
+        var semua = Object.keys(HARGA_ACUAN), dipakai = {}; RESEP.forEach(function (r) { r.bahan.forEach(function (x) { dipakai[x[0]] = 1; }); }); dipakai.kurma = 1;
+        return ["<h4>Bahan utama</h4>" + semua.filter(function (k) { return HARGA_ACUAN[k].utama; }).map(baris).join("")].concat(["Makanan pokok", "Lauk", "Sayur", "Buah", "Lain-lain"].map(function (kat) {
+          return "<details><summary>" + kat + " lainnya</summary>" + semua.filter(function (k) { return HARGA_ACUAN[k].kat === kat && !HARGA_ACUAN[k].utama && dipakai[k]; }).map(baris).join("") + "</details>";
+        }));
+      })().join("") + "</details></div>";
   } else if (i === 2) {
     h += '<div class="q"><label>5. Lauk yang biasa kamu masak</label>' + grupChip("protein", [["ayam", "Ayam"], ["ikan", "Ikan"], ["telur", "Telur"], ["nabati", "Tempe & tahu"], ["daging", "Daging sapi"], ["seafood", "Udang & cumi"]], true) + "</div>";
-    h += '<div class="q"><label>6. Alergi / pantangan</label>' + grupChip("alergi", [["ikan", "Ikan"], ["udang", "Udang"], ["seafood", "Semua seafood"], ["telur", "Telur"], ["kacang", "Kacang tanah"], ["santan", "Santan / kelapa"], ["gluten", "Tepung terigu"]], true) + "</div>";
+    h += '<div class="q"><label>6. Alergi / pantangan</label>' + grupChip("alergi", [["ikan", "Ikan"], ["udang", "Udang"], ["seafood", "Semua seafood"], ["telur", "Telur"], ["kacang", "Kacang tanah"], ["santan", "Santan / kelapa"], ["gluten", "Tepung terigu / gandum"], ["susu", "Susu"], ["kedelai", "Kedelai (tahu, tempe, kecap)"]], true) + '<small class="hint">Menu yang mengandung bahan ini tidak akan dimunculkan. Untuk alergi berat, tetap baca label kemasan (bakso, sosis, kecap, tepung bumbu) dan ikuti saran dokter.</small></div>';
     h += '<div class="q"><label>7. Seberapa pedas?</label>' + grupChip("pedas", [[0, "Tidak pedas"], [1, "Sedang"], [2, "Pedas"]], false) + "</div>";
   } else {
     h += '<div class="q"><label>8. Waktu masak sahur</label>' + grupChip("waktuSahur", [["kilat", "Maks. 15 menit"], ["sedang", "Maks. 30 menit"], ["malam", "Masak malam, sahur tinggal panaskan"]], false) + "</div>";
@@ -1151,43 +1281,53 @@ function bacaInputLangkah() {
 function validasi() {
   var p = state.profil;
   if (state.langkah === 0 && (p.dewasa + p.remaja + p.anak + p.balita) < 1) return "Isi minimal 1 orang.";
+  if (state.langkah === 1) {
+    for (var k in p.hargaUser) { var b = HARGA_ACUAN[k]; if (!b) continue;
+      var f = SATUAN_BELI[k] && BELI_PER_BUAH[k] ? BELI_PER_BUAH[k] / 1000 : 1;
+      if (p.hargaUser[k] > b.harga * 6 || p.hargaUser[k] < b.harga / 6) return "Harga " + b.nama + " (" + rp(p.hargaUser[k] * f) + ") sepertinya salah ketik. Perkiraan kami sekitar " + rp(b.harga * f) + " per " + (f !== 1 ? SATUAN_BELI[k] : b.satuan) + "."; }
+  }
   if (state.langkah === 2 && !p.protein.length) return "Pilih minimal satu jenis lauk.";
   return "";
 }
 
 /* ---------- hasil ---------- */
 function susun() {
-  var r = buatRencana(state.profil, { acakUlang: state.acakUlang });
+  var r;
+  try { r = buatRencana(state.profil, { acakUlang: state.acakUlang, versi: state.versiMenu }); }
+  catch (er) { if (state.versiMenu >= VERSI_MENU) throw er; state.versiMenu = VERSI_MENU; r = buatRencana(state.profil, { acakUlang: state.acakUlang, versi: VERSI_MENU }); }
   state.ganti.forEach(function (g) { gantiHari(r, g[0], g[1]); });
   var um = state.ubahMenu || {};
   Object.keys(um).forEach(function (k) { var a = k.split("|"); terapkanUbah(r, +a[0], a[1], um[k]); });
   if (Object.keys(um).length) hitungUlangRingkasan(r);
+  r.diamankan = amankanAlergi(r);
   state.rencana = r;
   simpan();
   tampilkanHasil();
   mintaCatatanAI();
 }
 
+function labelAlergen(arr) { return (arr || []).length ? '<span class="alg">' + arr.map(function (x) { return NAMA_ALERGEN[x] || x; }).join(" · ") + "</span>" : ""; }
 function barisMenu(label, ikon, items, waktu, idx, slots) {
   return '<div class="sesi"><div class="sesi-h"><span class="ikon" aria-hidden="true">' + ikon + "</span><b>" + label + "</b>" + (waktu ? "<small>" + waktu + "</small>" : "") + "</div><ul>" +
     items.map(function (x, n) {
       var slot = slots && slots[n], ub = slot ? '<button type="button" class="ubah" data-ubah="' + idx + "|" + slot + '" aria-label="Ganti menu ini">✎</button>' : "";
       if (!x) return slot && /sayur$/.test(slot) ? '<li class="kosong"><span>(sayur sudah termasuk)</span>' + ub + "</li>" : slot && /pokok$/.test(slot) ? '<li class="kosong"><span>(nasi/mie sudah termasuk)</span></li>' : "";
       if (typeof x === "string") return "<li>" + esc(x) + "</li>";
-      var bb = bumbuUntuk(x);
-      var isi = (bb.length ? '<p class="bumbu"><b>Bumbu (±4 porsi):</b> ' + bb.map(esc).join("<br>") + "</p>" : "") + (x.cara ? "<p><b>Cara:</b> " + esc(x.cara) + "</p>" : "");
-      return '<li><span>' + esc(x.nama) + "</span>" + ub + (isi ? '<details><summary>' + (bb.length ? "bumbu & cara" : "cara") + "</summary>" + isi + "</details>" : "") + "</li>";
+      var al = state.rencana.aturan.alergi, bb = bumbuUntuk(x).map(function (y) { return teksAman(y, al); });
+      var pil = (x.bumbuPilihan || []).filter(function (y) { return !(/^(terasi|kerupuk)/.test(y) && (punya(al, "udang") || punya(al, "ikan"))) && !(/^saus/.test(y) && (punya(al, "seafood") || punya(al, "udang"))); });
+      var isi = (bb.length ? '<p class="bumbu"><b>Bumbu (±4 porsi):</b> ' + bb.map(esc).join("<br>") + "</p>" : "") + (x.cara ? "<p><b>Cara:</b> " + esc(teksAman(x.cara, al)) + "</p>" : "") + (pil.length ? '<p class="alg-ket">Bumbu yang perlu dicek bila ada tamu alergi: ' + pil.map(esc).join(", ") + "</p>" : "");
+      return '<li><span>' + esc(x.nama) + "</span>" + labelAlergen(x.alergenLengkap) + ub + (isi ? '<details><summary>' + (bb.length ? "bumbu & cara" : "cara") + "</summary>" + isi + "</details>" : "") + "</li>";
     }).join("") + "</ul></div>";
 }
 
 function kartuHari(h, i) {
   var r = state.rencana, kurma = punya(r.profil.kondisi, "diabetes") ? "Kurma 2–3 butir" : "Kurma 3 butir";
-  var siapMalam = [h.sahur.lauk, h.sahur.sayur].filter(function (x) { return x && punya(x.tag, "malam"); });
+  var siapMalam = [h.sahur.lauk, h.sahur.pendamping, h.sahur.sayur].filter(function (x) { return x && punya(x.tag, "malam"); });
   return '<article class="hari" id="hari-' + h.ke + '"><header><div><b>Hari ' + h.ke + '</b><small>' + esc(h.tanggal) + '</small></div><span class="biaya">' + rp(h.biaya) + "</span></header>" +
-    barisMenu("Sahur", "🌙", [h.sahur.pokok, h.sahur.lauk, h.sahur.sambal, h.sahur.sayur, h.sahur.buah, "Air putih 2 gelas"], "", i, ["sahur.pokok", "sahur.lauk", h.sahur.sambal ? "sahur.sambal" : "", "sahur.sayur", h.sahur.buah ? "sahur.buah" : ""]) +
+    barisMenu("Sahur", "🌙", [h.sahur.pokok, h.sahur.lauk, h.sahur.pendamping, h.sahur.sambal, h.sahur.sayur, h.sahur.buah, "Air putih 2 gelas"], "", i, ["sahur.pokok", "sahur.lauk", "sahur.pendamping", h.sahur.sambal ? "sahur.sambal" : "", "sahur.sayur", h.sahur.buah ? "sahur.buah" : ""]) +
     (siapMalam.length ? '<p class="tip">Siapkan malam sebelumnya: ' + siapMalam.map(function (x) { return esc(x.nama); }).join(" & ") + ". Simpan di kulkas, panaskan sampai panas merata saat sahur.</p>" : "") +
     barisMenu("Berbuka", "🌅", ["Air putih hangat", kurma, h.buka.takjil], "bertahap", i, ["", "", h.buka.takjil ? "buka.takjil" : ""]) +
-    barisMenu("Makan malam", "🍽️", [h.malam.pokok, h.malam.lauk, h.malam.sambal, h.malam.sayur, h.malam.buah], "setelah Magrib", i, ["malam.pokok", "malam.lauk", h.malam.sambal ? "malam.sambal" : "", "malam.sayur", "malam.buah"]) +
+    barisMenu("Makan malam", "🍽️", [h.malam.pokok, h.malam.lauk, h.malam.pendamping, h.malam.sambal, h.malam.sayur, h.malam.buah], "setelah Magrib", i, ["malam.pokok", "malam.lauk", "malam.pendamping", h.malam.sambal ? "malam.sambal" : "", "malam.sayur", "malam.buah"]) +
     '<div class="aksi-hari"><button type="button" class="link" data-ganti="' + i + '">↻ Ganti menu hari ini</button><small>Tekan ✎ untuk memilih menu sendiri</small></div></article>';
 }
 
@@ -1201,7 +1341,14 @@ function tampilkanHasil() {
     '<div><small>Total ' + r.hari.length + ' hari</small><b>' + rp(s.total) + "</b><small>perkiraan</small></div></div>";
   if (r.aturan.peringatan.length) h += '<div class="peringatan" role="alert"><b>Penting untuk keluargamu</b><ul>' + r.aturan.peringatan.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
   if (melebihi) h += '<div class="info kuning"><b>Budget terlalu ketat.</b> Menu termurah yang tetap mengikuti Isi Piringku rata-rata ' + rp(s.rata2) + '/hari. Budget realistis untuk keluargamu sekitar <b>' + rp(Math.ceil(s.rata2 / 5000) * 5000) + "</b>. Kami tidak memangkas sayur & lauk sampai habis karena itu justru membuat puasa lemas.</div>";
-  if (r.hemat.length) h += '<div class="info"><b>Penyesuaian hemat:</b><ul>' + r.hemat.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
+  var sisa = s.budget ? s.budget - s.rata2 : 0;
+  if (r.versi >= 2 && sisa > s.budget * 0.15) {
+    var kurang = [["daging", "Daging sapi"], ["seafood", "Udang & cumi"]].filter(function (x) { return !punya(p.protein, x[0]) && !(x[0] === "seafood" && punya(p.alergi, "seafood")); }).map(function (x) { return x[1]; });
+    h += '<div class="info"><b>Budgetmu lebih dari cukup.</b> Menu lengkap hanya butuh sekitar ' + rp(s.rata2) + "/hari, jadi ada sisa ±" + rp(Math.floor(sisa / 1000) * 1000) + "/hari yang bisa ditabung untuk Lebaran." + (kurang.length ? " Ingin menu lebih istimewa? Tekan \"Ubah jawaban\" lalu centang " + kurang.join(" atau ") + "." : "") + "</div>";
+  }
+  if (r.diamankan) h += '<div class="info kuning"><b>' + r.diamankan + " menu kami ganti demi alergi di keluargamu.</b> Setelah diperiksa ulang, bumbu atau bahan kemasannya bisa mengandung pantanganmu (mis. petis, terasi, bakso, sosis). Kalau kamu sudah menyimpan PDF lama, simpan ulang yang baru.</div>";
+  if (r.versi < 3 && RESEP.some(function (x) { return x.baru; })) h += '<div class="info"><b>Ada ' + RESEP.filter(function (x) { return x.baru; }).length + ' menu baru</b> (Sulawesi, Aceh–Medan–Palembang, Sunda, Padang). Menu yang sudah kamu susun tidak berubah. Untuk memakainya, tekan ✎ di menu mana pun, atau "Acak ulang" (pilihan & perubahanmu akan disusun dari awal).</div>';
+  if (r.hemat.length) h += '<div class="info"><b>Penyesuaian menu:</b><ul>' + r.hemat.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
   if (r.aturan.catatan.length) h += '<div class="info"><ul>' + r.aturan.catatan.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
   h += '<div id="catatan-ai"></div>';
   $("#ringkasan").innerHTML = h;
@@ -1222,7 +1369,7 @@ function renderTab() {
         var id = pi + ":" + x.key, head = "";
         if (x.kat !== kat) { kat = x.kat; head = '<li class="kat">' + esc(kat) + "</li>"; }
         var v = itemBelanja(pi, x);
-        return head + '<li' + (v.diubah ? ' class="diubah"' : "") + '><label><input type="checkbox" data-cek="' + id + '"' + (state.centang[id] ? " checked" : "") + '><span>' + esc(x.nama) + '</span><em>' + esc(v.jumlah) + '</em><small>' + rp(v.biaya) + '</small></label><button type="button" class="ubah" data-ubahbelanja="' + id + '" aria-label="Ubah jumlah atau harga">✎</button></li>';
+        return head + '<li' + (v.diubah ? ' class="diubah"' : "") + '><label><input type="checkbox" data-cek="' + id + '"' + (state.centang[id] ? " checked" : "") + '><span>' + esc(x.nama) + labelAlergen(ALERGEN_BAHAN[x.key]) + '</span><em>' + esc(v.jumlah) + '</em><small>' + rp(v.biaya) + '</small></label><button type="button" class="ubah" data-ubahbelanja="' + id + '" aria-label="Ubah jumlah atau harga">✎</button></li>';
       }).join("") + '</ul><div class="aksi-belanja"><button type="button" class="link" data-salin="' + pi + '">Salin daftar</button><a class="link" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(teksBelanja(pi)) + '">Kirim ke WhatsApp</a></div></section>';
     }).join("") + '<section class="belanja"><header><b>Bumbu & dapur (cek stok)</b></header><ul>' + BUMBU_DAPUR.map(function (x) { return "<li><label><input type=\"checkbox\"><span>" + esc(x) + "</span></label></li>"; }).join("") + "</ul></section>";
   } else {
@@ -1243,6 +1390,7 @@ function itemBelanja(pi, x) {
   var biaya = x.sat === "g" ? q / 1000 * hs : q * hs;
   return { jumlah: satuanTeks(x, q), biaya: Math.round(biaya / 100) * 100, diubah: true };
 }
+function itemHarga(pi, x, u) { return u && u.hs != null ? u.hs : x.hs; }
 function totalBelanja(pi) { return state.rencana.belanja[pi].item.reduce(function (s2, x) { return s2 + itemBelanja(pi, x).biaya; }, 0); }
 function teksBelanja(pi) {
   var per = state.rencana.belanja[pi];
@@ -1257,6 +1405,7 @@ function formUbahBelanja(id) {
   var lblH = x.sat === "g" ? "Harga per kg (Rp)" : "Harga per " + x.sat + " (Rp)";
   return '<div class="form-ubah" data-form="' + id + '"><label>' + lblQ + '<small>' + esc(tipQ) + '</small><input type="number" inputmode="numeric" min="0" step="' + (x.sat === "g" ? 50 : 1) + '" value="' + Math.round(q) + '" data-f="q"></label>' +
     '<label>' + lblH + '<small>Perkiraan aplikasi: ' + rp(x.hs) + '</small><input type="number" inputmode="numeric" min="0" step="500" value="' + Math.round(hs) + '" data-f="hs"></label>' +
+    '<label class="semua"><span><input type="checkbox" data-f="semua" checked> Pakai harga ini di semua minggu</span></label>' +
     '<div class="galat" aria-live="polite"></div>' +
     '<div><button type="button" class="tombol kecil" data-simpanbelanja="' + id + '">Simpan</button> <button type="button" class="link" data-resetbelanja="' + id + '">Kembalikan</button></div></div>';
 }
@@ -1274,8 +1423,9 @@ var PANDUAN_HTML =
   '<li><b>Ganti satu hari sekaligus:</b> tekan "Ganti menu hari ini". Menu yang tadi kamu pilih sendiri di hari itu akan ikut diganti.</li>' +
   '<li><b>Hati-hati dengan "Acak ulang" dan "Ubah jawaban":</b> keduanya menyusun ulang semua menu, jadi menu yang kamu pilih sendiri dan perubahan daftar belanja akan hilang.</li>' +
   '<li><b>Bahan yang tidak disukai:</b> tekan "Ubah jawaban", hapus centangnya di pertanyaan lauk, lalu susun lagi.</li>' +
-  '<li><b>Ubah jumlah atau harga belanja:</b> di tab Belanja, tekan ✎ di samping barang. Isi jumlah (gram; 1 ons = 100 g, ½ kg = 500 g) dan harga di pasarmu, lalu Simpan. Total ikut berubah; tekan "Kembalikan" untuk angka semula. Buah besar seperti melon dihitung per buah.</li>' +
-  '<li><b>Harga di pasarmu beda untuk semua minggu:</b> ubah lewat "Ubah harga di pasarku (opsional)" di pertanyaan budget, supaya menu disusun sesuai budget dengan harga daerahmu. Harga di aplikasi adalah perkiraan rata-rata nasional awal Desember 2026.</li>' +
+  '<li><b>Ubah jumlah atau harga belanja:</b> di tab Belanja, tekan ✎ di samping barang. Isi jumlah (gram; 1 ons = 100 g, ½ kg = 500 g) dan harga di pasarmu, lalu Simpan. Centang "Pakai harga ini di semua minggu" supaya tidak mengisi berulang. Total ikut berubah; tekan "Kembalikan" untuk angka semula. Buah besar seperti melon dihitung per buah.</li>' +
+  '<li><b>Label alergi:</b> tulisan kecil di samping nama menu dan bahan menunjukkan kandungan yang sering memicu alergi (telur, udang, gandum, dan lain-lain). Alergi yang kamu pilih di pertanyaan 6 sudah tidak dimunculkan di menu.</li>' +
+  '<li><b>Harga di pasarmu beda untuk semua minggu:</b> semua bahan bisa diubah lewat "Ubah harga di pasarku (opsional)" di pertanyaan budget, supaya menu disusun sesuai budget dengan harga daerahmu. Harga di aplikasi adalah perkiraan rata-rata nasional awal Desember 2026.</li>' +
   '<li><b>Bumbu & cara masak:</b> tekan tulisan "bumbu & cara" di samping nama menu.</li>' +
   '<li><b>Simpan atau cetak:</b> tekan "Simpan PDF / Cetak" di bagian bawah hasil.</li>' +
   '<li><b>Tampilan belum berubah:</b> tarik layar ke bawah untuk memuat ulang.</li>' +
@@ -1287,9 +1437,10 @@ function siapkanCetak() {
   var r = state.rencana, p = r.profil;
   var h = '<h1>Piring Ramadan — Menu ' + r.hari.length + ' Hari</h1><p>' + (p.dewasa + p.remaja + p.anak + p.balita) + " orang · rata-rata " + rp(r.ringkasan.rata2) + "/hari · total " + rp(r.ringkasan.total) + "</p>";
   if (r.aturan.peringatan.length) h += '<div class="peringatan"><ul>' + r.aturan.peringatan.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
+  if (p.alergi && p.alergi.length) h += "<p><b>Pantangan: " + p.alergi.map(function (x) { return NAMA_ALERGEN[x] || x; }).join(", ") + ".</b> Jangan pakai terasi, petis, saus tiram, kerupuk, atau kecap tanpa mengecek labelnya dulu.</p>";
   h += '<table><thead><tr><th>Hari</th><th>Sahur</th><th>Berbuka</th><th>Makan malam</th><th>Biaya</th></tr></thead><tbody>' + r.hari.map(function (x) {
     function n(a) { return a.filter(Boolean).map(function (y) { return esc(y.nama); }).join(", "); }
-    return "<tr><td><b>" + x.ke + "</b><br><small>" + esc(x.tanggal) + "</small></td><td>" + n([x.sahur.pokok, x.sahur.lauk, x.sahur.sambal, x.sahur.sayur, x.sahur.buah]) + "</td><td>Air hangat, kurma" + (x.buka.takjil ? ", " + esc(x.buka.takjil.nama) : "") + "</td><td>" + n([x.malam.pokok, x.malam.lauk, x.malam.sambal, x.malam.sayur, x.malam.buah]) + "</td><td>" + rp(x.biaya) + "</td></tr>";
+    return "<tr><td><b>" + x.ke + "</b><br><small>" + esc(x.tanggal) + "</small></td><td>" + n([x.sahur.pokok, x.sahur.lauk, x.sahur.pendamping, x.sahur.sambal, x.sahur.sayur, x.sahur.buah]) + "</td><td>Air hangat, kurma" + (x.buka.takjil ? ", " + esc(x.buka.takjil.nama) : "") + "</td><td>" + n([x.malam.pokok, x.malam.lauk, x.malam.pendamping, x.malam.sambal, x.malam.sayur, x.malam.buah]) + "</td><td>" + rp(x.biaya) + "</td></tr>";
   }).join("") + "</tbody></table>";
   h += '<h2>Daftar belanja</h2>' + r.belanja.map(function (per) {
     var pi = r.belanja.indexOf(per); return '<div class="cetak-belanja"><b>' + esc(per.label) + " — " + rp(totalBelanja(pi)) + "</b><p>" + per.item.map(function (x) { return "☐ " + esc(x.nama) + " " + esc(itemBelanja(pi, x).jumlah); }).join(" · ") + "</p></div>";
@@ -1341,6 +1492,7 @@ function mulaiAplikasi() {
   var simpanan = muat();
   if (simpanan && simpanan.profil) {
     state.profil = Object.assign({}, PROFIL_AWAL, simpanan.profil);
+    state.versiMenu = simpanan.versiMenu || 1; /* simpanan lama: pakai mesin lama supaya menunya tetap */
     state.acakUlang = simpanan.acakUlang || 0; state.ganti = simpanan.ganti || []; state.ubahMenu = simpanan.ubahMenu || {}; state.ubahBelanja = simpanan.ubahBelanja || {}; state.centang = simpanan.centang || {};
     susun();
   } else {
@@ -1373,14 +1525,14 @@ document.addEventListener("click", function (e) {
   if (t.id === "btn-lanjut") {
     bacaInputLangkah(); var err = validasi(); $("#galat").textContent = err; if (err) return;
     if (state.langkah < LANGKAH.length - 1) { state.langkah++; renderLangkah(); window.scrollTo(0, 0); }
-    else { state.acakUlang = 0; state.ganti = []; state.ubahMenu = {}; state.ubahBelanja = {}; state.centang = {}; susun(); window.scrollTo(0, 0); }
+    else { state.versiMenu = VERSI_MENU; state.acakUlang = 0; state.ganti = []; state.ubahMenu = {}; state.ubahBelanja = {}; state.centang = {}; susun(); window.scrollTo(0, 0); }
     return;
   }
   if (t.id === "btn-kembali") { bacaInputLangkah(); state.langkah = Math.max(0, state.langkah - 1); renderLangkah(); return; }
   if (t.dataset.tab) { state.tab = t.dataset.tab; renderTab(); return; }
   if (t.dataset.ganti != null) {
     var idx = parseInt(t.dataset.ganti, 10), putaran = state.ganti.filter(function (g) { return g[0] === idx; }).length + 1;
-    state.ganti.push([idx, putaran]); gantiHari(state.rencana, idx, putaran);
+    state.ganti.push([idx, putaran]); gantiHari(state.rencana, idx, putaran); amankanAlergi(state.rencana);
     Object.keys(state.ubahMenu || {}).forEach(function (k) { if (+k.split("|")[0] === idx) delete state.ubahMenu[k]; });
     simpan();
     var kartu = $("#hari-" + (idx + 1)); kartu.outerHTML = kartuHari(state.rencana.hari[idx], idx);
@@ -1392,8 +1544,8 @@ document.addEventListener("click", function (e) {
     var opsi = pilihanUntuk(state.rencana, hh, slot);
     var li = t.closest("li"), sel = document.createElement("select");
     sel.className = "pilih-menu"; sel.dataset.pilih = t.dataset.ubah;
-    sel.innerHTML = (bag[1] === "sayur" && lengkapSemangkuk(hh[bag[0]].lauk) ? '<option value="">(tanpa sayur — sudah di mangkuk)</option>' : "") +
-      opsi.map(function (x) { return '<option value="' + x.id + '"' + (skr && skr.id === x.id ? " selected" : "") + ">" + esc(x.nama) + "</option>"; }).join("");
+    sel.innerHTML = (bag[1] === "sayur" && lengkapSemangkuk(hh[bag[0]].lauk) ? '<option value="">(tanpa sayur — sudah di mangkuk)</option>' : "") + (bag[1] === "pendamping" ? '<option value="">(tanpa lauk pendamping)</option>' : "") +
+      opsi.map(function (x) { return '<option value="' + x.id + '"' + (skr && skr.id === x.id ? " selected" : "") + ">" + esc(x.nama) + (x.alergenLengkap.length ? " [" + x.alergenLengkap.map(function (y) { return NAMA_ALERGEN[y]; }).join(", ") + "]" : "") + "</option>"; }).join("");
     li.appendChild(sel); t.remove(); try { sel.focus(); } catch (er) {}
     return;
   }
@@ -1412,14 +1564,19 @@ document.addEventListener("click", function (e) {
     else if (hs2 > batasH) salah = "Harga " + rp(hs2) + " terlalu tinggi (lebih dari 5× perkiraan). Periksa lagi angkanya.";
     if (salah) { f.querySelector(".galat").textContent = salah; return; }
     state.ubahBelanja = state.ubahBelanja || {};
+    var lamaU = state.ubahBelanja[t.dataset.simpanbelanja];
     state.ubahBelanja[t.dataset.simpanbelanja] = { q: isNaN(q2) ? null : Math.max(0, q2), hs: isNaN(hs2) ? null : Math.max(0, hs2) };
+    if (f.querySelector('[data-f="semua"]').checked && Math.round(hs2) !== Math.round(itemHarga(+ab[0], xo, lamaU))) state.rencana.belanja.forEach(function (per, pi) { /* hanya harganya; jumlah tiap minggu tetap */
+      if (pi === +ab[0] || !per.item.some(function (y) { return y.key === ab[1]; })) return;
+      var kk = pi + ":" + ab[1]; state.ubahBelanja[kk] = Object.assign({}, state.ubahBelanja[kk] || { q: null }, { hs: hs2 });
+    });
     simpan(); renderTab(); return;
   }
   if (t.dataset.resetbelanja) { delete (state.ubahBelanja || {})[t.dataset.resetbelanja]; simpan(); renderTab(); return; }
   if (t.dataset.salin != null) { var tx = teksBelanja(+t.dataset.salin); try { navigator.clipboard.writeText(tx).then(function () { t.textContent = "Tersalin ✓"; }, function () { t.textContent = "Gagal menyalin"; }); } catch (er) { t.textContent = "Gagal menyalin"; } return; }
   if (t.id === "btn-cetak") { siapkanCetak(); try { window.print(); } catch (er) {} return; }
   if (t.id === "btn-ubah") { $("#hasil").hidden = true; $("#wizard").hidden = false; state.langkah = 0; renderLangkah(); window.scrollTo(0, 0); return; }
-  if (t.id === "btn-acak") { state.acakUlang++; state.ganti = []; state.ubahMenu = {}; state.ubahBelanja = {}; susun(); return; }
+  if (t.id === "btn-acak") { state.versiMenu = VERSI_MENU; state.acakUlang++; state.ganti = []; state.ubahMenu = {}; state.ubahBelanja = {}; susun(); return; }
 });
 document.addEventListener("change", function (e) {
   if (e.target.dataset.pilih) {
