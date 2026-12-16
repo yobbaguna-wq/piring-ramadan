@@ -287,6 +287,11 @@ var HARGA_ACUAN = {
   tepung_panir: { nama: "Tepung panir/roti",   satuan: "kg",    harga: 35000, kat: "Lain-lain" },
   cendol:       { nama: "Cendol hijau (jadi)", satuan: "kg",    harga: 20000, kat: "Lain-lain" },
   nata:         { nama: "Nata de coco",        satuan: "kg",    harga: 15000, kat: "Lain-lain" },
+  labu_kuning:  { nama: "Labu kuning",         satuan: "kg",    harga: 10000, kat: "Sayur" },
+  beras_ketan:  { nama: "Beras ketan putih",   satuan: "kg",    harga: 22000, kat: "Makanan pokok" },
+  lobak:        { nama: "Lobak putih",         satuan: "kg",    harga: 12000, kat: "Sayur" },
+  oncom:        { nama: "Oncom",               satuan: "kg",    harga: 20000, kat: "Lauk" },
+  patin:        { nama: "Ikan patin",          satuan: "kg",    harga: 32000, kat: "Lauk" },
   skm:          { nama: "Susu kental manis (sachet)", satuan: "sachet", harga: 1800, kat: "Lain-lain" }
 };
 /* buah besar dibeli per buah (berat rata-rata gram), bukan per gram */
@@ -379,7 +384,7 @@ var RESEP = [
   { id:"L38", jenis:"lauk", nama:"Ayam goreng tanpa tepung", bahan:[["ayam",100]], metode:"goreng", alergen:[], pedas:0, tag:["malam"], hewani:true,
     cara:"Ungkep ayam dengan bawang putih, ketumbar, garam secukupnya, goreng sebentar." },
   { id:"L39", jenis:"lauk", nama:"Semur kacang merah tahu", bahan:[["kacang_merah",30],["tahu",1]], metode:"semur", alergen:[], pedas:0, tag:["malam","kecap"], hewani:false,
-    cara:"Rebus kacang merah sampai empuk (bisa malam sebelumnya), masak bersama tahu dan bumbu semur." },
+    cara:"Rendam kacang merah semalam, buang air rendamannya. Rebus dengan air baru sampai mendidih kuat minimal 30 menit, lanjutkan sampai benar-benar empuk (bisa malam sebelumnya, simpan di kulkas). Masak bersama tahu dan bumbu semur." },
   { id:"L40", jenis:"lauk", nama:"Pepes ayam", bahan:[["ayam",90],["tomat",10]], metode:"kukus", alergen:[], pedas:1, tag:["malam"], hewani:true, daerah:"sunda",
     cara:"Campur potongan ayam dengan bumbu halus, tomat & kemangi, bungkus daun pisang, kukus 40 menit." },
 
@@ -560,11 +565,143 @@ var RESEP = [
   { id:"T25", jenis:"takjil", nama:"Es jelly susu", bahan:[["agar",0.15],["susu_cair",0.08],["gula_pasir",8]], metode:"mentah", alergen:["susu"], gula:8, tag:["malam"],
     cara:"Masak jelly/agar sesuai petunjuk, dinginkan, potong dadu. Sajikan dengan susu dingin dan es batu." },
   { id:"T26", jenis:"takjil", nama:"Es sirup nata de coco", bahan:[["nata",50],["sirup",0.05]], metode:"mentah", alergen:[], gula:7, tag:["cepat"],
-    cara:"Campur nata de coco dengan sirup, air dingin dan es batu." }
+    cara:"Campur nata de coco dengan sirup, air dingin dan es batu." },
+  /* ---------- tambahan versi 2: masakan daerah (Des 2026) ----------
+     baru:true  = hanya dipakai menu yang disusun dengan versi 2 (menu pembeli lama tidak berubah)
+     khusus:true= bahan khas daerah, hanya muncul bila selera daerahnya dipilih
+     gaya       = kelompok pasangan lauk/sayur (lihat GAYA_LAUK & GAYA_SAYUR) */
+  /* Sulawesi */
+  { id:"L78", baru:true, gaya:"kuah", jenis:"lauk", nama:"Coto Makassar", bahan:[["daging_sapi",55],["kacang_tanah",15]], metode:"rebus", alergen:["kacang"], pedas:0, tag:["malam"], hewani:true, daerah:"sulawesi",
+    cara:"Rebus daging dengan serai & lengkuas sampai empuk (lebih kental bila memakai air cucian beras), potong dadu; simpan kaldunya. Tumis bumbu halus sampai harum, masukkan ke kaldu bersama kacang tanah sangrai yang sudah dihaluskan. Masak 20 menit sampai kuah agak kental. Taburi daun bawang & bawang goreng, beri jeruk nipis." },
+  { id:"L79", baru:true, gaya:"santan", jenis:"lauk", nama:"Ayam tuturuga (Manado)", bahan:[["ayam",100],["santan",0.5]], metode:"santan", alergen:["santan"], pedas:1, tag:["malam"], hewani:true, daerah:"sulawesi",
+    cara:"Tumis bumbu halus dengan serai, daun jeruk & daun pandan sampai harum. Masukkan ayam, aduk sampai berubah warna, beri sedikit air, masak sampai empuk. Tuang santan, aduk sampai mendidih, masukkan kemangi terakhir." },
+  { id:"L80", baru:true, gaya:"pedas", jenis:"lauk", nama:"Ayam woku", bahan:[["ayam",100],["tomat",15]], metode:"rebus", alergen:[], pedas:1, tag:["malam"], hewani:true, daerah:"sulawesi",
+    cara:"Tumis bumbu woku sampai harum. Masukkan ayam dan ±200 ml air, masak tertutup sampai empuk dan kuah menyusut. Masukkan tomat dan kemangi terakhir." },
+  { id:"L81", baru:true, gaya:"kuah", jenis:"lauk", nama:"Pallumara bandeng", bahan:[["bandeng",100],["tomat",15]], metode:"rebus", alergen:["ikan"], pedas:1, tag:["malam"], hewani:true, daerah:"sulawesi",
+    cara:"Didihkan ±600 ml air dengan bumbu dan air asam jawa. Masukkan potongan bandeng dan tomat, masak 15 menit dengan api kecil. Jangan sering diaduk agar ikan tidak hancur." },
+  { id:"L82", baru:true, gaya:"pedas", jenis:"lauk", nama:"Tongkol suwir rica", bahan:[["tongkol",90],["cabai_merah",5]], metode:"tumis", alergen:["ikan"], pedas:2, tag:["malam"], hewani:true, daerah:"sulawesi",
+    cara:"Pilih tongkol segar. Kukus atau goreng sampai matang seluruhnya, suwir dan buang durinya. Tumis bumbu rica bersama serai & daun jeruk sampai matang. Masukkan tongkol, aduk sampai kering, beri kemangi terakhir. Simpan di wadah tertutup di kulkas, habiskan dalam 2 hari, panaskan sampai benar-benar panas sebelum dimakan." },
+  { id:"L83", baru:true, gaya:"pedas", jenis:"lauk", nama:"Ayam palekko (Bugis)", bahan:[["ayam",100],["cabai_rawit",5]], metode:"tumis", alergen:[], pedas:2, tag:["malam"], hewani:true, daerah:"sulawesi",
+    cara:"Potong ayam kecil-kecil, remas dengan air asam jawa dan garam, diamkan 15 menit. Masak dengan cabai dan bumbu halus sampai airnya habis dan ayam empuk serta agak kering." },
+  { id:"L84", baru:true, gaya:"bakar", jenis:"lauk", nama:"Nila bakar dabu-dabu", bahan:[["nila",110],["tomat",30],["bawang_merah",8]], metode:"bakar", alergen:["ikan"], pedas:1, tag:[], hewani:true, daerah:"sulawesi",
+    cara:"Lumuri nila dengan jeruk nipis & garam, diamkan 10 menit. Panggang di teflon api sedang sambil dibalik sampai bagian paling tebal matang dan mudah lepas dari tulang. Dabu-dabu: iris dadu tomat & bawang merah, iris cabai rawit, beri garam, siram minyak panas, lalu jeruk nipis. Sajikan segera. Untuk anak, pisahkan sebagian sebelum diberi cabai." },
+  { id:"L85", baru:true, gaya:"pedas", jenis:"lauk", nama:"Tahu tempe bumbu woku", bahan:[["tahu",1.5],["tempe",30],["tomat",15]], metode:"tumis", alergen:[], pedas:1, tag:["malam","cepat"], hewani:false, daerah:"sulawesi",
+    cara:"Goreng sebentar atau panggang tahu dan tempe dadu. Tumis bumbu woku sampai harum, masukkan tahu, tempe, tomat, dan sedikit air. Masak sampai meresap, beri kemangi." },
+  { id:"L86", baru:true, gaya:"pedas", jenis:"lauk", nama:"Telur bumbu rica", bahan:[["telur",1.5],["cabai_merah",5]], metode:"tumis", alergen:["telur"], pedas:2, tag:["malam","cepat"], hewani:true, daerah:"sulawesi",
+    cara:"Rebus telur 10 menit sejak air mendidih, kupas. Tumis bumbu rica bersama serai & daun jeruk sampai matang. Masukkan telur dan ±100 ml air, masak sampai bumbu menempel. Beri kemangi, angkat." },
+  { id:"L87", baru:true, gaya:"sepiring", gi:"tinggi", jenis:"lauk", nama:"Bubur Manado (tinutuan) + telur rebus", bahan:[["telur",1],["beras",50],["labu_kuning",60],["jagung",40],["bayam",30],["kangkung",30]], metode:"rebus", alergen:["telur"], pedas:0, tag:["malam"], hewani:true, daerah:"sulawesi",
+    cara:"Masak beras dengan air dan serai, api kecil, sering diaduk sampai jadi bubur (±25–30 menit). Masukkan labu kuning & jagung pipil, masak sampai empuk; tambah air panas bila terlalu kental. Beri garam, masukkan bayam & kangkung sampai layu, lalu kemangi. Sajikan dengan telur rebus. Sudah termasuk karbohidrat & sayur." },
+  { id:"L88", baru:true, gaya:"mangkuk", jenis:"lauk", nama:"Binte biluhuta (sup jagung Gorontalo, tanpa udang)", bahan:[["tongkol",50],["jagung",100],["kelapa_parut",12]], metode:"rebus", alergen:["ikan","santan"], pedas:1, tag:["malam"], hewani:true, daerah:"sulawesi",
+    cara:"Rebus jagung pipil sampai empuk. Masukkan tongkol suwir, bawang merah iris, cabai, dan garam, masak 10 menit. Tambahkan kelapa parut dan kemangi, beri perasan jeruk nipis saat disajikan." },
+  { id:"S27", baru:true, gaya:"bening", jenis:"sayur", nama:"Sayur bening labu kuning, jagung & bayam", bahan:[["labu_kuning",50],["jagung",25],["bayam",40]], metode:"rebus", alergen:[], pedas:0, tag:["cepat","malam"], daerah:"sulawesi",
+    cara:"Didihkan ±800 ml air dengan irisan bawang merah, bawang putih, dan temu kunci (bila ada). Masukkan labu kuning & jagung, masak sampai empuk. Beri garam & sedikit gula, masukkan bayam, angkat begitu layu." },
+  { id:"S28", baru:true, gaya:"tumis", jenis:"sayur", nama:"Terong bumbu rica", bahan:[["terong",80],["cabai_merah",4]], metode:"tumis", alergen:[], pedas:2, tag:["cepat","malam"], daerah:"sulawesi",
+    cara:"Kukus atau panggang terong sampai lunak. Tumis bumbu rica sampai matang, masukkan terong, aduk sebentar, beri kemangi." },
+  { id:"T27", baru:true, jenis:"takjil", populer:true, nama:"Es pallu butung", bahan:[["pisang",60],["tepung_beras",12],["santan",0.3],["sirup",0.03],["gula_pasir",4]], metode:"santan", alergen:["santan"], gula:8, tag:["manis"], daerah:"sulawesi",
+    cara:"Kukus pisang, potong-potong. Larutkan tepung beras dengan sebagian campuran santan & air yang masih dingin sampai tidak bergerindil, tuang ke panci bersama sisa cairan, gula, garam, dan pandan. Masak api kecil sambil terus diaduk sampai mengental dan meletup. Dinginkan, masukkan pisang, sajikan dengan sirup merah dan es batu." },
+  { id:"T28", baru:true, jenis:"takjil", nama:"Pisang epe saus gula merah", bahan:[["pisang",90],["gula_merah",8]], metode:"bakar", alergen:[], gula:8, tag:["cepat","manis"], daerah:"sulawesi",
+    cara:"Pilih pisang kepok mengkal. Panggang di teflon sampai agak kecokelatan, pipihkan, panggang lagi sebentar. Siram gula merah yang dicairkan dengan sedikit air, pandan, dan sejumput garam." },
+  /* Sumatra lain: Aceh, Medan, Melayu, Palembang */
+  { id:"L89", baru:true, gaya:"goreng", jenis:"lauk", nama:"Ayam tangkap (Aceh)", bahan:[["ayam",100],["bawang_merah",8]], metode:"goreng", alergen:[], pedas:0, tag:["malam"], hewani:true, daerah:"sumatra",
+    cara:"Potong ayam kecil-kecil, ungkep dengan bumbu kuning sampai empuk. Goreng bersama daun kari (atau daun jeruk), pandan iris, dan bawang merah sampai daunnya renyah. Tiriskan." },
+  { id:"L90", baru:true, gaya:"sepiring", gi:"tinggi", jenis:"lauk", nama:"Mie Aceh daging", bahan:[["daging_sapi",35],["mie_kering",60],["toge",25],["kol",20],["tomat",15]], metode:"tumis", alergen:["gluten"], pedas:1, tag:["kecap"], hewani:true, daerah:"sumatra",
+    cara:"Rebus mie, tiriskan. Tumis bumbu kari sampai harum, masukkan daging iris tipis sampai empuk dengan sedikit air. Masukkan tomat, kol, tauge, lalu mie dan sedikit kecap. Aduk rata. Sudah termasuk karbohidrat & sayur." },
+  { id:"L91", baru:true, gaya:"mangkuk", jenis:"lauk", nama:"Soto Medan", bahan:[["ayam",90],["santan",0.5],["kentang",35],["toge",20]], metode:"santan", alergen:["santan"], pedas:0, tag:["malam"], hewani:true, daerah:"sumatra",
+    cara:"Rebus ayam jadi kaldu, suwir dagingnya. Tumis bumbu soto sampai harum, masukkan ke kaldu, tuang santan encer, aduk sampai mendidih. Sajikan dengan tauge seduh, kentang goreng dadu, dan jeruk nipis." },
+  { id:"L92", baru:true, gaya:"kuah", jenis:"lauk", nama:"Pindang patin (Palembang)", bahan:[["patin",110],["nanas",25],["tomat",15]], metode:"rebus", alergen:["ikan"], pedas:1, tag:["malam"], hewani:true, daerah:"sumatra",
+    cara:"Didihkan air dengan bumbu pindang. Masukkan patin yang sudah dilumuri jeruk nipis, nanas, dan tomat. Masak 15 menit dengan api kecil, beri kemangi terakhir. Versi ini tanpa terasi." },
+  { id:"L93", baru:true, gaya:"pedas", jenis:"lauk", nama:"Arsik nila (gaya Batak)", bahan:[["nila",110],["kacang_panjang",20]], metode:"rebus", alergen:["ikan"], pedas:1, tag:["malam"], hewani:true, daerah:"sumatra",
+    cara:"Lumuri nila dengan jeruk nipis, lalu bumbu halus. Susun serai & lengkuas di dasar wajan, letakkan ikan, kacang panjang, asam, dan air sampai ikan hampir terendam. Masak api kecil tanpa dibalik sampai kuah hampir habis." },
+  { id:"L94", baru:true, gaya:"kuah", jenis:"lauk", nama:"Asam pedas tongkol (Melayu)", bahan:[["tongkol",90],["tomat",15],["cabai_merah",5]], metode:"rebus", alergen:["ikan"], pedas:1, tag:["malam"], hewani:true, daerah:"sumatra",
+    cara:"Pilih tongkol segar dan simpan selalu dingin sebelum dimasak. Tumis bumbu halus sampai matang, beri air dan air asam jawa, didihkan. Masukkan tongkol dan tomat, masak 15 menit sampai meresap." },
+  { id:"L95", baru:true, gaya:"santan", jenis:"lauk", nama:"Gulai telur (Melayu)", bahan:[["telur",1.5],["santan",0.5],["cabai_merah",3]], metode:"santan", alergen:["telur","santan"], pedas:1, tag:["malam"], hewani:true, daerah:"sumatra",
+    cara:"Rebus telur, kupas. Tumis bumbu gulai sampai harum, tuang santan encer, aduk sampai mendidih. Masukkan telur, masak api kecil 10 menit." },
+  { id:"L96", baru:true, gaya:"pedas", jenis:"lauk", nama:"Tauco tahu buncis (Medan, tanpa udang)", bahan:[["tahu",2],["buncis",25],["cabai_merah",3]], metode:"tumis", alergen:["gluten"], pedas:1, tag:["cepat","malam","asin"], hewani:false, daerah:"sumatra",
+    cara:"Goreng sebentar tahu dadu. Tumis bawang dan cabai, masukkan 1–2 sdm tauco, aduk sampai harum. Masukkan buncis, tahu, dan sedikit air, masak sampai matang. Tauco sudah asin, jangan tambah garam dulu." },
+  { id:"L97", baru:true, gaya:"pedas", jenis:"lauk", nama:"Sambal teri kacang (Medan)", bahan:[["teri",15],["kacang_tanah",15],["cabai_merah",6]], metode:"tumis", alergen:["ikan","kacang"], pedas:1, tag:["malam","asin"], hewani:true, daerah:"sumatra",
+    cara:"Cuci teri agar tidak terlalu asin, goreng sampai kering. Goreng kacang tanah. Tumis bumbu balado sampai matang dan airnya habis, beri sedikit gula dan jeruk nipis, matikan api, aduk dengan teri dan kacang." },
+  { id:"L98", baru:true, gaya:"manis", jenis:"lauk", nama:"Malbi daging (Palembang)", bahan:[["daging_sapi",55],["kelapa_parut",8],["gula_merah",4]], metode:"semur", alergen:["santan"], pedas:0, tag:["malam","kecap"], hewani:true, daerah:"sumatra",
+    cara:"Rebus daging sampai empuk. Tumis bumbu halus dan rempah sampai harum, masukkan daging, kecap, gula merah, air asam, kelapa sangrai yang sudah dihaluskan, dan air. Masak api kecil sampai kuah kental dan meresap." },
+  { id:"S29", baru:true, gaya:"santan", jenis:"sayur", nama:"Daun ubi tumbuk (Medan, tanpa teri)", bahan:[["daun_singkong",70],["terong",15],["santan",0.4]], metode:"santan", alergen:["santan"], pedas:0, tag:["malam"], daerah:"sumatra",
+    cara:"Tumbuk kasar daun singkong dengan bawang merah, serai, dan lengkuas. Masak dengan air sampai empuk, masukkan terong dan santan encer, aduk sampai mendidih. Beri garam secukupnya." },
+  { id:"S30", baru:true, gaya:"lalap", jenis:"sayur", nama:"Acar timun wortel", bahan:[["timun",60],["wortel",25],["bawang_merah",5]], metode:"mentah", alergen:[], pedas:1, tag:["cepat"], daerah:"sumatra",
+    cara:"Potong timun (buang bijinya) dan wortel seperti korek api, iris bawang merah. Aduk dengan campuran cuka, gula, garam, dan cabai rawit. Diamkan 15 menit di kulkas." },
+  { id:"T29", baru:true, jenis:"takjil", populer:true, nama:"Es kacang merah (Palembang)", bahan:[["kacang_merah",25],["sirup",0.03],["skm",0.5]], metode:"rebus", alergen:["susu"], gula:8, tag:["manis"], daerah:"sumatra",
+    cara:"Rendam kacang merah semalam di kulkas, buang air rendamannya, bilas. Rebus dengan air baru sampai mendidih kuat minimal 30 menit, lanjutkan sampai sangat empuk (±1–1½ jam). Jangan dimakan bila masih keras. Dinginkan, sajikan dengan es batu, sedikit sirup, dan susu kental manis." },
+  { id:"T30", baru:true, gi:"tinggi", jenis:"takjil", nama:"Bubur kanji rumbi (Aceh, versi sayur)", bahan:[["beras",25],["wortel",15],["kentang",15]], metode:"rebus", alergen:[], gula:0, tag:["malam"], daerah:"sumatra",
+    cara:"Tumis bawang, jahe, serai, dan rempah sampai harum. Masukkan beras dan ±1,2 liter air, masak api kecil sambil sering diaduk 30–40 menit sampai jadi bubur encer. Masukkan wortel & kentang dadu kecil, masak 10–15 menit. Angkat rempah utuh, beri garam, taburi bawang goreng. Aslinya memakai ayam atau udang; versi ini tanpa keduanya." },
+  /* Sunda */
+  { id:"L99", baru:true, gaya:"bakar", jenis:"lauk", nama:"Ayam bakar Sunda", bahan:[["ayam",100],["gula_merah",4]], metode:"bakar", alergen:[], pedas:0, tag:["malam","kecap"], hewani:true, daerah:"sunda",
+    cara:"Ungkep ayam dengan bumbu kuning, gula merah, dan sedikit kecap sampai air habis. Simpan di kulkas, habiskan dalam 2 hari. Saat akan disajikan, didihkan dulu sisa bumbunya, lalu bakar ayam di teflon sambil diolesi bumbu sampai panas merata ke dalam." },
+  { id:"L100", baru:true, gaya:"mangkuk", jenis:"lauk", nama:"Soto Bandung (daging & lobak)", bahan:[["daging_sapi",50],["lobak",50]], metode:"rebus", alergen:[], pedas:0, tag:["malam"], hewani:true, daerah:"sunda",
+    cara:"Rebus daging dengan serai, jahe, dan lengkuas sampai empuk, potong kecil. Tumis bawang putih & bawang merah halus, masukkan ke kaldu bersama lobak iris tipis, masak sampai lobak empuk. Beri daun bawang, seledri, jeruk nipis; taburi kacang kedelai goreng bila ada." },
+  { id:"L101", baru:true, gaya:"goreng", jenis:"lauk", nama:"Gepuk (empal gepuk)", bahan:[["daging_sapi",55],["gula_merah",6]], metode:"goreng", alergen:[], pedas:0, tag:["malam","manis"], hewani:true, daerah:"sunda",
+    cara:"Rebus daging sampai empuk, iris searah serat, memarkan. Masak dengan bumbu halus, gula merah, dan sedikit kaldu sampai kering. Simpan di kulkas, goreng sebentar saat akan disajikan." },
+  { id:"L102", baru:true, gaya:"goreng", jenis:"lauk", nama:"Nila cobek", bahan:[["nila",110],["tomat",25],["cabai_rawit",3]], metode:"goreng", alergen:["ikan"], pedas:1, tag:[], hewani:true, daerah:"sunda",
+    cara:"Lumuri nila dengan garam & kunyit, goreng sampai kering. Ulek kasar cabai rawit, bawang merah, kencur, gula merah, garam, dan tomat, beri jeruk limau. Siramkan ke ikan." },
+  { id:"L103", baru:true, khusus:true, gaya:"pedas", jenis:"lauk", nama:"Tumis oncom kemangi", bahan:[["oncom",70],["cabai_merah",3]], metode:"tumis", alergen:[], pedas:1, tag:["cepat","malam"], hewani:false, daerah:"sunda",
+    cara:"Remas kasar oncom. Tumis bawang, cabai, dan kencur sampai harum, masukkan oncom dan sedikit air, aduk sampai matang. Beri garam, sedikit gula, dan kemangi terakhir." },
+  { id:"L104", baru:true, gaya:"goreng", jenis:"lauk", nama:"Tahu gejrot", bahan:[["tahu",2.5],["bawang_merah",8],["cabai_rawit",2],["gula_merah",6]], metode:"goreng", alergen:[], pedas:1, tag:["cepat","kecap"], hewani:false, daerah:"sunda",
+    cara:"Goreng tahu pong atau tahu biasa sampai berkulit, potong-potong. Rebus air, gula merah, asam jawa, sedikit kecap dan garam. Ulek kasar bawang merah, bawang putih, dan cabai rawit, campur ke kuah, siram ke tahu." },
+  { id:"L105", baru:true, gaya:"pepes", jenis:"lauk", nama:"Pepes nila", bahan:[["nila",110],["tomat",10]], metode:"kukus", alergen:["ikan"], pedas:1, tag:["malam"], hewani:true, daerah:"sunda",
+    cara:"Lumuri nila dengan bumbu halus, tambah tomat, kemangi & serai, bungkus daun pisang, kukus 40 menit. Bisa dibuat malam: setelah uap panasnya hilang simpan di kulkas (jangan lebih dari 2 jam di suhu ruang), kukus ulang 15 menit saat sahur sampai bagian tengahnya panas." },
+  { id:"S31", baru:true, gaya:"urap", jenis:"sayur", nama:"Karedok (tanpa terasi)", bahan:[["kacang_panjang",25],["timun",30],["toge",20],["kol",20],["kacang_tanah",25]], metode:"mentah", alergen:["kacang"], pedas:1, tag:["cepat"], daerah:"sunda",
+    cara:"Cuci bersih sayuran di air mengalir. Rebus tauge 1–2 menit, tiriskan. Iris tipis kacang panjang, timun, dan kol. Encerkan bumbu kacang dengan air matang hangat, aduk dengan sayuran dan kemangi, sajikan segera. Untuk ibu hamil, balita, dan lansia, rebus semua sayurannya." },
+  { id:"S32", baru:true, gaya:"bening", jenis:"sayur", nama:"Angeun kacang beureum (sayur kacang merah)", bahan:[["kacang_merah",20],["wortel",30],["kol",20]], metode:"rebus", alergen:[], pedas:0, tag:["malam"], daerah:"sunda",
+    cara:"Rendam kacang merah semalam di kulkas, buang air rendamannya, bilas. Rebus dengan air baru sampai mendidih kuat minimal 30 menit, lanjutkan sampai benar-benar empuk. Jangan dimakan bila masih keras. Masukkan bumbu dan wortel, masak sampai empuk, lalu kol, tomat, dan daun bawang menjelang diangkat." },
+  { id:"T31", baru:true, jenis:"takjil", nama:"Misro (singkong isi gula merah)", bahan:[["singkong",70],["gula_merah",8]], metode:"goreng", alergen:[], gula:8, tag:["manis"], daerah:"sunda",
+    cara:"Pilih singkong yang tidak pahit. Kupas sampai kulit dalamnya bersih, cuci di air mengalir, parut halus. Peras dan buang sedikit airnya, campur garam. Bentuk bulat pipih, isi gula merah, tutup rapat. Goreng terendam minyak, api kecil-sedang, sampai kuning kecokelatan dan matang sampai ke dalam. Gorengan, cukup sesekali." },
+  /* Padang/Minang */
+  { id:"L106", baru:true, gaya:"goreng", jenis:"lauk", nama:"Ayam pop", bahan:[["ayam",100],["kelapa_muda",0.25],["tomat",15],["cabai_merah",4],["bawang_merah",6]], metode:"goreng", alergen:["santan"], pedas:0, tag:["malam"], hewani:true, daerah:"padang",
+    cara:"Ungkep ayam tanpa kulit dengan air kelapa, bumbu halus, serai, daun jeruk, dan daun salam sampai empuk dan matang sampai ke dalam. Goreng sangat sebentar (±1 menit) di minyak panas agar tetap pucat. Sambal: rebus cabai, bawang merah, dan tomat sampai lunak, haluskan, beri jeruk nipis, garam, gula. Sajikan sambalnya terpisah." },
+  { id:"L107", baru:true, gaya:"santan", jenis:"lauk", nama:"Gulai ayam Padang", bahan:[["ayam",100],["santan",0.5],["cabai_merah",3]], metode:"santan", alergen:["santan"], pedas:1, tag:["malam"], hewani:true, daerah:"padang",
+    cara:"Tumis bumbu gulai sampai harum, masukkan ayam, aduk sampai berubah warna. Tuang air, masak sampai ayam empuk, lalu santan. Aduk sampai mendidih dan kuah agak kental." },
+  { id:"L108", baru:true, gaya:"goreng", jenis:"lauk", nama:"Dendeng balado", bahan:[["daging_sapi",55],["cabai_merah",8]], metode:"goreng", alergen:[], pedas:2, tag:["malam"], hewani:true, daerah:"padang",
+    cara:"Rebus daging dengan bawang putih, ketumbar, dan garam sampai empuk. Tiriskan, iris tipis melawan serat, memarkan. Goreng sampai agak kering. Tumis bumbu balado sampai matang, beri jeruk nipis, aduk dengan daging." },
+  { id:"L109", baru:true, gaya:"santan", jenis:"lauk", nama:"Gulai tahu telur", bahan:[["telur",1],["tahu",1.5],["santan",0.5],["cabai_merah",3]], metode:"santan", alergen:["telur","santan"], pedas:1, tag:["malam"], hewani:true, daerah:"padang",
+    cara:"Rebus telur, kupas; goreng sebentar tahu. Tumis bumbu gulai sampai harum, tuang santan encer, aduk sampai mendidih. Masukkan telur dan tahu, masak api kecil 10 menit." },
+  { id:"L110", baru:true, gaya:"mangkuk", jenis:"lauk", nama:"Soto Padang", bahan:[["daging_sapi",50],["bihun",15],["kentang",30],["toge",20]], metode:"rebus", alergen:[], pedas:0, tag:["malam"], hewani:true, daerah:"padang",
+    cara:"Rebus daging sampai empuk, iris tipis, goreng sebentar agar renyah. Tumis bumbu halus dan rempah sampai harum, masukkan ke kaldu, didihkan 15 menit. Sajikan dengan bihun seduh, tauge seduh, kentang goreng dadu, seledri, dan bawang goreng." },
+  { id:"L111", baru:true, gaya:"bakar", jenis:"lauk", nama:"Ayam bakar Padang", bahan:[["ayam",100],["santan",0.4],["cabai_merah",3]], metode:"bakar", alergen:["santan"], pedas:1, tag:["malam"], hewani:true, daerah:"padang",
+    cara:"Masak ayam dengan bumbu gulai dan santan sampai ayam matang sampai ke dalam dan kuah kental. Bila tidak langsung dibakar, simpan ayam & sisa bumbu di wadah tertutup di kulkas paling lambat 2 jam setelah matang, habiskan dalam 2 hari. Saat akan disajikan, didihkan dulu sisa bumbunya, lalu bakar ayam di teflon api sedang sambil diolesi bumbu sampai panas merata ke dalam." },
+  { id:"L112", baru:true, gaya:"pedas", jenis:"lauk", nama:"Balado tempe kentang", bahan:[["tempe",50],["kentang",35],["cabai_merah",5]], metode:"tumis", alergen:[], pedas:1, tag:["malam"], hewani:false, daerah:"padang",
+    cara:"Goreng tempe dan kentang dadu sampai kecokelatan. Tumis bumbu balado sampai matang, masukkan tempe dan kentang, aduk rata." },
+  { id:"S33", baru:true, gaya:"santan", jenis:"sayur", nama:"Gulai buncis", bahan:[["buncis",70],["santan",0.4],["cabai_merah",3]], metode:"santan", alergen:["santan"], pedas:1, tag:["malam"], daerah:"padang",
+    cara:"Tumis bumbu gulai sampai harum, tuang santan encer, aduk sampai mendidih. Masukkan buncis potong, masak sampai empuk." },
+  { id:"T32", baru:true, jenis:"takjil", populer:true, nama:"Bubur kampiun", bahan:[["pisang",35],["ubi",30],["kacang_hijau",12],["beras_ketan",15],["tepung_beras",8],["santan",0.3],["gula_merah",12]], metode:"santan", alergen:["santan"], gula:12, tag:["manis"], daerah:"padang",
+    cara:"Rendam kacang hijau dan ketan terpisah minimal 3 jam. Kukus ketan dengan sejumput garam sampai pulen (±30 menit). Rebus kacang hijau sampai empuk. Bubur sumsum: larutkan tepung beras dengan ±320 ml santan encer, beri pandan & garam, masak api kecil sambil diaduk sampai meletup. Kolak: rebus gula merah, ±300 ml air, dan pandan, masukkan ubi sampai empuk, lalu pisang dan sisa santan. Tata ketan, sumsum, dan kacang hijau, siram kolak." }
 ];
 
 /* Kamus bumbu (takaran rumahan untuk ±4 porsi; sesuaikan selera) */
 var BUMBU = {
+  coto: "Haluskan: 8 bawang merah, 5 bawang putih, 3 kemiri, 1 sdm ketumbar, 1 sdt jintan, ½ sdt merica, 1 cm jahe. Tambahan: 2 batang serai, 3 cm lengkuas, 2 lembar daun salam, 3 lembar daun jeruk, 100 g kacang tanah goreng (haluskan), garam.",
+  pallumara: "Memarkan/iris: 5 bawang merah, 3 bawang putih, 2 cm kunyit, 2 batang serai, 2 cm lengkuas. Tambahan: 2 sdm air asam jawa, cabai rawit utuh sesuai selera, garam & sedikit gula.",
+  palekko: "Haluskan: 10 cabai rawit + 4 cabai merah (sesuai selera), 4 bawang merah, 3 bawang putih, 2 cm lengkuas, 1 batang serai, 1 cm kunyit. Tambahan: 2 sdm air asam jawa, garam.",
+  jagung_gorontalo: "Iris: 5 bawang merah, 3 cabai rawit (sesuai selera), 2 batang daun bawang. Tambahan: 1 ikat kemangi, 2 jeruk nipis, garam.",
+  mie_aceh: "Haluskan: 6 bawang merah, 4 bawang putih, 5 cabai merah, 2 kemiri, 1 cm jahe, 1 cm kunyit, 1 sdt ketumbar, ½ sdt jintan, 2 butir kapulaga (atau 1 sdm bubuk kari). Tambahan: 1–2 sdm kecap manis, daun bawang, garam.",
+  asam_pedas: "Haluskan: 10 cabai merah, 6 bawang merah, 3 bawang putih, 2 cm kunyit, 1 cm jahe. Tambahan: 1 batang serai, 2 lembar daun jeruk, 2 sdm air asam jawa, garam & sedikit gula.",
+  arsik: "Haluskan: 8 bawang merah, 5 bawang putih, 5 cabai merah, 4 kemiri, 3 cm kunyit, 2 cm jahe. Tambahan: 3 batang serai, 2 cm lengkuas, 4 lembar daun jeruk, 2 keping asam gelugur (atau 1 sdm air asam jawa), 1 sdt andaliman & 1 bunga kecombrang (bila ada), garam.",
+  malbi: "Haluskan: 8 bawang merah, 5 bawang putih, 2 cm jahe, 1 sdt ketumbar, ½ sdt merica, ¼ sdt pala. Tambahan: 1 batang serai, 2 lembar daun salam, 3 cm kayu manis, 3 butir cengkih, 2 butir kapulaga, 3 sdm kecap manis, 1 sdm air asam jawa, garam.",
+  soto_padang: "Haluskan: 8 bawang merah, 3 bawang putih, 2 cm lengkuas, 2 cm jahe, 1 cm kunyit, ½ sdt merica. Tambahan: 4 butir cengkih, 3 butir kapulaga, 2 cm kayu manis, 1 batang serai, 3 lembar daun jeruk, 2 lembar daun salam, garam.",
+  dabu_dabu: "Untuk ikan: ½ jeruk nipis, 1 sdt garam. Dabu-dabu: 3–5 cabai rawit (sesuai selera), ½ jeruk nipis, ½ sdt garam, 2–3 sdm minyak panas.",
+  tinutuan: "±1,5 liter air (siapkan 500 ml air panas tambahan), 2 batang serai (memarkan), 1½ sdt garam, 1 ikat kecil kemangi. Boleh ditambah ubi atau singkong.",
+  pallu_butung: "Santan ditambah air sampai total ±600 ml, ¼ sdt garam, 1 lembar daun pandan.",
+  ayam_tangkap: "Haluskan: 6 bawang merah, 3 bawang putih, 3 kemiri, 2 cm kunyit, 1 cm jahe, 1 sdt ketumbar, 1 sdt garam. Untuk ungkep: 2 lembar daun salam, 1 batang serai, 2 cm lengkuas. Untuk digoreng bersama ayam: 1 genggam daun kari/temurui (atau daun jeruk), 3 lembar pandan iris, 3 cabai hijau belah (bila suka).",
+  soto_medan: "Haluskan: 6 bawang merah, 4 bawang putih, 3 kemiri, 2 cm kunyit, 2 cm jahe, 1 sdt ketumbar, ¼ sdt jintan, ½ sdt merica. Tambahan: 2 batang serai, 3 lembar daun jeruk, 2 lembar daun salam, 2 cm lengkuas, daun bawang, garam. Pelengkap: jeruk nipis, bawang goreng, sambal.",
+  acar: "2 sdm cuka makan 5% atau air jeruk nipis (bila cukanya 25%, pakai 1 sdt saja + 2 sdm air), 1½ sdm gula, ½ sdt garam, 3 cabai rawit iris (sesuai selera).",
+  kanji_rumbi: "4 bawang merah & 2 bawang putih (iris), 2 cm jahe, 1 batang serai, 3 cm kayu manis, 1 bunga lawang, 3 cengkih, 2 kapulaga, ½ sdt ketumbar, ¼ sdt merica, sejumput pala, garam, bawang goreng.",
+  karedok: "Ulek: 100 g kacang tanah goreng, 3 cabai merah, 2 bawang putih, 2 cm kencur, 2 lembar daun jeruk, 2 sdm gula merah, 1 sdm air asam jawa, ½ sdt garam. Tambahan: 1 ikat kecil kemangi.",
+  angeun: "4 bawang putih (iris), 2 cm lengkuas (memarkan), 2 lembar daun salam, 1 sdm gula merah, 1 sdt air asam jawa, 1 sdt garam, 1 tomat, 1 batang daun bawang.",
+  misro: "½ sdt garam, minyak untuk menggoreng.",
+  dendeng: "Merebus daging: 2 bawang putih (memarkan), 1 sdt ketumbar bubuk, 1 sdt garam. Balado, haluskan kasar: 10 cabai merah keriting, 5 bawang merah, 2 bawang putih, 1 tomat; tambah garam, ½ sdt gula, 1 sdm air jeruk nipis.",
+  kampiun: "3 lembar daun pandan, ½ sdt garam (dibagi untuk ketan, bubur sumsum, dan kolak).",
+  tauco: "Iris: 4 bawang merah, 3 bawang putih, 3 cabai merah, 2 cm lengkuas. Tambahan: 1–2 sdm tauco, 1 sdt gula.",
+  gepuk: "Haluskan: 6 bawang merah, 4 bawang putih, 2 sdt ketumbar. Tambahan: 3 cm lengkuas, 2 lembar daun salam, 3 sdm gula merah, 1 sdm air asam jawa, garam.",
+  cobek: "Lumuran ikan: 1 sdt garam, ½ sdt kunyit bubuk. Ulek kasar: 4 cabai rawit, 4 bawang merah, 1 cm kencur, 1 tomat, 1 sdt gula merah, ½ sdt garam, 1 jeruk limau.",
+  gejrot: "Ulek kasar: 5 bawang merah, 2 bawang putih, 4 cabai rawit. Kuah: 250 ml air, 4 sdm gula merah, 1 sdm air asam jawa, 1 sdm kecap manis, garam.",
+  soto_bandung: "Haluskan: 5 bawang merah, 4 bawang putih, ½ sdt merica. Tambahan: 1 batang serai, 2 cm jahe, 2 cm lengkuas, 2 lembar daun salam, garam, daun bawang & seledri.",
+  ayam_pop: "Haluskan: 6 bawang putih, 2 cm jahe, 1 sdt garam. Tambahan: 1 batang serai, 3 lembar daun jeruk, 2 lembar daun salam, ±500 ml air kelapa (tambah air bila kurang). Sambal: 4 cabai merah, 3 bawang merah, 1 tomat, 1 sdm air jeruk nipis, garam & gula.",
+  oncom: "Iris: 4 bawang merah, 2 bawang putih, 3 cabai merah, 1 cm kencur. Tambahan: 1 ikat kemangi, garam & sedikit gula.",
   kuning: "Haluskan: 6 bawang merah, 3 bawang putih, 3 kemiri, 2 cm kunyit, 1 cm jahe, 1 sdt ketumbar, 1 sdt garam. Tambahan utuh: 2 lembar daun salam, 1 batang serai (memarkan), 2 cm lengkuas (memarkan).",
   bacem: "Haluskan: 5 bawang merah, 3 bawang putih, 1 sdt ketumbar. Tambahan: 2 cm lengkuas (memarkan), 2 lembar daun salam, 3 sdm gula merah sisir, 2 sdm kecap manis, 1 sdm air asam jawa, ½ sdt garam, ±400 ml air.",
   semur: "Haluskan: 5 bawang merah, 3 bawang putih, ½ sdt merica, ¼ sdt pala bubuk. Tambahan: 1 cm kayu manis, 2 butir cengkih, 3–4 sdm kecap manis, garam secukupnya, ±400 ml air.",
@@ -611,6 +748,10 @@ var BUMBU = {
   soto: "Haluskan: 6 bawang merah, 4 bawang putih, 3 kemiri, 2 cm kunyit, 2 cm jahe, ½ sdt merica. Tambahan: 2 batang serai, 3 lembar daun jeruk, 2 lembar daun salam, 2 cm lengkuas, daun bawang, garam. Pelengkap: jeruk nipis, bawang goreng, sambal."
 };
 var BUMBU_RESEP = {
+  L78:"coto", T32:"kampiun", T31:"misro", T30:"kanji_rumbi", S30:"acar", T27:"pallu_butung", L87:"tinutuan", L84:"dabu_dabu", L79:"woku", L80:"woku", L81:"pallumara", L82:"rica", L83:"palekko", L85:"woku", L86:"rica", L88:"jagung_gorontalo", S27:"bening", S28:"rica",
+  L89:"ayam_tangkap", L90:"mie_aceh", L91:"soto_medan", L92:"pindang", L93:"arsik", L94:"asam_pedas", L95:"gulai", L96:"tauco", L97:"balado", L98:"malbi",
+  L99:"kuning", L100:"soto_bandung", L101:"gepuk", L102:"cobek", L103:"oncom", L104:"gejrot", L105:"pepes", S31:"karedok", S32:"angeun",
+  L106:"ayam_pop", L107:"gulai", L108:"dendeng", L109:"gulai", L110:"soto_padang", L111:"gulai", L112:"balado", S33:"gulai",
   L53:["kuning","tumis"], L54:"sambal_goreng", L55:"lodho", L56:"katsu", L57:"dadar_padang", L58:"mie_goreng", L59:"rawon", L60:"tumis_pedas", L61:"pedas_manis",
   L62:"ketumbar", L63:"gulai", L64:"tumis_pedas", L65:"rendang", L66:"tumis_pedas", L67:["kuning","dadar_padang"], L68:"tumis", L69:"balado", L70:"krengsengan",
   L71:"tumis", L72:"tumis_pedas", L73:"tepung_goreng", L74:"nasi_goreng", L75:"nasi_goreng", L76:["tepung_goreng","pedas_manis"], L77:"rujak",
@@ -700,7 +841,7 @@ var COCOK = { /* gaya sayur -> gaya lauk yang serasi */
 function gayaDari(map, id) { for (var k in map) if (map[k].indexOf(id) >= 0) return k; return ""; }
 function lengkapSemangkuk(l) { var g = l ? gayaDari(GAYA_LAUK, l.id) : ""; return g === "mangkuk" || g === "sepiring"; }
 function lengkapSepiring(l) { return !!l && gayaDari(GAYA_LAUK, l.id) === "sepiring"; }
-function perluSambal(l, sy) { var g = l ? gayaDari(GAYA_LAUK, l.id) : ""; if (l && /sambal|sambel|balado|rica|mercon|penyet|lado|dabu|cobek|gejrot/i.test(l.nama)) return false; return (g === "goreng" || g === "bakar" || g === "pepes") && !(sy && sy.id === "S19"); }
+function perluSambal(l, sy) { var g = l ? gayaDari(GAYA_LAUK, l.id) : ""; if (l && /sambal|sambel|balado|rica|mercon|penyet|lado|dabu|cobek|gejrot|ayam pop/i.test(l.nama)) return false; return (g === "goreng" || g === "bakar" || g === "pepes") && !(sy && sy.id === "S19"); }
 function semuaItem(h) { return [h.sahur.pokok, h.sahur.lauk, h.sahur.sayur, h.sahur.buah, h.sahur.sambal, h.malam.pokok, h.malam.lauk, h.malam.sayur, h.malam.buah, h.malam.sambal, h.malam.pendamping, h.sahur.pendamping, h.buka.takjil].filter(Boolean); }
 function cocokPasangan(l, sy) {
   if (!l) return true;
@@ -838,7 +979,7 @@ function cocokSahur(r, p) {
 }
 
 /* ---------- penyusunan ---------- */
-var VERSI_MENU = 2; /* 1 = mesin lama (menu pembeli lama tidak berubah), 2 = budget longgar + pengaman, 3 = + resep masakan daerah baru */
+var VERSI_MENU = 3; /* 1 = mesin lama (menu pembeli lama tidak berubah), 2 = budget longgar + pengaman, 3 = + resep masakan daerah baru */
 var MIN_LAUK = 8;
 function susunPool(p, a, versi) {
   if (versi >= 2) return susunPool2(p, a, versi);
