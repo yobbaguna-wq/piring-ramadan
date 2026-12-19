@@ -138,7 +138,29 @@ select.pilih-menu{display:block;width:100%;margin:6px 0;padding:8px;border-radiu
 @keyframes naik{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .masuk>*:nth-child(-n+8){animation:naik .32s cubic-bezier(.2,.8,.2,1) both}
 .masuk>*:nth-child(2){animation-delay:40ms}.masuk>*:nth-child(3){animation-delay:80ms}.masuk>*:nth-child(4){animation-delay:120ms}.masuk>*:nth-child(5){animation-delay:160ms}.masuk>*:nth-child(6){animation-delay:200ms}.masuk>*:nth-child(7){animation-delay:240ms}.masuk>*:nth-child(8){animation-delay:280ms}
-@media (prefers-reduced-motion:reduce){.masuk>*{animation:none!important}#progres,.chip{transition:none}}
+.atas{view-transition-name:atas}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.3s;animation-timing-function:cubic-bezier(.2,.8,.2,1);animation-fill-mode:both}
+::view-transition-old(root){animation-name:vt-keluar}::view-transition-new(root){animation-name:vt-masuk}
+html[data-arah=maju]::view-transition-old(root),html[data-arah=maju]::view-transition-new(root),html[data-arah=mundur]::view-transition-old(root),html[data-arah=mundur]::view-transition-new(root){animation-duration:1s;animation-timing-function:cubic-bezier(.45,0,.25,1)}
+html[data-arah=maju]::view-transition-old(root){animation-name:vt-keluar-kiri}html[data-arah=maju]::view-transition-new(root){animation-name:vt-masuk-kanan}
+html[data-arah=mundur]::view-transition-old(root){animation-name:vt-keluar-kanan}html[data-arah=mundur]::view-transition-new(root){animation-name:vt-masuk-kiri}
+@keyframes vt-keluar{to{opacity:0;transform:translateY(-10px)}}@keyframes vt-masuk{from{opacity:0;transform:translateY(14px)}}
+@keyframes vt-keluar-kiri{to{opacity:0;transform:translateX(-18px)}}@keyframes vt-masuk-kanan{from{opacity:0;transform:translateX(18px)}}
+@keyframes vt-keluar-kanan{to{opacity:0;transform:translateX(18px)}}@keyframes vt-masuk-kiri{from{opacity:0;transform:translateX(-18px)}}
+@keyframes pegas{0%{transform:scale(1)}35%{transform:scale(.9)}65%{transform:scale(1.06)}85%{transform:scale(.98)}100%{transform:scale(1)}}
+.chip.pegas{animation:pegas .5s cubic-bezier(.3,.7,.4,1)}
+@keyframes buka{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes tutup{to{opacity:0;transform:translateY(-4px) scale(.98)}}
+.form-ubah,select.pilih-menu{animation:buka .25s ease-out both;transform-origin:top}
+.form-ubah.keluar{animation:tutup .15s ease-in both}
+#gate-form .btn{position:relative;display:block;margin:0 auto;transition:width .4s cubic-bezier(.4,0,.2,1),border-radius .4s,padding .4s,background .3s}
+#gate-form .btn.memuat,#gate-form .btn.berhasil{width:50px!important;padding:0;border-radius:50%;color:transparent;pointer-events:none}
+#gate-form .btn.memuat:after{content:"";position:absolute;inset:14px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:putar .7s linear infinite}
+#gate-form .btn.berhasil{background:var(--emas)}
+#gate-form .btn.berhasil:after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:24px;animation:buka .25s ease-out both}
+@keyframes putar{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.chip.pegas,.form-ubah,select.pilih-menu{animation:none!important}#gate-form .btn{transition:none}}
+@media (prefers-reduced-motion:reduce){.masuk>*{animation:none!important}#progres,.chip{transition:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 </head>
 <body>
@@ -1335,6 +1357,12 @@ var state = { versiMenu: VERSI_MENU, langkah: 0, profil: null, acakUlang: 0, gan
 function $(s, el) { return (el || document).querySelector(s); }
 function kurangGerak() { return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); }
 function animasiMasuk(sel) { var el = $(sel); if (!el || kurangGerak()) return; el.classList.remove("masuk"); void el.offsetWidth; el.classList.add("masuk"); setTimeout(function () { el.classList.remove("masuk"); }, 700); }
+function transisi(ubah, arah) {
+  function jalan() { try { ubah(); } catch (er) { setTimeout(function () { throw er; }); } }
+  if (!document.startViewTransition || kurangGerak()) { jalan(); return; }
+  document.documentElement.dataset.arah = arah || "";
+  document.startViewTransition(jalan);
+}
 function gulirAngka(lama) {
   if (kurangGerak()) return;
   $$("#ringkasan .ringkas b").forEach(function (b, i) {
@@ -1614,13 +1642,15 @@ function apiPost(body) {
   return fetch(CONFIG.API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) { return r.json(); });
 }
 function cekAkses(email) {
+  var tb = $("#gate-form .btn"); tb.disabled = true; tb.classList.remove("berhasil"); tb.classList.add("memuat");
+  function pulih() { tb.disabled = false; tb.classList.remove("memuat", "berhasil"); }
   $("#gate-pesan").textContent = "Memeriksa…";
   apiPost({ aksi: "cek_akses", email: email }).then(function (j) {
-    if (j && j.ok) { state.token = j.token; simpan(); mulaiAplikasi(); }
-    else {
+    if (j && j.ok) { state.token = j.token; simpan(); tb.classList.remove("memuat"); tb.classList.add("berhasil"); $("#gate-pesan").textContent = ""; setTimeout(function () { transisi(mulaiAplikasi); }, kurangGerak() ? 0 : 600); }
+    else { pulih();
       $("#gate-pesan").innerHTML = "Email ini belum terdaftar sebagai pembeli. Pastikan sama persis dengan email saat membayar (lihat email dari OrderHero), huruf kecil semua, tanpa spasi. " + (CONFIG.BUY_URL ? '<a href="' + esc(CONFIG.BUY_URL) + '">Beli akses di sini</a>' : "") + (CONFIG.WA ? ' atau <a href="https://wa.me/' + esc(CONFIG.WA) + '?text=' + encodeURIComponent("Halo, saya sudah bayar Piring Ramadan tapi email saya belum terdaftar: " + email) + '">hubungi admin</a>.' : "");
     }
-  }).catch(function () { $("#gate-pesan").textContent = "Gagal terhubung. Periksa internet lalu coba lagi."; });
+  }).catch(function () { pulih(); $("#gate-pesan").textContent = "Gagal terhubung. Periksa internet lalu coba lagi."; });
 }
 function mintaCatatanAI() {
   var kunci = JSON.stringify(state.profil);
@@ -1666,6 +1696,7 @@ document.addEventListener("click", function (e) {
   var p = state.profil;
   if (t.dataset.v != null && t.closest(".chips")) {
     var wadah = t.closest(".chips"), f = wadah.dataset.field, multi = wadah.dataset.multi === "1";
+    t.classList.remove("pegas"); void t.offsetWidth; t.classList.add("pegas");
     var v = t.dataset.v; if (/^\d+$/.test(v)) v = parseInt(v, 10);
     if (multi) {
       var arr = p[f] || [], i = arr.indexOf(v);
@@ -1684,11 +1715,11 @@ document.addEventListener("click", function (e) {
   if (t.dataset.step) { var k = t.dataset.step; p[k] = Math.max(0, Math.min(15, (p[k] || 0) + parseInt(t.dataset.d, 10))); $("#n-" + k).textContent = p[k]; return; }
   if (t.id === "btn-lanjut") {
     bacaInputLangkah(); var err = validasi(); $("#galat").textContent = err; if (err) return;
-    if (state.langkah < LANGKAH.length - 1) { state.langkah++; renderLangkah(); animasiMasuk("#form-isi"); window.scrollTo(0, 0); }
-    else { state.versiMenu = VERSI_MENU; state.acakUlang = 0; state.ganti = []; state.ubahMenu = {}; state.ubahBelanja = {}; state.centang = {}; susun(); window.scrollTo(0, 0); }
+    if (state.langkah < LANGKAH.length - 1) transisi(function () { state.langkah++; renderLangkah(); window.scrollTo(0, 0); }, "maju");
+    else transisi(function () { state.versiMenu = VERSI_MENU; state.acakUlang = 0; state.ganti = []; state.ubahMenu = {}; state.ubahBelanja = {}; state.centang = {}; susun(); window.scrollTo(0, 0); });
     return;
   }
-  if (t.id === "btn-kembali") { bacaInputLangkah(); state.langkah = Math.max(0, state.langkah - 1); renderLangkah(); animasiMasuk("#form-isi"); return; }
+  if (t.id === "btn-kembali") { bacaInputLangkah(); transisi(function () { state.langkah = Math.max(0, state.langkah - 1); renderLangkah(); }, "mundur"); return; }
   if (t.dataset.tab) { state.tab = t.dataset.tab; renderTab(); animasiMasuk("#isi-tab"); return; }
   if (t.dataset.ganti != null) {
     var idx = parseInt(t.dataset.ganti, 10), putaran = state.ganti.filter(function (g) { return g[0] === idx; }).length + 1;
@@ -1711,7 +1742,7 @@ document.addEventListener("click", function (e) {
   }
   if (t.dataset.ubahbelanja) {
     var li2 = t.closest("li"), ada = li2.querySelector(".form-ubah");
-    if (ada) { ada.remove(); return; }
+    if (ada) { if (kurangGerak()) ada.remove(); else { ada.classList.add("keluar"); setTimeout(function () { ada.remove(); }, 150); } return; }
     li2.insertAdjacentHTML("beforeend", formUbahBelanja(t.dataset.ubahbelanja)); return;
   }
   if (t.dataset.simpanbelanja) {
@@ -1735,8 +1766,8 @@ document.addEventListener("click", function (e) {
   if (t.dataset.resetbelanja) { delete (state.ubahBelanja || {})[t.dataset.resetbelanja]; simpan(); renderTab(); return; }
   if (t.dataset.salin != null) { var tx = teksBelanja(+t.dataset.salin); try { navigator.clipboard.writeText(tx).then(function () { t.textContent = "Tersalin ✓"; }, function () { t.textContent = "Gagal menyalin"; }); } catch (er) { t.textContent = "Gagal menyalin"; } return; }
   if (t.id === "btn-cetak") { siapkanCetak(); try { window.print(); } catch (er) {} return; }
-  if (t.id === "btn-ubah") { $("#hasil").hidden = true; $("#wizard").hidden = false; state.langkah = 0; renderLangkah(); window.scrollTo(0, 0); return; }
-  if (t.id === "btn-acak") { state.versiMenu = VERSI_MENU; state.acakUlang++; state.ganti = []; state.ubahMenu = {}; state.ubahBelanja = {}; susun(); return; }
+  if (t.id === "btn-ubah") { transisi(function () { $("#hasil").hidden = true; $("#wizard").hidden = false; state.langkah = 0; renderLangkah(); window.scrollTo(0, 0); }, "mundur"); return; }
+  if (t.id === "btn-acak") { transisi(function () { state.versiMenu = VERSI_MENU; state.acakUlang++; state.ganti = []; state.ubahMenu = {}; state.ubahBelanja = {}; susun(); }); return; }
 });
 document.addEventListener("change", function (e) {
   if (e.target.dataset.pilih) {
