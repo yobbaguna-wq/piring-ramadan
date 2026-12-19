@@ -161,6 +161,28 @@ html[data-arah=mundur]::view-transition-old(root){animation-name:vt-keluar-kanan
 @keyframes putar{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.chip.pegas,.form-ubah,select.pilih-menu{animation:none!important}#gate-form .btn{transition:none}}
 @media (prefers-reduced-motion:reduce){.masuk>*{animation:none!important}#progres,.chip{transition:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+/* skeleton catatan AI */
+.skel{display:grid;gap:8px;margin-top:10px}
+.skel i{display:block;height:10px;border-radius:6px;background:linear-gradient(90deg,#cfe2da 25%,#eef6f2 50%,#cfe2da 75%);background-size:200% 100%;animation:kilau 1.2s linear infinite}
+.skel i:nth-child(2){width:88%}.skel i:nth-child(3){width:62%}
+@keyframes kilau{to{background-position:-200% 0}}
+.info.ai.tiba{animation:naik .35s cubic-bezier(.2,.8,.2,1) both}
+/* progres belanja */
+.prog-belanja{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--abu);padding:8px 0 2px}
+.prog-belanja .bar{flex:1;height:5px;background:var(--hijau-muda);border-radius:99px;overflow:hidden}
+.prog-belanja .bar i{display:block;height:100%;width:0;background:var(--hijau);transition:width .35s cubic-bezier(.2,.8,.2,1),background .3s}
+.belanja.lengkap .prog-belanja .bar i{background:var(--emas)}
+.belanja.lengkap .prog-belanja span{color:var(--hijau);font-weight:700}
+/* partikel centang */
+.partikel{position:fixed;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;pointer-events:none;z-index:60;animation:pecah .5s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes pecah{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.belanja input.pop{animation:pegas .4s cubic-bezier(.3,.7,.4,1)}
+/* tahan untuk acak ulang */
+#btn-acak{position:relative;overflow:hidden;isolation:isolate;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#btn-acak:before{content:"";position:absolute;inset:0;background:var(--emas-muda);transform:scaleX(0);transform-origin:left;z-index:-1;transition:transform .2s ease-out}
+#btn-acak.menahan:before{transform:scaleX(1);transition:transform 1.2s linear}
+#hint-acak{display:block;min-height:18px;font-size:13px;color:var(--abu);margin-top:6px}
+@media (prefers-reduced-motion:reduce){.skel i,.info.ai.tiba,.belanja input.pop{animation:none!important}.prog-belanja .bar i{transition:none}#btn-acak.menahan:before{transition:transform 1.2s steps(1,end)}}
 </style>
 </head>
 <body>
@@ -202,6 +224,7 @@ html[data-arah=mundur]::view-transition-old(root){animation-name:vt-keluar-kanan
         <button type="button" class="btn kedua" id="btn-acak">Acak ulang semua</button>
         <button type="button" class="btn kedua" id="btn-ubah">Ubah jawaban</button>
       </div>
+      <small id="hint-acak" aria-live="polite"></small>
     </div>
     <div class="tabs" role="tablist">
       <button type="button" data-tab="menu" role="tab">Menu harian</button>
@@ -1553,7 +1576,7 @@ function renderTab() {
     state.centang = state.centang || {};
     h = '<p class="hint">Jumlah sudah dibulatkan ke atas. Centang yang sudah dibeli. Tekan ✎ untuk mengubah jumlah atau harga sesuai pasarmu (mis. daging ½ kg jadi 1 ons).</p>' + r.belanja.map(function (per, pi) {
       var kat = "";
-      return '<section class="belanja"><header><b>' + esc(per.label) + '</b><span>' + rp(totalBelanja(pi)) + '</span></header><ul>' + per.item.map(function (x) {
+      return '<section class="belanja" data-minggu="' + pi + '"><header><b>' + esc(per.label) + '</b><span>' + rp(totalBelanja(pi)) + '</span></header><div class="prog-belanja"><div class="bar"><i></i></div><span></span></div><ul>' + per.item.map(function (x) {
         var id = pi + ":" + x.key, head = "";
         if (x.kat !== kat) { kat = x.kat; head = '<li class="kat">' + esc(kat) + "</li>"; }
         var v = itemBelanja(pi, x);
@@ -1564,8 +1587,27 @@ function renderTab() {
     h = PANDUAN_HTML;
   }
   $("#isi-tab").innerHTML = h;
+  $$("#isi-tab .belanja[data-minggu]").forEach(perbaruiProgresBelanja);
 }
 
+function perbaruiProgresBelanja(sec) {
+  var cek = $$("input[data-cek]", sec), n = cek.filter(function (c) { return c.checked; }).length, total = cek.length;
+  var bar = $(".prog-belanja i", sec), lbl = $(".prog-belanja span", sec); if (!bar) return;
+  bar.style.width = (total ? n / total * 100 : 0) + "%";
+  lbl.textContent = n === total && total ? "✓ Semua sudah dibeli" : n + " dari " + total + " sudah dibeli";
+  sec.classList.toggle("lengkap", n === total && total > 0);
+}
+function semburPartikel(el) {
+  if (kurangGerak() || !el.getBoundingClientRect) return;
+  var b = el.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2, warna = ["#d99a1e", "#12574a", "#7cbfa8"];
+  el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
+  for (var i = 0; i < 8; i++) {
+    var d = document.createElement("i"), sud = (i / 8) * Math.PI * 2 + Math.random() * .4, jar = 16 + Math.random() * 10;
+    d.className = "partikel"; d.style.left = x + "px"; d.style.top = y + "px"; d.style.background = warna[i % 3];
+    d.style.setProperty("--dx", Math.cos(sud) * jar + "px"); d.style.setProperty("--dy", Math.sin(sud) * jar + "px");
+    document.body.appendChild(d); setTimeout(function (n) { n.remove(); }.bind(null, d), 550);
+  }
+}
 function satuanTeks(x, q) {
   if (x.sat === "g") return q >= 1000 ? (Math.round(q / 100) / 10).toString().replace(".", ",") + " kg" : q + " g";
   return q + " " + x.sat;
@@ -1671,8 +1713,9 @@ function mintaCatatanAI() {
 }
 function renderCatatanAI() {
   var el = $("#catatan-ai"); if (!el) return;
-  if (state.catatanAI === "memuat") el.innerHTML = '<div class="info ai">Asisten sedang menyiapkan catatan khusus untuk keluargamu…</div>';
-  else if (state.catatanAI && state.catatanAI.length) el.innerHTML = '<div class="info ai"><b>Catatan khusus untuk keluargamu</b><ul>' + state.catatanAI.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
+  var tadiMemuat = !!el.querySelector(".skel");
+  if (state.catatanAI === "memuat") el.innerHTML = '<div class="info ai" aria-busy="true"><b>Catatan khusus untuk keluargamu</b><small style="display:block;color:var(--abu)">Asisten sedang menyiapkannya…</small><div class="skel" aria-hidden="true"><i></i><i></i><i></i></div></div>';
+  else if (state.catatanAI && state.catatanAI.length) el.innerHTML = '<div class="info ai' + (tadiMemuat && !kurangGerak() ? " tiba" : "") + '"><b>Catatan khusus untuk keluargamu</b><ul>' + state.catatanAI.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
   else el.innerHTML = "";
 }
 
@@ -1767,8 +1810,33 @@ document.addEventListener("click", function (e) {
   if (t.dataset.salin != null) { var tx = teksBelanja(+t.dataset.salin); try { navigator.clipboard.writeText(tx).then(function () { t.textContent = "Tersalin ✓"; }, function () { t.textContent = "Gagal menyalin"; }); } catch (er) { t.textContent = "Gagal menyalin"; } return; }
   if (t.id === "btn-cetak") { siapkanCetak(); try { window.print(); } catch (er) {} return; }
   if (t.id === "btn-ubah") { transisi(function () { $("#hasil").hidden = true; $("#wizard").hidden = false; state.langkah = 0; renderLangkah(); window.scrollTo(0, 0); }, "mundur"); return; }
-  if (t.id === "btn-acak") { transisi(function () { state.versiMenu = VERSI_MENU; state.acakUlang++; state.ganti = []; state.ubahMenu = {}; state.ubahBelanja = {}; susun(); }); return; }
+  if (t.id === "btn-acak") {
+    if (!acakDikonfirmasi && Date.now() - acakSelesai < 1500) return; /* klik bawaan saat jari dilepas setelah menahan */
+    if (!acakDikonfirmasi) {
+      if (e.detail === 0 && confirm("Acak ulang semua menu? Menu yang sudah kamu ganti atau ubah akan hilang.")) acakDikonfirmasi = true; /* keyboard */
+      else { if (e.detail !== 0) hintAcak("Tahan tombol ±1 detik untuk mengacak ulang. Menu yang sudah kamu ubah akan diganti."); return; }
+    }
+    acakDikonfirmasi = false; hintAcak("");
+    transisi(function () { state.versiMenu = VERSI_MENU; state.acakUlang++; state.ganti = []; state.ubahMenu = {}; state.ubahBelanja = {}; susun(); }); return; }
 });
+/* tahan untuk acak ulang: mencegah menu yang sudah diubah hilang karena salah pencet */
+var acakDikonfirmasi = false, acakTimer = null, acakSelesai = 0;
+function hintAcak(teks) { var h = $("#hint-acak"); if (!h) return; h.textContent = teks; clearTimeout(h._t); if (teks) h._t = setTimeout(function () { h.textContent = ""; }, 2500); }
+function mulaiTahanAcak(e) {
+  var b = e.target.closest && e.target.closest("#btn-acak"); if (!b || (e.button != null && e.button !== 0)) return;
+  b.classList.add("menahan"); hintAcak("Terus tahan sampai penuh…");
+  clearTimeout(acakTimer);
+  acakTimer = setTimeout(function () { acakDikonfirmasi = true; acakSelesai = Date.now(); b.classList.remove("menahan"); if (navigator.vibrate) try { navigator.vibrate(15); } catch (er) {} b.click(); }, 1200);
+}
+function lepasTahanAcak(e) {
+  if (e && e.type === "pointerleave" && !(e.target && e.target.id === "btn-acak")) return;
+  var b = $("#btn-acak"); if (!b || !b.classList.contains("menahan")) return;
+  clearTimeout(acakTimer); b.classList.remove("menahan");
+  if (!acakDikonfirmasi) hintAcak("Tahan tombol ±1 detik untuk mengacak ulang. Menu yang sudah kamu ubah akan diganti.");
+}
+document.addEventListener("pointerdown", mulaiTahanAcak);
+["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) { document.addEventListener(ev, lepasTahanAcak, true); });
+document.addEventListener("contextmenu", function (e) { if (e.target.closest && e.target.closest("#btn-acak")) e.preventDefault(); });
 document.addEventListener("change", function (e) {
   if (e.target.dataset.pilih) {
     var a3 = e.target.dataset.pilih.split("|"), di3 = +a3[0];
@@ -1782,7 +1850,11 @@ document.addEventListener("change", function (e) {
     $("#hari-" + (di3 + 1)).outerHTML = kartuHari(hS, di3);
     tampilkanRingkasSaja(); return;
   }
-  if (e.target.dataset.cek) { state.centang = state.centang || {}; state.centang[e.target.dataset.cek] = e.target.checked; simpan(); }
+  if (e.target.dataset.cek) {
+    state.centang = state.centang || {}; state.centang[e.target.dataset.cek] = e.target.checked; simpan();
+    if (e.target.checked) semburPartikel(e.target);
+    var sec = e.target.closest(".belanja[data-minggu]"); if (sec) perbaruiProgresBelanja(sec);
+  }
 });
 function tampilkanRingkasSaja() {
   var tab = state.tab; tampilkanHasil(); state.tab = tab;
