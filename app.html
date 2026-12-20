@@ -285,6 +285,7 @@ var CONFIG = {
   MODE: "produksi",            /* "demo" = tanpa login | "produksi" = wajib email pembeli */
   API_URL: "https://bclojgtfafzusadcsguj.supabase.co/functions/v1/piring-ramadan",             /* URL Supabase Edge Function, mis. https://xxxx.supabase.co/functions/v1/piring-ramadan */
   BUY_URL: "https://yobbaguna-wq.github.io/piring-ramadan/",             /* link halaman jualan / checkout */
+  AI: false,                   /* true = tampilkan "Catatan khusus" dari AI (butuh kunci AI yang aktif di server) */
   WA: "6282245898899",                  /* nomor WA admin format 62xxxx (tanpa +) */
   KREDIT: ""
 };
@@ -476,7 +477,7 @@ function tampilkanHasil() {
   if (r.versi < 3 && RESEP.some(function (x) { return x.baru; })) h += '<div class="info"><b>Ada ' + RESEP.filter(function (x) { return x.baru; }).length + ' menu baru</b> (Sulawesi, Aceh–Medan–Palembang, Sunda, Padang). Menu yang sudah kamu susun tidak berubah. Untuk memakainya, tekan ✎ di menu mana pun, atau "Acak ulang" (pilihan & perubahanmu akan disusun dari awal).</div>';
   if (r.hemat.length) h += '<div class="info"><b>Penyesuaian menu:</b><ul>' + r.hemat.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
   if (r.aturan.catatan.length) h += '<div class="info"><ul>' + r.aturan.catatan.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>";
-  h += '<div id="catatan-ai"></div>';
+  if (CONFIG.AI) h += '<div id="catatan-ai"></div>';
   var lamaAngka = $$("#ringkasan .ringkas b").map(function (b) { return b.textContent; });
   $("#ringkasan").innerHTML = h;
   gulirAngka(lamaAngka);
@@ -701,6 +702,7 @@ function bukaDenganToken() {
     });
 }
 function mintaCatatanAI() {
+  if (!CONFIG.AI) return;
   var kunci = JSON.stringify(state.profil);
   var lama = muat();
   if (lama && lama.catatanKunci === kunci && Array.isArray(lama.catatanAI)) { state.catatanAI = lama.catatanAI; state.catatanKunci = kunci; renderCatatanAI(); return; }
