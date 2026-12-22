@@ -1,0 +1,17 @@
+{
+  "id": "app.html",
+  "name": "Piring Ramadan",
+  "short_name": "Piring Ramadan",
+  "description": "Menu sahur & berbuka 30 hari sesuai budget keluarga.",
+  "lang": "id",
+  "start_url": "app.html",
+  "scope": "app.html",
+  "display": "standalone",
+  "background_color": "#fbf7f0",
+  "theme_color": "#12574a",
+  "icons": [
+    { "src": "ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

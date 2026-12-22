@@ -6,6 +6,12 @@
 <title>Piring Ramadan — Menu Sahur & Berbuka 30 Hari</title>
 <meta name="description" content="Susun menu sahur & berbuka 30 hari sesuai budget, jumlah keluarga, dan bahan di pasar dekat rumah. Lengkap dengan daftar belanja.">
 <meta name="theme-color" content="#12574a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="ikon-192.png">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<meta name="apple-mobile-web-app-title" content="Piring Ramadan">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
 <style>
@@ -109,7 +115,7 @@ footer{text-align:center;color:var(--abu);font-size:12px;padding:24px 16px}
 @media (max-width:420px){.ringkas b{font-size:15px}h2{font-size:20px}}
 @media print{
   body{background:#fff;font-size:11pt}
-  .atas,#banner-demo,#wizard,#hasil,footer,#gate{display:none!important}
+  .atas,#banner-demo,#kartu-atas,#wizard,#hasil,footer,#gate{display:none!important}
   #cetak{display:block}
   #cetak h1{font-size:18pt;margin:0 0 4pt}
   #cetak h2{font-size:14pt;margin:14pt 0 6pt}
@@ -224,6 +230,23 @@ html[data-tema=gelap] #umpan-budget.ketat{color:#f0c56a}
 html[data-tema=gelap] .atas p{color:#bcd8ce}
 }
 @media (prefers-reduced-motion:reduce){#umpan-budget.muncul{animation:none}#budgetLain{transition:none}}
+.kartu-atas{padding:16px 18px}
+.kartu-atas[hidden]{display:none}
+.kartu-atas:not([hidden])~section>.kartu{margin-top:14px}
+.kartu-atas h3{margin:2px 0 4px;font-size:18px;line-height:1.3}
+.kartu-atas p{margin:6px 0;font-size:15px}
+.kartu-atas ul,.kartu-atas ol{margin:8px 0;padding-left:20px;font-size:15px}
+.kartu-atas li{margin:4px 0}
+.kartu-atas input{width:100%;min-height:48px;border:1.5px solid var(--garis);border-radius:12px;padding:10px 14px;background:var(--putih);margin:6px 0}
+.opsional{display:inline-block;background:var(--hijau-muda);color:var(--hijau);font-size:13px;font-weight:800;border-radius:99px;padding:2px 10px}
+.tombol-atas{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin-top:10px}
+.tombol-atas .btn{min-height:46px;padding:10px 18px;font-size:15px}
+.kode-besar{display:block;font-size:30px;font-weight:800;letter-spacing:6px;margin:4px 0}
+.kartu-atas a{color:var(--hijau)}
+html[data-tema=gelap] .kartu-atas a{color:#4fb896}
+.pesan-atas{font-size:14px;color:var(--merah);min-height:0}
+html[data-tema=gelap] .opsional{color:#8fd8bf}
+html[data-tema=gelap] .pesan-atas{color:#ff9d94}
 </style>
 <script>try{(function(){var t=localStorage.getItem("piring-tema");if(t?t==="gelap":(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.dataset.tema="gelap";})();}catch(e){}</script>
 </head>
@@ -244,6 +267,8 @@ html[data-tema=gelap] .atas p{color:#bcd8ce}
       <a id="gate-beli" class="link" href="#">Belum punya akses? Beli di sini</a>
     </div>
   </section>
+
+  <div id="kartu-atas" class="kartu kartu-atas" role="region" aria-live="polite" hidden></div>
 
   <section id="wizard" hidden>
     <div class="kartu">
@@ -315,7 +340,7 @@ function gulirAngka(lama) {
 function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
 function rp(n) { return "Rp" + Math.round(n || 0).toLocaleString("id-ID"); }
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-function simpan() { try { localStorage.setItem(KUNCI_SIMPAN, JSON.stringify({ versiMenu: state.versiMenu, profil: state.profil, acakUlang: state.acakUlang, ganti: state.ganti, ubahMenu: state.ubahMenu || {}, ubahBelanja: state.ubahBelanja || {}, token: state.token, centang: state.centang || {}, catatanAI: Array.isArray(state.catatanAI) ? state.catatanAI : null, catatanKunci: state.catatanKunci || "" })); } catch (e) {} }
+function simpan() { try { localStorage.setItem(KUNCI_SIMPAN, JSON.stringify({ versiMenu: state.versiMenu, profil: state.profil, acakUlang: state.acakUlang, ganti: state.ganti, ubahMenu: state.ubahMenu || {}, ubahBelanja: state.ubahBelanja || {}, token: state.token, centang: state.centang || {}, catatanAI: Array.isArray(state.catatanAI) ? state.catatanAI : null, catatanKunci: state.catatanKunci || "" })); } catch (e) {} jadwalKirim(); }
 function muat() { try { return JSON.parse(localStorage.getItem(KUNCI_SIMPAN) || "null"); } catch (e) { return null; } }
 
 var PROFIL_AWAL = {
@@ -430,6 +455,7 @@ function susun() {
   simpan();
   tampilkanHasil();
   animasiMasuk("#isi-tab");
+  tampilkanKartuAtas();
   mintaCatatanAI();
 }
 
@@ -502,7 +528,7 @@ function renderTab() {
       }).join("") + '</ul><div class="aksi-belanja"><button type="button" class="link" data-salin="' + pi + '">Salin daftar</button><a class="link" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(teksBelanja(pi)) + '">Kirim ke WhatsApp</a></div></section>';
     }).join("") + '<section class="belanja"><header><b>Bumbu & dapur (cek stok)</b></header><ul>' + BUMBU_DAPUR.map(function (x) { return "<li><label><input type=\"checkbox\"><span>" + esc(x) + "</span></label></li>"; }).join("") + "</ul></section>";
   } else {
-    h = PANDUAN_HTML;
+    h = panduanPerangkat() + PANDUAN_HTML;
   }
   $("#isi-tab").innerHTML = h;
   $$("#isi-tab .belanja[data-minggu]").forEach(perbaruiProgresBelanja);
@@ -577,7 +603,7 @@ var PANDUAN_HTML =
   '<li><b>Bumbu & cara masak:</b> tekan tulisan "bumbu & cara" di samping nama menu.</li>' +
   '<li><b>Simpan atau cetak:</b> tekan "Simpan PDF / Cetak" di bagian bawah hasil.</li>' +
   '<li><b>Tampilan belum berubah:</b> tarik layar ke bawah untuk memuat ulang.</li>' +
-  '<li><b>Buka di HP lain:</b> buka link aplikasi yang sama dan masuk dengan email pembelian. Jawaban perlu diisi ulang di HP baru.</li>' +
+  '<li><b>Buka di HP lain:</b> buka link aplikasi yang sama dan masuk dengan email pembelian. Kalau menu sudah disimpan di server, masukkan nomor order atau kode 6 angka dari HP lama untuk membukanya. Kalau belum, jawaban perlu diisi ulang.</li>' +
   '</ul><p>Masih bingung atau ada keluhan? ' + (CONFIG.WA ? '<a href="https://wa.me/' + CONFIG.WA + '">Chat admin via WhatsApp</a>' : 'Hubungi admin') + '. Garansi 7 hari berlaku sesuai syarat di halaman pembelian.</p></section>';
 
 /* ---------- cetak / PDF ---------- */
@@ -598,8 +624,9 @@ function siapkanCetak() {
 }
 
 /* ---------- akses (mode produksi) & catatan AI ---------- */
-function apiPost(body) {
-  return fetch(CONFIG.API_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(function (r) { return r.json(); });
+function apiPost(body, akhir) {
+  var isi = JSON.stringify(body);
+  return fetch(CONFIG.API_URL, { method: "POST", keepalive: akhir === true && isi.length < 60000, headers: { "Content-Type": "application/json" }, body: isi }).then(function (r) { return r.json(); });
 }
 function cekAkses(email) {
   var tb = $("#gate-form .btn"); tb.disabled = true; tb.classList.remove("berhasil"); tb.classList.add("memuat");
@@ -728,20 +755,179 @@ function renderCatatanAI() {
 }
 
 /* ---------- alur ---------- */
+function muatSimpanan(simpanan) {
+  state.profil = Object.assign({}, PROFIL_AWAL, simpanan.profil);
+  state.versiMenu = simpanan.versiMenu || 1; /* simpanan lama: pakai mesin lama supaya menunya tetap */
+  state.acakUlang = simpanan.acakUlang || 0; state.ganti = simpanan.ganti || []; state.ubahMenu = simpanan.ubahMenu || {}; state.ubahBelanja = simpanan.ubahBelanja || {}; state.centang = simpanan.centang || {};
+  susun();
+}
 function mulaiAplikasi() {
   if (typeof LISENSI !== "undefined" && LISENSI) $("#lisensi").textContent = "Akses pribadi untuk " + LISENSI.email + " · Lisensi " + LISENSI.kode + " · Dilarang dibagikan atau dijual ulang. ";
   $("#gate").hidden = true;
   var simpanan = muat();
   if (simpanan && simpanan.profil) {
-    state.profil = Object.assign({}, PROFIL_AWAL, simpanan.profil);
-    state.versiMenu = simpanan.versiMenu || 1; /* simpanan lama: pakai mesin lama supaya menunya tetap */
-    state.acakUlang = simpanan.acakUlang || 0; state.ganti = simpanan.ganti || []; state.ubahMenu = simpanan.ubahMenu || {}; state.ubahBelanja = simpanan.ubahBelanja || {}; state.centang = simpanan.centang || {};
-    susun();
-  } else {
-    state.profil = JSON.parse(JSON.stringify(PROFIL_AWAL));
-    $("#wizard").hidden = false; renderLangkah();
+    muatSimpanan(simpanan);
+    mulaiAwan(); return;
   }
+  function mulaiPertanyaan() {
+    if (state.rencana || state.profil) return;
+    if (awanKartu === "kunci") { tampilkanKartuAtas(); return; }
+    state.profil = JSON.parse(JSON.stringify(PROFIL_AWAL));
+    $("#wizard").hidden = false; renderLangkah(); tampilkanKartuAtas();
+  }
+  /* beri waktu server menjawab dulu, supaya pembeli di HP baru tidak mengisi ulang padahal menunya ada */
+  setTimeout(mulaiPertanyaan, 4000);
+  mulaiAwan().then(mulaiPertanyaan, mulaiPertanyaan);
 }
+
+/* ---------- menu tersimpan di server ----------
+   izin: null = belum ditanya, "ya" = simpan otomatis, "tidak" = hanya di perangkat ini.
+   Login hanya memakai email, jadi menu di server baru dibuka setelah nomor order / kode 6 angka cocok. */
+var KUNCI_AWAN = "piringRamadan.awan";
+var awan = (function () { try { return JSON.parse(localStorage.getItem("piringRamadan.awan") || "null") || {}; } catch (e) { return {}; } })();
+var awanSiap = false, awanKartu = "", awanBeda = null, awanTimer = null, awanKirim = false;
+function catatAwan(ubah) { Object.assign(awan, ubah); try { localStorage.setItem(KUNCI_AWAN, JSON.stringify(awan)); } catch (e) {} }
+function dataMenu() {
+  var l = muat() || {}, c = {}; /* dari simpanan HP, bukan jawaban yang sedang diubah-ubah di layar */
+  Object.keys(l.centang || {}).forEach(function (k) { if (l.centang[k]) c[k] = true; });
+  return { versiMenu: l.versiMenu, acakUlang: l.acakUlang || 0, profil: l.profil || null, ganti: l.ganti || [], ubahMenu: l.ubahMenu || {}, ubahBelanja: l.ubahBelanja || {}, centang: c };
+}
+function urutkan(v) { if (Array.isArray(v)) return v.map(urutkan); if (v && typeof v === "object") { var o = {}; Object.keys(v).sort().forEach(function (k) { o[k] = urutkan(v[k]); }); return o; } return v; }
+function sidik(d) { var t = JSON.stringify(urutkan(d)), h = 5381; for (var i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36) + "." + t.length; }
+function jadwalKirim() { if (!awanSiap || awan.izin !== "ya" || awanBeda) return; clearTimeout(awanTimer); awanTimer = setTimeout(kirimMenu, 1500); }
+function kirimMenu(akhir) {
+  if (!awanSiap || awan.izin !== "ya" || awanBeda || awanKirim || !state.token || !state.rencana) return Promise.resolve(false);
+  var d = dataMenu(), sd = sidik(d); if (!d.profil) return Promise.resolve(false); if (sd === awan.sidik) return Promise.resolve(true);
+  awanKirim = true; clearTimeout(awanTimer);
+  return apiPost({ aksi: "menu_simpan", token: state.token, data: d, revisi: awan.revisi || 0 }, akhir === true).then(function (j) {
+    awanKirim = false;
+    if (j && j.ok) { catatAwan({ revisi: j.revisi, sidik: sd }); if (sidik(dataMenu()) !== sd) jadwalKirim(); return true; }
+    if (j && j.alasan === "beda") { terimaBeda(j); return false; }
+    if (j && j.alasan === "terkunci") { catatAwan({ izin: null, revisi: 0, sidik: "" }); awanKartu = "kunci"; tampilkanKartuAtas(); }
+    if (j && j.alasan === "terhapus") { catatAwan({ izin: null, revisi: 0, sidik: "" }); awanKartu = "tawar"; tampilkanKartuAtas(); }
+    return false;
+  }).catch(function () { awanKirim = false; return false; }); /* sinyal jelek: dicoba lagi saat ada perubahan, online, atau aplikasi dibuka */
+}
+function terimaBeda(j) {
+  if (!state.rencana || sidik(dataMenu()) === awan.sidik) { pakaiMenuServer(j); return; }
+  awanBeda = j; awanKartu = "beda"; tampilkanKartuAtas();
+}
+function pakaiMenuServer(j) {
+  var d = j.data || {}; if (!d.profil) return;
+  aturSimpanan(function (l) { ["versiMenu", "acakUlang", "profil", "ganti", "ubahMenu", "ubahBelanja", "centang"].forEach(function (k) { l[k] = d[k]; }); });
+  awanBeda = null; awanKartu = "";
+  muatSimpanan(muat());
+  catatAwan({ izin: "ya", revisi: j.revisi, sidik: sidik(dataMenu()) });
+  tampilkanKartuAtas();
+}
+function mulaiAwan() {
+  if (CONFIG.MODE !== "produksi" || !CONFIG.API_URL || !state.token) { tampilkanKartuAtas(); return Promise.resolve(); }
+  return apiPost({ aksi: "menu_status", token: state.token }).then(function (j) {
+    if (!j || !j.ok) return;
+    awanSiap = true;
+    if (!j.ada) {
+      if (awan.izin === "ya") catatAwan({ izin: null, revisi: 0, sidik: "" }); /* salinan dihapus dari perangkat lain: jangan diunggah lagi diam-diam */
+      if (awan.izin !== "tidak") awanKartu = "tawar";
+    } else if (awan.izin === "tidak") { /* pembeli memilih hanya di perangkat ini */ }
+    else if (!j.boleh) awanKartu = "kunci";
+    else if (j.revisi === awan.revisi) { catatAwan({ izin: "ya" }); kirimMenu(); }
+    else { catatAwan({ izin: "ya" }); terimaBeda(j); }
+  }).catch(function () {}).then(tampilkanKartuAtas);
+}
+function pesanAtas(teks) { var el = $("#kartu-atas .pesan-atas"); if (el) el.textContent = teks; }
+function bukaMenuServer(bukti) {
+  pesanAtas("Memeriksa…");
+  return apiPost({ aksi: "menu_buka", token: state.token, bukti: bukti }).then(function (j) {
+    if (j && j.ok) { var lokal = state.rencana; catatAwan({ izin: "ya", revisi: 0, sidik: "" }); if (lokal) terimaBeda(j); else pakaiMenuServer(j); return; }
+    pesanAtas(j && j.alasan === "terlalu_sering" ? "Sudah terlalu banyak percobaan hari ini. Coba lagi besok atau hubungi admin."
+      : "Nomor order atau kode tidak cocok. Periksa lagi email dari Order Hero, atau hubungi admin.");
+  }).catch(function () { pesanAtas("Gagal terhubung. Periksa internet lalu coba lagi."); });
+}
+
+/* ---------- pasang di HP (pilihan, tidak wajib) ---------- */
+var undanganPasang = null, sedangPasang = "", kodePindah = "";
+var diIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+var diAndroid = /Android/.test(navigator.userAgent);
+var diDalamAplikasi = /FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok|musical_ly/.test(navigator.userAgent);
+function sudahDiIkon() { return navigator.standalone === true || !!(window.matchMedia && matchMedia("(display-mode: standalone)").matches); }
+function pasangDitutup() { try { return localStorage.getItem("piringRamadan.pasang") === "tutup"; } catch (e) { return false; } }
+function tutupPasang() { try { localStorage.setItem("piringRamadan.pasang", "tutup"); } catch (e) {} sedangPasang = ""; tampilkanKartuAtas(); }
+window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); undanganPasang = e; });
+window.addEventListener("appinstalled", function () { undanganPasang = null; tutupPasang(); });
+var MANFAAT_PASANG = "<ul><li><b>Sekali tekan dari ikon</b>, tidak perlu mencari link di WhatsApp</li><li><b>Layar lebih lega</b>, tanpa kolom alamat browser</li><li><b>Ringan</b>, bukan unduhan dari Play Store atau App Store</li></ul>";
+function mulaiPasang() {
+  if (undanganPasang) { var u = undanganPasang; undanganPasang = null; u.prompt(); u.userChoice.then(function (h) { if (h && h.outcome === "accepted") tutupPasang(); else { sedangPasang = ""; tampilkanKartuAtas(); } }); return; }
+  sedangPasang = "cara"; kodePindah = ""; tampilkanKartuAtas(); var k = $("#kartu-atas"); if (k.scrollIntoView) k.scrollIntoView({ block: "start" });
+  if (diIOS && !diDalamAplikasi && awan.izin === "ya" && state.rencana) kirimMenu().then(function (ok) { return ok ? apiPost({ aksi: "menu_kode", token: state.token }) : null; }).then(function (j) { if (j && j.ok) { kodePindah = j.kode; if (sedangPasang) tampilkanKartuAtas(); } }).catch(function () {});
+}
+function isiCaraPasang() {
+  if (diDalamAplikasi) return "<h3>Buka di " + (diIOS ? "Safari" : "Chrome") + " dulu</h3><p>Halaman ini sedang dibuka di dalam aplikasi lain, jadi belum bisa dipasang. Salin alamatnya, lalu buka di " + (diIOS ? "Safari" : "Chrome") + ".</p>" +
+    '<div class="tombol-atas"><button type="button" class="btn kedua" data-atas="salin">Salin alamat</button><button type="button" class="link" data-atas="tutup-pasang">Tutup</button></div>';
+  if (diIOS) return "<h3>Cara pasang di iPhone</h3>" +
+    (state.rencana && awan.izin !== "ya" ? '<div class="info kuning"><b>Simpan menu dulu.</b> Di iPhone, ikon punya penyimpanan sendiri, jadi menu di halaman ini tidak ikut pindah.' + (awanSiap ? ' <button type="button" class="link" data-atas="simpan-ya">Simpan menu saya</button>' : "") + "</div>" : "") +
+    "<ol><li>Tekan tombol <b>Bagikan</b> (kotak dengan panah ke atas).</li><li>Pilih <b>Tambah ke Layar Utama</b>, lalu <b>Tambah</b>.</li><li>Buka dari ikonnya dan masuk lagi dengan email pembelian.</li>" +
+    (kodePindah ? '<li>Masukkan kode ini untuk membuka menu Kakak: <span class="kode-besar">' + esc(kodePindah) + "</span>Berlaku 30 menit. Jangan dibagikan ke orang lain.</li>" : "") + "</ol>" +
+    '<small class="hint">Di iPhone, ikon dihitung sebagai satu perangkat dari jatah 2 perangkat.</small><div class="tombol-atas"><button type="button" class="link" data-atas="tutup-pasang">Tutup</button></div>';
+  return "<h3>Cara pasang di HP</h3><ol><li>Tekan <b>menu browser</b> (⋮ atau ≡).</li><li>Pilih <b>Tambahkan ke layar utama</b> atau <b>Instal aplikasi</b>.</li></ol>" +
+    '<small class="hint">Kalau pilihannya tidak ada, buka alamat ini di Chrome. Kalau ikonnya sudah ada, berarti sudah terpasang.</small><div class="tombol-atas"><button type="button" class="link" data-atas="tutup-pasang">Tutup</button></div>';
+}
+function tampilkanKartuAtas() {
+  var el = $("#kartu-atas"), h = ""; if (!el) return;
+  if (sedangPasang) h = isiCaraPasang();
+  else if (awanKartu === "kunci") h = "<h3>Menu Kakak sudah tersimpan</h3><p>Untuk menjaga data keluarga, masukkan <b>nomor order</b> dari email Order Hero, atau <b>kode 6 angka</b> dari perangkat lama.</p>" +
+    '<form id="form-buka"><input id="bukti-menu" aria-label="Nomor order atau kode 6 angka" placeholder="Nomor order atau kode" autocomplete="off" autocapitalize="characters" required maxlength="60"><div class="pesan-atas" role="alert"></div><div class="tombol-atas"><button type="submit" class="btn utama">Buka menu saya</button><button type="button" class="link" data-atas="lokal">' + (state.rencana ? "Pakai menu di sini saja" : "Buat menu baru saja") + "</button></div></form>" +
+    (CONFIG.WA ? '<small class="hint">Nomor order tidak ketemu? <a href="https://wa.me/' + esc(CONFIG.WA) + "?text=" + encodeURIComponent("Halo admin, saya lupa nomor order Piring Ramadan untuk membuka menu saya.") + '">Hubungi admin</a></small>' : "");
+  else if (awanKartu === "beda") h = "<h3>Ada dua versi menu</h3><p>Menu di perangkat lain berbeda dengan menu di sini. Mana yang mau dipakai? Versi yang tidak dipilih akan diganti.</p>" +
+    '<div class="tombol-atas"><button type="button" class="btn utama" data-atas="pakai-server">Dari perangkat lain</button><button type="button" class="btn kedua" data-atas="pakai-sini">Yang ada di sini</button></div>';
+  else if (awanKartu === "tawar" && state.rencana && awanSiap) h = "<h3>Simpan menu supaya tidak hilang?</h3><p>Sekarang menu hanya ada di browser ini. Kalau disimpan di server kami, menu tetap ada saat ganti HP atau data browser terhapus.</p><p>Yang disimpan: jawaban Kakak, <b>termasuk alergi dan kondisi kesehatan</b>, menu, dan daftar belanja. Dipakai hanya untuk menampilkan menu Kakak, dan bisa dihapus kapan saja di tab Panduan.</p>" +
+    '<div class="pesan-atas" role="alert"></div><div class="tombol-atas"><button type="button" class="btn utama" data-atas="simpan-ya">Ya, simpan</button><button type="button" class="link" data-atas="simpan-tidak">Tidak, di HP ini saja</button></div>';
+  else if ((diIOS || diAndroid) && !sudahDiIkon() && !pasangDitutup() && state.profil) h = '<span class="opsional">Pilihan, tidak wajib</span><h3>Mau taruh ikonnya di layar HP?</h3><p>Tanpa dipasang pun semua fitur tetap bisa dipakai lewat browser. Kalau dipasang:</p>' + MANFAAT_PASANG +
+    '<div class="tombol-atas"><button type="button" class="btn kedua" data-atas="pasang">Pasang di HP</button><button type="button" class="link" data-atas="tutup-pasang">Tidak, lewat browser saja</button></div>';
+  var masukan = $("#bukti-menu"); if (masukan && masukan.value && h.indexOf('id="bukti-menu"') >= 0) return; /* jangan hapus ketikan */
+  if (el.dataset.isi !== h) { el.innerHTML = h; el.dataset.isi = h; }
+  el.hidden = !h;
+  if (state.tab === "panduan" && state.rencana && !$("#hasil").hidden) renderTab();
+}
+function panduanPerangkat() {
+  var h = "";
+  if (awanSiap) h += '<section class="panduan"><h3>Menu tersimpan</h3>' + (awan.izin === "ya"
+    ? '<p>Menu Kakak tersimpan otomatis di server.</p><button type="button" class="link" data-atas="kode">Buka di HP lain</button> <button type="button" class="link" data-atas="hapus">Hapus dari server</button><div id="isi-kode" aria-live="polite"></div>'
+    : '<p>Menu hanya tersimpan di perangkat ini. Kalau data browser terhapus, menu ikut hilang.</p><button type="button" class="link" data-atas="aktifkan">Atur penyimpanan</button>') + "</section>";
+  if ((diIOS || diAndroid) && !sudahDiIkon()) h += '<section class="panduan"><h3>Pasang di HP (pilihan)</h3><p>Tidak wajib. Semua fitur sama saja lewat browser. Manfaat kalau dipasang:</p>' + MANFAAT_PASANG + '<button type="button" class="link" data-atas="pasang">Pasang di HP</button></section>';
+  return h;
+}
+document.addEventListener("submit", function (e) { if (e.target.id === "form-buka") { e.preventDefault(); bukaMenuServer($("#bukti-menu").value); } });
+document.addEventListener("click", function (e) {
+  var t = e.target.closest && e.target.closest("[data-atas]"); if (!t) return;
+  var a = t.dataset.atas;
+  if (a === "simpan-ya") {
+    catatAwan({ izin: "ya", revisi: 0, sidik: "" }); t.disabled = true; pesanAtas("Menyimpan…");
+    kirimMenu().then(function (ok) {
+      t.disabled = false;
+      if (ok) { awanKartu = ""; if (sedangPasang) mulaiPasang(); else tampilkanKartuAtas(); }
+      else if (awanKartu === "tawar") { catatAwan({ izin: null }); pesanAtas("Belum tersimpan. Periksa internet lalu coba lagi."); }
+    });
+  }
+  else if (a === "simpan-tidak" || a === "lokal") { catatAwan({ izin: "tidak", revisi: 0, sidik: "" }); awanKartu = ""; if (!state.profil) { state.profil = JSON.parse(JSON.stringify(PROFIL_AWAL)); $("#wizard").hidden = false; renderLangkah(); } tampilkanKartuAtas(); }
+  else if (a === "pakai-server") { if (awanBeda) pakaiMenuServer(awanBeda); }
+  else if (a === "pakai-sini") { if (awanBeda) { catatAwan({ izin: "ya", revisi: awanBeda.revisi, sidik: "" }); awanBeda = null; awanKartu = ""; kirimMenu(); tampilkanKartuAtas(); } }
+  else if (a === "aktifkan") { catatAwan({ izin: null }); mulaiAwan().then(function () { window.scrollTo(0, 0); }); }
+  else if (a === "kode") {
+    $("#isi-kode").textContent = "Menyiapkan kode…";
+    kirimMenu().then(function () { return apiPost({ aksi: "menu_kode", token: state.token }); }).then(function (j) {
+      $("#isi-kode").innerHTML = j && j.ok ? 'Buka aplikasi di HP lain, masuk dengan email pembelian, lalu masukkan kode: <span class="kode-besar">' + esc(j.kode) + "</span>Berlaku 30 menit. Jangan dibagikan ke orang lain." : "Kode belum bisa dibuat. Coba lagi nanti.";
+    }).catch(function () { $("#isi-kode").textContent = "Gagal terhubung. Periksa internet lalu coba lagi."; });
+  }
+  else if (a === "hapus") {
+    if (!confirm("Hapus menu dari server? Menu di perangkat ini tetap ada, tetapi tidak bisa dibuka di HP lain.")) return;
+    apiPost({ aksi: "menu_hapus", token: state.token }).then(function (j) { if (j && j.ok) { catatAwan({ izin: "tidak", revisi: 0, sidik: "" }); renderTab(); } else $("#isi-kode").textContent = "Belum terhapus. Coba lagi."; }).catch(function () { $("#isi-kode").textContent = "Belum terhapus. Periksa internet lalu coba lagi."; });
+  }
+  else if (a === "pasang") mulaiPasang();
+  else if (a === "tutup-pasang") tutupPasang();
+  else if (a === "salin") { try { navigator.clipboard.writeText(location.href.split("?")[0]).then(function () { t.textContent = "Tersalin ✓"; }, function () { t.textContent = "Gagal menyalin"; }); } catch (er) { t.textContent = "Gagal menyalin"; } }
+});
+window.addEventListener("online", function () { kirimMenu(); });
+document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") kirimMenu(true); });
 
 document.addEventListener("click", function (e) {
   var t = e.target.closest("button, a"); if (!t) return;
